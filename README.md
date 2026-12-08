@@ -1,5 +1,8 @@
 # Clear Brand Studio — Doc-to-Course Builder
 
+**Live Course Site:** https://clearbrandstudio.github.io/cbs-course-builder/  
+**Direct Zoom / Google Meet Presenter Mode (Module 1, Lesson 1):** https://clearbrandstudio.github.io/cbs-course-builder/lesson/module-01/lesson-01-profit-center-positioning/?presenter=1
+
 Drop a Markdown training document into `source/`, run one command, and get a fast, interactive, designer-grade course website (reading slides, quizzes with instant feedback, progress tracking, full-screen 16:9 Presenter Mode, clean PDF export, and a printable completion certificate).
 
 ---
@@ -10,6 +13,17 @@ Drop a Markdown training document into `source/`, run one command, and get a fas
 npm install
 npm run build-course   # Converts /source/*.md -> /src/content/ + builds static site
 npm run dev            # Preview locally at http://localhost:4321
+```
+
+## Publish Updates Live (GitHub Pages Auto-Deploy)
+
+Every push to branch `course-builder` automatically runs `npm run build-course` in GitHub Actions and updates the live site in ~30 seconds:
+
+```bash
+npm run build-course
+git add -A
+git commit -m "content: add module-03"
+git push origin course-builder
 ```
 
 ---
