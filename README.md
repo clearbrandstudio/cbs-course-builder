@@ -12,6 +12,7 @@ Drop a Markdown training document into `source/`, run one command, and get a fas
 ```bash
 npm install
 npm run build-course   # Converts /source/*.md -> /src/content/ + builds static site
+npm run export-offline # Bundles double-click offline HTML slide decks into /exports/
 npm run dev            # Preview locally at http://localhost:4321
 ```
 

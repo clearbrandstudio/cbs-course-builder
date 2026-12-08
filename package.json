@@ -9,7 +9,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "convert": "node scripts/build-course.mjs --no-build",
-    "build-course": "node scripts/build-course.mjs"
+    "build-course": "node scripts/build-course.mjs",
+    "export-offline": "node scripts/export-offline.mjs"
   },
   "dependencies": {
     "astro": "^5.7.0",
