@@ -251,8 +251,9 @@ function parsePlainMarkdownModule(fileName, baseSlug, order, meta, body) {
     const heroImage = findImage(baseSlug, `lesson-${String(lessonOrder).padStart(2, '0')}`);
 
     // Extract special sub-blocks (### Goal, ### Example, ### Activity, ### Quiz, ### Takeaways)
-    const subParts = rest.split(/\r?\n(?=###\s+)/);
-    const introBlock = subParts[0] || '';
+    const normalizedRest = rest.startsWith('### ') ? `\n${rest}` : rest;
+    const subParts = normalizedRest.split(/\r?\n(?=###\s+)/);
+    const introBlock = (subParts[0] || '').trim();
     const subMap = new Map();
     const generalSubs = [];
 

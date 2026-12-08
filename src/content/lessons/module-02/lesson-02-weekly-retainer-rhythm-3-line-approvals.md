@@ -4,15 +4,15 @@ lessonSlug: lesson-02-weekly-retainer-rhythm-3-line-approvals
 order: 2
 title: Weekly Retainer Rhythm & 3-Line Approvals
 durationMinutes: 8
-learningGoal: "### Goal Run a predictable Monday-to-Thursday production cycle so clients approve
-  weekly content packs on time without endless meetings."
+learningGoal: Run a predictable Monday-to-Thursday production cycle so clients approve weekly
+  content packs on time without endless meetings.
 slides:
   - id: slide-1-goal
     kind: goal
     kicker: Lesson 2 focus
     headline: Weekly Retainer Rhythm & 3-Line Approvals
-    lead: "### Goal Run a predictable Monday-to-Thursday production cycle so clients approve weekly
-      content packs on time without endless meetings."
+    lead: Run a predictable Monday-to-Thursday production cycle so clients approve weekly content packs
+      on time without endless meetings.
   - id: slide-sub-1
     kind: steps
     kicker: Step 1

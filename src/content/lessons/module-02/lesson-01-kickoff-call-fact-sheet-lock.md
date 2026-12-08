@@ -4,15 +4,15 @@ lessonSlug: lesson-01-kickoff-call-fact-sheet-lock
 order: 1
 title: Kickoff Call & Fact-Sheet Lock
 durationMinutes: 8
-learningGoal: "### Goal Capture every verified price, policy, and brand boundary in one 30-minute
-  kickoff so Week 1 runs with zero guessing."
+learningGoal: Capture every verified price, policy, and brand boundary in one 30-minute kickoff so
+  Week 1 runs with zero guessing.
 slides:
   - id: slide-1-goal
     kind: goal
     kicker: Lesson 1 focus
     headline: Kickoff Call & Fact-Sheet Lock
-    lead: "### Goal Capture every verified price, policy, and brand boundary in one 30-minute kickoff so
-      Week 1 runs with zero guessing."
+    lead: Capture every verified price, policy, and brand boundary in one 30-minute kickoff so Week 1
+      runs with zero guessing.
   - id: slide-sub-1
     kind: steps
     kicker: Step 1

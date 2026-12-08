@@ -827,7 +827,7 @@
   }
 
   .flip-chip[aria-pressed="true"] {
-    border-color: var(--success-border);
+    border-color: var(--success);
     background-color: var(--success-soft);
   }
 
