@@ -531,8 +531,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                               <line x1="-120" y1="202" x2="640" y2="202" stroke="#1E293B" stroke-width="5"/>
                               <line class="moto-road-dashes" x1="-120" y1="226" x2="640" y2="226" stroke="#F8FAFC" stroke-width="4" stroke-dasharray="24 24" stroke-linecap="round"/>
 
-                              <!-- Motorcycle + Rider -->
-                              <g class="moto-bike-body" transform="translate(158 122)">
+                              <!-- Motorcycle + Rider (outer translate avoids CSS animation transform override) -->
+                              <g transform="translate(160 119)">
+                                <g class="moto-bike-body">
                                 <!-- Rear wheel -->
                                 <g class="moto-wheel">
                                   <circle cx="28" cy="58" r="21" fill="#0F172A"/>
@@ -556,6 +557,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                                 <!-- Rider silhouette -->
                                 <circle cx="80" cy="6" r="11" fill="#0F172A"/>
                                 <path d="M74 16 L60 36 L86 40 L108 26" fill="none" stroke="#0F172A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+                                </g>
                               </g>
                             </g>
                           </svg>
