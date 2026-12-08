@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SlideDeck from '../../components/SlideDeck.astro';
 import QuizBlock from '../../components/QuizBlock.astro';
 import Icon from '../../components/Icon.astro';
+import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
   const lessons = await getCollection('lessons');
@@ -40,9 +41,10 @@ export async function getStaticPaths() {
 
 const { lesson, moduleMeta, prevLesson, nextLesson } = Astro.props;
 const lessonKey = `${lesson.moduleSlug}/${lesson.lessonSlug}`;
-const moduleUrl = `/module/${lesson.moduleSlug}/`;
-const prevUrl = prevLesson ? `/lesson/${prevLesson.moduleSlug}/${prevLesson.lessonSlug}/` : null;
-const nextUrl = nextLesson ? `/lesson/${nextLesson.moduleSlug}/${nextLesson.lessonSlug}/` : null;
+const moduleUrl = withBase(`/module/${lesson.moduleSlug}/`);
+const prevUrl = prevLesson ? withBase(`/lesson/${prevLesson.moduleSlug}/${prevLesson.lessonSlug}/`) : null;
+const nextUrl = nextLesson ? withBase(`/lesson/${nextLesson.moduleSlug}/${nextLesson.lessonSlug}/`) : null;
+const selfLessonUrl = withBase(`/lesson/${lessonKey}/`);
 ---
 
 <BaseLayout
@@ -56,7 +58,7 @@ const nextUrl = nextLesson ? `/lesson/${nextLesson.moduleSlug}/${nextLesson.less
         <Icon name="arrow-left" size={16} />
         <span>{moduleMeta?.title || 'Module overview'}</span>
       </a>
-      <a href={`/module/${lesson.moduleSlug}/print/`} class="btn">
+      <a href={withBase(`/module/${lesson.moduleSlug}/print/`)} class="btn">
         <Icon name="printer" size={16} />
         <span>Print / PDF Module</span>
       </a>
@@ -97,7 +99,7 @@ const nextUrl = nextLesson ? `/lesson/${nextLesson.moduleSlug}/${nextLesson.less
           <Icon name="arrow-right" size={16} />
         </a>
       ) : (
-        <a href="/certificate/" class="btn btn-success">
+        <a href={withBase('/certificate/')} class="btn btn-success">
           <Icon name="award" size={16} />
           <span>View completion certificate</span>
         </a>
@@ -109,7 +111,7 @@ const nextUrl = nextLesson ? `/lesson/${nextLesson.moduleSlug}/${nextLesson.less
     is:inline
     define:vars={{
       lessonKey,
-      lessonUrl: `/lesson/${lessonKey}/`,
+      lessonUrl: selfLessonUrl,
       lessonLabel: `Lesson ${lesson.order}: ${lesson.title}`,
     }}
   >

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 export interface QuizQuestion {
   question: string;
@@ -66,7 +67,7 @@ const { lessonKey, questions, nextLessonUrl, nextLessonTitle, moduleUrl } = Astr
           <Icon name="arrow-right" size={16} />
         </a>
       ) : (
-        <a href="/certificate/" class="btn btn-success">
+        <a href={withBase('/certificate/')} class="btn btn-success">
           <Icon name="award" size={16} />
           <span>Claim your completion certificate</span>
         </a>

@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ProgressBar from '../components/ProgressBar.astro';
+import { withBase } from '../utils/url';
 
 const modules = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
 const lessons = (await getCollection('lessons')).sort((a, b) => {
@@ -13,9 +14,11 @@ const lessons = (await getCollection('lessons')).sort((a, b) => {
 const allLessonIds = lessons.map((l) => `${l.data.moduleSlug}/${l.data.lessonSlug}`);
 const primaryModule = modules[0];
 const firstLesson = lessons.find((l) => l.data.moduleSlug === primaryModule?.data.slug);
-const startUrl = firstLesson
-  ? `/lesson/${firstLesson.data.moduleSlug}/${firstLesson.data.lessonSlug}/`
-  : '/module/module-01/';
+const startUrl = withBase(
+  firstLesson
+    ? `/lesson/${firstLesson.data.moduleSlug}/${firstLesson.data.lessonSlug}/`
+    : '/module/module-01/'
+);
 const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0);
 ---
 
@@ -48,7 +51,7 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
             <Icon name="play" size={16} />
             <span data-resume-text>Start Module 1</span>
           </a>
-          <a href={`/module/${primaryModule?.data.slug || 'module-01'}/`} class="btn">
+          <a href={withBase(`/module/${primaryModule?.data.slug || 'module-01'}/`)} class="btn">
             <Icon name="layers" size={16} />
             <span>Browse syllabus</span>
           </a>
@@ -58,7 +61,7 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
       {primaryModule?.data.coverImage && (
         <div class="hero-media">
           <img
-            src={primaryModule.data.coverImage}
+            src={withBase(primaryModule.data.coverImage)}
             alt={primaryModule.data.coverAlt || 'Clear Brand Studio training desk'}
             loading="eager"
           />
@@ -137,11 +140,11 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
               </div>
 
               <div class="row-wrap" style="padding-block-start: 0.5rem;">
-                <a href={`/module/${mod.data.slug}/`} class="btn btn-primary">
+                <a href={withBase(`/module/${mod.data.slug}/`)} class="btn btn-primary">
                   <span>Open module</span>
                   <Icon name="arrow-right" size={16} />
                 </a>
-                <a href={`/module/${mod.data.slug}/print/`} class="btn">
+                <a href={withBase(`/module/${mod.data.slug}/print/`)} class="btn">
                   <Icon name="printer" size={16} />
                   <span>Print / PDF</span>
                 </a>

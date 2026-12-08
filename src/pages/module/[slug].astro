@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ProgressBar from '../../components/ProgressBar.astro';
+import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
   const modules = await getCollection('modules');
@@ -18,9 +19,11 @@ const allLessons = (await getCollection('lessons'))
   .sort((a, b) => a.data.order - b.data.order);
 
 const lessonIds = allLessons.map((l) => `${l.data.moduleSlug}/${l.data.lessonSlug}`);
-const firstLessonUrl = allLessons[0]
-  ? `/lesson/${allLessons[0].data.moduleSlug}/${allLessons[0].data.lessonSlug}/`
-  : '/';
+const firstLessonUrl = withBase(
+  allLessons[0]
+    ? `/lesson/${allLessons[0].data.moduleSlug}/${allLessons[0].data.lessonSlug}/`
+    : '/'
+);
 ---
 
 <BaseLayout
@@ -30,7 +33,7 @@ const firstLessonUrl = allLessons[0]
 >
   <div class="container stack-md">
     <nav aria-label="Breadcrumb" class="row-wrap">
-      <a href="/" class="btn btn-ghost">
+      <a href={withBase('/')} class="btn btn-ghost">
         <Icon name="arrow-left" size={16} />
         <span>Back to Course Home</span>
       </a>
@@ -53,7 +56,7 @@ const firstLessonUrl = allLessons[0]
             <Icon name="play" size={16} />
             <span>Start Lesson 1</span>
           </a>
-          <a href={`/module/${mod.data.slug}/print/`} class="btn">
+          <a href={withBase(`/module/${mod.data.slug}/print/`)} class="btn">
             <Icon name="printer" size={16} />
             <span>Export Module PDF</span>
           </a>
@@ -62,7 +65,7 @@ const firstLessonUrl = allLessons[0]
 
       {mod.data.coverImage && (
         <div class="hero-media">
-          <img src={mod.data.coverImage} alt={mod.data.coverAlt || mod.data.title} />
+          <img src={withBase(mod.data.coverImage)} alt={mod.data.coverAlt || mod.data.title} />
         </div>
       )}
     </section>
@@ -80,7 +83,7 @@ const firstLessonUrl = allLessons[0]
       <ol class="step-list" data-module-lesson-list>
         {allLessons.map((lesson) => {
           const lessonKey = `${lesson.data.moduleSlug}/${lesson.data.lessonSlug}`;
-          const lessonUrl = `/lesson/${lessonKey}/`;
+          const lessonUrl = withBase(`/lesson/${lessonKey}/`);
           return (
             <li
               class="surface-card"

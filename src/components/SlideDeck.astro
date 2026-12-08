@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { withBase } from '../utils/url';
 
 export interface Slide {
   id: string;
@@ -88,7 +89,7 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
           </div>
 
           <figure class="slide-figure">
-            <img src={slide.image.src} alt={slide.image.alt} loading={idx === 0 ? 'eager' : 'lazy'} />
+            <img src={withBase(slide.image.src)} alt={slide.image.alt} loading={idx === 0 ? 'eager' : 'lazy'} />
             {slide.image.caption && <figcaption>{slide.image.caption}</figcaption>}
           </figure>
         </div>

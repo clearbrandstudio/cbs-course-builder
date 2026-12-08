@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ProgressBar from '../components/ProgressBar.astro';
+import { withBase } from '../utils/url';
 
 const modules = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
 const lessons = (await getCollection('lessons')).sort((a, b) => {
@@ -44,7 +45,7 @@ const moduleNames = modules.map((m) => m.data.title);
             <Icon name="printer" size={16} />
             <span>Print / Save Certificate PDF</span>
           </button>
-          <a href="/module/module-01/" class="btn">
+          <a href={withBase('/module/module-01/')} class="btn">
             <span>Review lessons</span>
           </a>
         </div>

@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Icon from '../../../components/Icon.astro';
+import { withBase } from '../../../utils/url';
 
 export async function getStaticPaths() {
   const modules = await getCollection('modules');
@@ -31,7 +32,7 @@ const lessons = (await getCollection('lessons'))
         </span>
       </div>
       <div class="row-wrap">
-        <a href={`/module/${mod.data.slug}/`} class="btn">
+        <a href={withBase(`/module/${mod.data.slug}/`)} class="btn">
           <Icon name="arrow-left" size={16} />
           <span>Back to module</span>
         </a>
