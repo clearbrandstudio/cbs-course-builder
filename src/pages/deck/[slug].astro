@@ -1,0 +1,850 @@
+---
+import { getCollection } from 'astro:content';
+import '../../styles/tokens.css';
+import '../../styles/global.css';
+import '../../styles/deck.css';
+import Icon from '../../components/Icon.astro';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const modules = await getCollection('modules');
+  return modules.map((mod) => ({
+    params: { slug: mod.data.slug },
+    props: { mod },
+  }));
+}
+
+const { mod } = Astro.props;
+const lessons = (await getCollection('lessons'))
+  .filter((l) => l.data.moduleSlug === mod.data.slug)
+  .sort((a, b) => a.data.order - b.data.order);
+
+// Flatten the entire module into ONE continuous live presentation deck (no exam forms interrupting the talk!)
+interface DeckSlide {
+  uid: string;
+  chapterLabel: string;
+  kind: string;
+  kicker?: string;
+  headline: string;
+  lead?: string;
+  bullets?: string[];
+  steps?: { title: string; detail: string }[];
+  table?: {
+    caption?: string;
+    headers: string[];
+    rows: string[][];
+    highlightLastRow?: boolean;
+  };
+  callout?: {
+    title: string;
+    body: string;
+    tone: 'info' | 'success' | 'warning' | 'danger';
+  };
+  codeBlock?: {
+    label?: string;
+    language?: string;
+    code: string;
+    copyable?: boolean;
+  };
+  image?: {
+    src: string;
+    alt: string;
+    caption?: string;
+    badge?: string;
+  };
+  labConfig?: Record<string, any>;
+  isCover?: boolean;
+  isClosing?: boolean;
+  outcomes?: string[];
+}
+
+const deckSlides: DeckSlide[] = [];
+
+// Slide 01: Opening Cover Slide (Keynote Title Screen)
+deckSlides.push({
+  uid: 'cover',
+  chapterLabel: `Module ${String(mod.data.order).padStart(2, '0')} — Opening`,
+  kind: 'cover',
+  isCover: true,
+  kicker: `Clear Brand Studio live training — Module ${String(mod.data.order).padStart(2, '0')}`,
+  headline: mod.data.title,
+  lead: mod.data.summary,
+  outcomes: mod.data.outcomes,
+  ...(mod.data.coverImage
+    ? {
+        image: {
+          src: mod.data.coverImage,
+          alt: mod.data.coverAlt || mod.data.title,
+          caption: `${mod.data.lessonCount} chapters — ${mod.data.estimatedMinutes} min live walkthrough`,
+        },
+      }
+    : {}),
+});
+
+// Add every teaching slide from all lessons in sequence (skipping repetitive per-lesson quiz forms)
+for (const entry of lessons) {
+  const lesson = entry.data;
+  const chapterLabel = `Chapter ${lesson.order}: ${lesson.title}`;
+  for (const s of lesson.slides) {
+    deckSlides.push({
+      uid: `${lesson.lessonSlug}-${s.id}`,
+      chapterLabel,
+      kind: s.kind,
+      kicker: s.kind === 'goal' ? `Chapter ${lesson.order} of ${lessons.length} — ${lesson.title}` : s.kicker,
+      headline: s.headline,
+      lead: s.lead,
+      bullets: s.bullets,
+      steps: s.steps,
+      table: s.table,
+      callout: s.callout,
+      codeBlock: s.codeBlock,
+      image: s.image,
+      labConfig: s.labConfig,
+    });
+  }
+}
+
+// Final Slide: Hand-off to Trainee Examination & Certificate Portal
+deckSlides.push({
+  uid: 'exam-handoff',
+  chapterLabel: 'End of Deck — Trainee Exam Handoff',
+  kind: 'closing',
+  isClosing: true,
+  kicker: 'Post-training examination',
+  headline: 'Ready to verify mastery? Send trainees to the Exam Portal',
+  lead: `After completing this live walkthrough, share the Module ${String(mod.data.order).padStart(2, '0')} self-paced portal so every trainee finishes all ${lessons.length} knowledge checks, saves their scores, and downloads their completion certificate.`,
+  bullets: [
+    `${lessons.length} graded 3-question lesson quizzes with instant rule explanations.`,
+    'Automatic browser progress tracking across every lesson.',
+    'Printable PDF study handbook and verified completion certificate.',
+  ],
+});
+
+const totalSlides = deckSlides.length;
+const examPortalUrl = withBase(`/module/${mod.data.slug}/`);
+const homeUrl = withBase('/');
+const printUrl = withBase(`/module/${mod.data.slug}/print/`);
+---
+
+<!doctype html>
+<html lang="en" class="deck-root">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Live Slide Deck — {mod.data.title} | Clear Brand Studio</title>
+    <meta name="description" content={`Interactive 16:9 live presentation deck for ${mod.data.title}.`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="deck-body">
+    <div class="deck-app" data-live-deck data-total={totalSlides}>
+      <!-- Row 1: 60px Top Bar -->
+      <header class="deck-topbar">
+        <div class="deck-top-left">
+          <a href={homeUrl} class="brand-link" title="Back to Course Home">
+            <span class="brand-badge">JO 3D × Clear Brand Studio</span>
+          </a>
+          <span class="deck-chapter-pill" data-chapter-pill>{deckSlides[0].chapterLabel}</span>
+        </div>
+
+        <div class="deck-top-right">
+          <span class="deck-counter" data-deck-counter aria-live="polite">
+            01 / {String(totalSlides).padStart(2, '0')}
+          </span>
+          <button type="button" class="deck-icon-btn" data-open-grid title="Open Slide Index Grid (G)">
+            <Icon name="layers" size={16} />
+            <span class="deck-btn-label">Slides (G)</span>
+          </button>
+          <button type="button" class="deck-icon-btn" data-toggle-fs title="Toggle Fullscreen (F)">
+            <Icon name="monitor" size={16} />
+            <span class="deck-btn-label" data-fs-label>Fullscreen (F)</span>
+          </button>
+          <a href={examPortalUrl} class="deck-icon-btn" title="Open Trainee Exam & Quizzes Portal">
+            <Icon name="award" size={16} />
+            <span class="deck-btn-label">Exam Portal</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Row 2: 1fr Centered 16:9 Slide Stage -->
+      <main class="deck-stage-wrap">
+        <div class="deck-stage">
+          {deckSlides.map((slide, idx) => (
+            <article
+              class="deck-slide"
+              data-deck-slide={idx}
+              data-chapter={slide.chapterLabel}
+              hidden={idx !== 0}
+              aria-labelledby={`deck-h-${idx}`}
+            >
+              <div class="deck-slide-inner">
+              {/* COVER SLIDE */}
+              {slide.isCover ? (
+                <div class="deck-cover-grid">
+                  <div class="stack-sm">
+                    {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+                    <h1 id={`deck-h-${idx}`} class="deck-cover-title">{slide.headline}</h1>
+                    {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                    {slide.outcomes && slide.outcomes.length > 0 && (
+                      <ul class="check-list" style="margin-block-start: 0.25rem;">
+                        {slide.outcomes.slice(0, 3).map((o) => (
+                          <li>
+                            <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                            <span style="font-size: var(--text-sm);">{o}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div class="row-wrap" style="padding-block-start: 0.35rem;">
+                      <button type="button" class="btn btn-primary" data-deck-next-inline>
+                        <Icon name="play" size={16} />
+                        <span>Begin Presentation</span>
+                      </button>
+                      <button type="button" class="btn" data-open-grid>
+                        <Icon name="layers" size={16} />
+                        <span>Browse {totalSlides} slides</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  {slide.image && (
+                    <figure class="deck-visual-frame">
+                      <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
+                      {slide.image.caption && <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>}
+                    </figure>
+                  )}
+                </div>
+              ) : slide.isClosing ? (
+                /* CLOSING EXAM HANDOFF SLIDE */
+                <div class="stack-md" style="max-inline-size: 56rem;">
+                  <div class="deck-chapter-card">
+                    <span class="section-kicker">{slide.kicker}</span>
+                    <h1 id={`deck-h-${idx}`} class="deck-cover-title">{slide.headline}</h1>
+                    {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                  </div>
+                  {slide.bullets && (
+                    <ul class="check-list">
+                      {slide.bullets.map((b) => (
+                        <li>
+                          <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                          <span>{b}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  <div class="row-wrap">
+                    <a href={examPortalUrl} class="btn btn-primary">
+                      <Icon name="award" size={16} />
+                      <span>Open Trainee Exam &amp; Quizzes Portal</span>
+                    </a>
+                    <a href={printUrl} class="btn">
+                      <Icon name="printer" size={16} />
+                      <span>Export PDF Study Handbook</span>
+                    </a>
+                    <button type="button" class="btn btn-ghost" data-jump-to="0">
+                      <Icon name="rotate-ccw" size={16} />
+                      <span>Restart Deck</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                /* STANDARD & LAB TEACHING SLIDES */
+                <>
+                  {slide.image ? (
+                    <div class="deck-cover-grid">
+                      <div class="deck-chapter-card">
+                        {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+                        <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
+                        {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                      </div>
+                      <figure class="deck-visual-frame">
+                        <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
+                        {slide.image.caption && (
+                          <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>
+                        )}
+                      </figure>
+                    </div>
+                  ) : (
+                    <div class="stack-xs" style="max-inline-size: 64ch;">
+                      {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+                      <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
+                      {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                    </div>
+                  )}
+
+                  {slide.bullets && slide.bullets.length > 0 && (
+                    <ul class="check-list">
+                      {slide.bullets.map((item) => (
+                        <li>
+                          <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {slide.steps && slide.steps.length > 0 && (
+                    <ol class="deck-step-grid" data-cols={slide.steps.length >= 4 ? '2' : '1'}>
+                      {slide.steps.map((step, sIdx) => (
+                        <li class="step-item">
+                          <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
+                          <div>
+                            <div class="step-title">{step.title}</div>
+                            <p class="step-detail">{step.detail}</p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                  )}
+
+                  {slide.table && (
+                    <div class="table-scroll">
+                      <table class="data-table">
+                        {slide.table.caption && <caption>{slide.table.caption}</caption>}
+                        <thead>
+                          <tr>
+                            {slide.table.headers.map((h) => (
+                              <th scope="col">{h}</th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {slide.table.rows.map((row, rIdx) => {
+                            const isHighlight = Boolean(
+                              slide.table?.highlightLastRow && rIdx === slide.table.rows.length - 1
+                            );
+                            return (
+                              <tr class={isHighlight ? 'row-highlight' : undefined}>
+                                {row.map((cell, cIdx) =>
+                                  cIdx === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                                )}
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {slide.codeBlock && (
+                    <div class="code-panel">
+                      <div class="code-panel-bar">
+                        <span>{slide.codeBlock.label || 'Copy-ready template'}</span>
+                        <button type="button" class="copy-btn" data-copy-target={`deck-code-${idx}`}>
+                          <Icon name="copy" size={14} />
+                          <span>Copy</span>
+                        </button>
+                      </div>
+                      <pre id={`deck-code-${idx}`}><code>{slide.codeBlock.code}</code></pre>
+                    </div>
+                  )}
+
+                  {/* CBS Lab 1: Word-Swap Flip-Cards */}
+                  {slide.kind === 'lab-flipcards' && slide.labConfig?.cards && (
+                    <div class="flip-grid" data-flip-lab>
+                      {slide.labConfig.cards.slice(0, 9).map((card: any) => (
+                        <button
+                          type="button"
+                          class="flip-chip"
+                          aria-pressed="false"
+                          data-front={card.front}
+                          data-why={card.why}
+                          data-back={card.back}
+                        >
+                          <span class="flip-label" data-flip-status>Banned cliché — click to swap</span>
+                          <span class="flip-main" data-flip-main>{card.front}</span>
+                          <span class="flip-sub" data-flip-sub>{card.why}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* CBS Lab 2: Live Classroom X-Ray Audit + Poll */}
+                  {slide.kind === 'lab-xray' && slide.labConfig && (
+                    <div class="stack-xs" data-xray-lab>
+                      <div class="deck-two-col">
+                        <div class="phone-mockup">
+                          <div class="phone-head">
+                            <div>
+                              <div class="phone-author">{slide.labConfig.brand} — Draft A</div>
+                              <div class="phone-meta">{slide.labConfig.metaA}</div>
+                            </div>
+                            <button type="button" class="deck-icon-btn" data-vote="a">
+                              <span>+1 Vote A</span>
+                              <span class="meta-pill" data-vote-count="a">0</span>
+                            </button>
+                          </div>
+                          <p class="phone-copy">{slide.labConfig.postAPlain}</p>
+                          <div class="xray-panel-fail" data-xray-reveal hidden>
+                            <strong>X-Ray Audit — Fails Auto-Fail Red Line:</strong>
+                            <ul class="xray-findings">
+                              {(slide.labConfig.findingsA || []).map((f: string) => (
+                                <li>{f}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+
+                        <div class="phone-mockup">
+                          <div class="phone-head">
+                            <div>
+                              <div class="phone-author">{slide.labConfig.brand} — Draft B</div>
+                              <div class="phone-meta">{slide.labConfig.metaB}</div>
+                            </div>
+                            <button type="button" class="deck-icon-btn" data-vote="b">
+                              <span>+1 Vote B</span>
+                              <span class="meta-pill" data-vote-count="b">0</span>
+                            </button>
+                          </div>
+                          <p class="phone-copy">{slide.labConfig.postBPlain}</p>
+                          <div class="xray-panel-pass" data-xray-reveal hidden>
+                            <strong>X-Ray Audit — Passes 13-Point QA:</strong>
+                            <ul class="xray-findings">
+                              {(slide.labConfig.findingsB || []).map((f: string) => (
+                                <li>{f}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="row-wrap">
+                        <button type="button" class="btn btn-primary" data-xray-toggle aria-expanded="false">
+                          <Icon name="eye" size={16} />
+                          <span data-xray-btn-text>Reveal X-Ray Audit</span>
+                        </button>
+                        <span class="meta-pill" data-poll-summary aria-live="polite">Live class votes: 0 total</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* CBS Lab 3: Live 100-Point QA Scorecard Simulator */}
+                  {slide.kind === 'lab-scorecard' && slide.labConfig?.criteria && (
+                    <div
+                      class="stack-xs"
+                      data-scorecard-lab
+                      data-passing-score={slide.labConfig.passingScore || 80}
+                    >
+                      <div class="score-banner" data-score-banner data-pass="true" aria-live="polite">
+                        <div>
+                          <div class="callout-title" data-score-status>Passing — Ready for graduation sign-off</div>
+                          <div class="phone-meta">Toggle deductions live during class (80+ required, zero Auto-Fail red lines).</div>
+                        </div>
+                        <div class="score-number" data-score-value>100 / 100</div>
+                      </div>
+                      <div class="table-scroll">
+                        <table class="data-table">
+                          <thead>
+                            <tr>
+                              <th scope="col">Criterion</th>
+                              <th scope="col">Max</th>
+                              <th scope="col">Deduction trigger</th>
+                              <th scope="col">Flag error</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {slide.labConfig.criteria.map((c: any) => (
+                              <tr>
+                                <th scope="row">{c.name}</th>
+                                <td>{c.maxPoints}</td>
+                                <td>{c.trigger}</td>
+                                <td>
+                                  <label class="row-wrap" style="cursor: pointer;">
+                                    <input
+                                      type="checkbox"
+                                      data-deduct-box
+                                      data-penalty={c.penalty}
+                                      data-autofail={String(Boolean(c.autoFail))}
+                                    />
+                                    <span>-{c.penalty}{c.autoFail ? ' (Fail)' : ''}</span>
+                                  </label>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* CBS Lab 4: Live Sprint Countdown Timer */}
+                  {slide.kind === 'lab-timer' && slide.labConfig?.presets && (
+                    <div class="timer-box" data-timer-lab>
+                      <div class="row-wrap">
+                        <span class="callout-title">Live Classroom Sprint Timer</span>
+                        <div class="timer-readout" data-timer-display>60:00</div>
+                      </div>
+                      <div class="row-wrap">
+                        {slide.labConfig.presets.map((p: any) => (
+                          <button type="button" class="deck-icon-btn" data-timer-preset={p.seconds}>
+                            {p.label}
+                          </button>
+                        ))}
+                        <button type="button" class="deck-icon-btn deck-icon-btn-primary" data-timer-start>
+                          <Icon name="play" size={14} />
+                          <span data-timer-start-label>Start</span>
+                        </button>
+                        <button type="button" class="deck-icon-btn" data-timer-reset>
+                          <Icon name="rotate-ccw" size={14} />
+                          <span>Reset</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {slide.callout && (
+                    <aside class="callout" data-tone={slide.callout.tone} aria-label={slide.callout.title}>
+                      <div class="callout-title">{slide.callout.title}</div>
+                      <p style="font-size: var(--text-sm);">{slide.callout.body}</p>
+                    </aside>
+                  )}
+                </>
+              )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </main>
+
+      <!-- Row 3: 56px Segmented Bottom Progress & Controls Bar -->
+      <footer class="deck-bottombar">
+        <span class="deck-hint">← / → or Space to navigate | G Slide Grid | F Fullscreen</span>
+
+        <div class="deck-mobile-progress" aria-hidden="true">
+          <div class="deck-mobile-progress-fill" data-mobile-fill></div>
+        </div>
+
+        <div class="deck-segments" role="group" aria-label="Slide progress bar">
+          {deckSlides.map((slide, idx) => (
+            <button
+              type="button"
+              class="deck-seg"
+              data-seg={idx}
+              data-state={idx === 0 ? 'active' : 'future'}
+              aria-label={`Go to slide ${idx + 1}: ${slide.headline}`}
+              title={`Slide ${idx + 1}: ${slide.headline}`}
+            ></button>
+          ))}
+        </div>
+
+        <div class="deck-nav-group">
+          <button type="button" class="deck-icon-btn" data-deck-prev disabled>
+            <Icon name="arrow-left" size={16} />
+            <span>Prev</span>
+          </button>
+          <button type="button" class="deck-icon-btn deck-icon-btn-primary" data-deck-next>
+            <span data-deck-next-label>Next</span>
+            <Icon name="arrow-right" size={16} />
+          </button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Native <dialog> Slide Index Grid ([G]) -->
+    <dialog class="deck-grid-modal" id="slide-grid-dialog" aria-labelledby="grid-modal-title">
+      <div class="deck-modal-head">
+        <div>
+          <h2 id="grid-modal-title" style="font-size: var(--text-h3);">Slide Index — {mod.data.title}</h2>
+          <p style="font-size: var(--text-xs); color: var(--ink-muted);">Click any slide to jump immediately during live training</p>
+        </div>
+        <button type="button" class="deck-icon-btn" data-close-grid>Close (Esc)</button>
+      </div>
+      <div class="deck-modal-body">
+        {deckSlides.map((slide, idx) => (
+          <button
+            type="button"
+            class="deck-thumb-btn"
+            data-grid-jump={idx}
+            aria-current={idx === 0 ? 'true' : undefined}
+          >
+            <span class="deck-thumb-num">Slide {String(idx + 1).padStart(2, '0')}</span>
+            <span class="deck-thumb-title">{slide.headline}</span>
+            <span class="deck-thumb-chapter">{slide.chapterLabel}</span>
+          </button>
+        ))}
+      </div>
+    </dialog>
+
+    <div id="deck-toast" class="toast" role="status" aria-live="polite" data-visible="false"></div>
+
+    <script is:inline>
+      (function () {
+        const app = document.querySelector('[data-live-deck]');
+        if (!app) return;
+
+        const slides = Array.from(app.querySelectorAll('[data-deck-slide]'));
+        const segs = Array.from(app.querySelectorAll('[data-seg]'));
+        const prevBtn = app.querySelector('[data-deck-prev]');
+        const nextBtn = app.querySelector('[data-deck-next]');
+        const nextLabel = app.querySelector('[data-deck-next-label]');
+        const counter = app.querySelector('[data-deck-counter]');
+        const chapterPill = app.querySelector('[data-chapter-pill]');
+        const fsBtn = app.querySelector('[data-toggle-fs]');
+        const fsLabel = app.querySelector('[data-fs-label]');
+        const dialog = document.getElementById('slide-grid-dialog');
+        const thumbs = dialog ? Array.from(dialog.querySelectorAll('[data-grid-jump]')) : [];
+        const toast = document.getElementById('deck-toast');
+
+        let current = 0;
+
+        function showToast(msg) {
+          if (!toast) return;
+          toast.textContent = msg;
+          toast.setAttribute('data-visible', 'true');
+          clearTimeout(window.__deckToastTimer);
+          window.__deckToastTimer = setTimeout(() => toast.setAttribute('data-visible', 'false'), 1800);
+        }
+
+        function goTo(index, updateHash = true) {
+          current = Math.max(0, Math.min(slides.length - 1, index));
+          slides.forEach((s, idx) => {
+            s.hidden = idx !== current;
+            if (idx === current) s.scrollTop = 0;
+          });
+          segs.forEach((seg, idx) => {
+            seg.setAttribute('data-state', idx < current ? 'past' : idx === current ? 'active' : 'future');
+          });
+          thumbs.forEach((t, idx) => {
+            if (idx === current) t.setAttribute('aria-current', 'true');
+            else t.removeAttribute('aria-current');
+          });
+
+          const padCur = String(current + 1).padStart(2, '0');
+          const padTot = String(slides.length).padStart(2, '0');
+          if (counter) counter.textContent = `${padCur} / ${padTot}`;
+          const mFill = app.querySelector('[data-mobile-fill]');
+          if (mFill) mFill.style.inlineSize = `${Math.round(((current + 1) / slides.length) * 100)}%`;
+          if (chapterPill) chapterPill.textContent = slides[current].getAttribute('data-chapter') || '';
+          if (prevBtn) prevBtn.disabled = current === 0;
+          if (nextBtn) {
+            nextBtn.disabled = current === slides.length - 1;
+            if (nextLabel) nextLabel.textContent = current === slides.length - 1 ? 'Done' : 'Next';
+          }
+          if (updateHash) {
+            history.replaceState(null, '', `#slide-${current + 1}`);
+          }
+        }
+
+        function toggleFullscreen() {
+          if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          } else if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+          if (fsLabel) fsLabel.textContent = document.fullscreenElement ? 'Exit FS (F)' : 'Fullscreen (F)';
+        });
+
+        // Navigation bindings
+        if (prevBtn) prevBtn.addEventListener('click', () => goTo(current - 1));
+        if (nextBtn) nextBtn.addEventListener('click', () => goTo(current + 1));
+        app.querySelectorAll('[data-deck-next-inline]').forEach((b) =>
+          b.addEventListener('click', () => goTo(current + 1))
+        );
+        app.querySelectorAll('[data-jump-to]').forEach((b) =>
+          b.addEventListener('click', () => goTo(Number(b.getAttribute('data-jump-to'))))
+        );
+        segs.forEach((seg) =>
+          seg.addEventListener('click', () => goTo(Number(seg.getAttribute('data-seg'))))
+        );
+
+        // Slide Grid Modal [G]
+        document.querySelectorAll('[data-open-grid]').forEach((b) => {
+          b.addEventListener('click', () => {
+            if (dialog && !dialog.open) dialog.showModal();
+          });
+        });
+        document.querySelectorAll('[data-close-grid]').forEach((b) => {
+          b.addEventListener('click', () => {
+            if (dialog && dialog.open) dialog.close();
+          });
+        });
+        thumbs.forEach((t) => {
+          t.addEventListener('click', () => {
+            goTo(Number(t.getAttribute('data-grid-jump')));
+            if (dialog && dialog.open) dialog.close();
+          });
+        });
+
+        if (fsBtn) fsBtn.addEventListener('click', toggleFullscreen);
+
+        // Keyboard controls
+        document.addEventListener('keydown', (e) => {
+          const tag = (e.target && e.target.tagName) || '';
+          if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+          if (dialog && dialog.open) return;
+
+          if (e.key === 'ArrowRight' || (e.key === ' ' && tag !== 'BUTTON' && tag !== 'A')) {
+            e.preventDefault();
+            goTo(current + 1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            goTo(current - 1);
+          } else if (e.key.toLowerCase() === 'g' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            if (dialog) dialog.showModal();
+          } else if (e.key.toLowerCase() === 'f' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            toggleFullscreen();
+          }
+        });
+
+        // Touch swipe support for tablets/phones
+        let touchStartX = null;
+        app.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        app.addEventListener('touchend', (e) => {
+          if (touchStartX === null) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 55) {
+            goTo(dx < 0 ? current + 1 : current - 1);
+          }
+          touchStartX = null;
+        }, { passive: true });
+
+        // Copy buttons
+        app.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-copy-target]');
+          if (!btn) return;
+          const el = document.getElementById(btn.getAttribute('data-copy-target'));
+          if (el && navigator.clipboard) {
+            navigator.clipboard.writeText(el.textContent || '').then(() => showToast('Copied prompt to clipboard'));
+          }
+        });
+
+        // Interactive Lab 1: Flip-cards
+        app.querySelectorAll('[data-flip-lab] .flip-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            const next = chip.getAttribute('aria-pressed') !== 'true';
+            chip.setAttribute('aria-pressed', String(next));
+            const s = chip.querySelector('[data-flip-status]');
+            const m = chip.querySelector('[data-flip-main]');
+            const sub = chip.querySelector('[data-flip-sub]');
+            if (next) {
+              if (s) s.textContent = 'Plain Grade-8 swap';
+              if (m) m.textContent = chip.getAttribute('data-back');
+              if (sub) sub.textContent = `Replaces "${chip.getAttribute('data-front')}"`;
+            } else {
+              if (s) s.textContent = 'Banned cliché — click to swap';
+              if (m) m.textContent = chip.getAttribute('data-front');
+              if (sub) sub.textContent = chip.getAttribute('data-why');
+            }
+          });
+        });
+
+        // Interactive Lab 2: Live Class Poll + X-Ray Audit
+        app.querySelectorAll('[data-xray-lab]').forEach((lab) => {
+          const votes = { a: 0, b: 0 };
+          const summary = lab.querySelector('[data-poll-summary]');
+          lab.querySelectorAll('[data-vote]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const side = btn.getAttribute('data-vote');
+              votes[side]++;
+              const b = lab.querySelector(`[data-vote-count="${side}"]`);
+              if (b) b.textContent = String(votes[side]);
+              const tot = votes.a + votes.b;
+              const pA = tot ? Math.round((votes.a / tot) * 100) : 0;
+              const pB = tot ? Math.round((votes.b / tot) * 100) : 0;
+              if (summary) summary.textContent = `Live class votes: A ${pA}% (${votes.a}) vs B ${pB}% (${votes.b})`;
+            });
+          });
+          const toggleBtn = lab.querySelector('[data-xray-toggle]');
+          const txt = lab.querySelector('[data-xray-btn-text]');
+          const rev = lab.querySelectorAll('[data-xray-reveal]');
+          if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+              const open = toggleBtn.getAttribute('aria-expanded') === 'true';
+              toggleBtn.setAttribute('aria-expanded', String(!open));
+              rev.forEach((p) => (p.hidden = open));
+              if (txt) txt.textContent = open ? 'Reveal X-Ray Audit' : 'Hide X-Ray Audit';
+            });
+          }
+        });
+
+        // Interactive Lab 3: 100-Point Scorecard
+        app.querySelectorAll('[data-scorecard-lab]').forEach((lab) => {
+          const floor = Number(lab.getAttribute('data-passing-score') || 80);
+          const banner = lab.querySelector('[data-score-banner]');
+          const statusEl = lab.querySelector('[data-score-status]');
+          const valEl = lab.querySelector('[data-score-value]');
+          const boxes = Array.from(lab.querySelectorAll('[data-deduct-box]'));
+          function recalc() {
+            let score = 100;
+            let autoFailed = false;
+            boxes.forEach((box) => {
+              if (box.checked) {
+                score -= Number(box.getAttribute('data-penalty') || 0);
+                if (box.getAttribute('data-autofail') === 'true') autoFailed = true;
+              }
+            });
+            score = Math.max(0, score);
+            const pass = score >= floor && !autoFailed;
+            if (valEl) valEl.textContent = `${score} / 100`;
+            if (banner) banner.setAttribute('data-pass', String(pass));
+            if (statusEl) {
+              if (autoFailed) statusEl.textContent = 'AUTO-FAIL RED LINE — Rewrite & resubmit within 24 hours';
+              else if (pass) statusEl.textContent = 'Passing — Ready for graduation sign-off';
+              else statusEl.textContent = `Below ${floor} points — Needs revision`;
+            }
+          }
+          boxes.forEach((b) => b.addEventListener('change', recalc));
+        });
+
+        // Interactive Lab 4: Sprint Countdown Timer
+        app.querySelectorAll('[data-timer-lab]').forEach((lab) => {
+          const disp = lab.querySelector('[data-timer-display]');
+          const startBtn = lab.querySelector('[data-timer-start]');
+          const startLbl = lab.querySelector('[data-timer-start-label]');
+          const resetBtn = lab.querySelector('[data-timer-reset]');
+          let base = 3600;
+          let rem = base;
+          let timer = null;
+          const draw = () => {
+            if (disp) disp.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+          };
+          const stop = () => {
+            if (timer) clearInterval(timer);
+            timer = null;
+            if (startLbl) startLbl.textContent = 'Start';
+          };
+          lab.querySelectorAll('[data-timer-preset]').forEach((b) =>
+            b.addEventListener('click', () => {
+              stop();
+              base = Number(b.getAttribute('data-timer-preset'));
+              rem = base;
+              draw();
+            })
+          );
+          if (startBtn) {
+            startBtn.addEventListener('click', () => {
+              if (timer) { stop(); return; }
+              if (startLbl) startLbl.textContent = 'Pause';
+              timer = setInterval(() => {
+                if (rem <= 0) { stop(); showToast('Sprint timer finished'); return; }
+                rem--;
+                draw();
+              }, 1000);
+            });
+          }
+          if (resetBtn) resetBtn.addEventListener('click', () => { stop(); rem = base; draw(); });
+          draw();
+        });
+
+        // Restore slide from #slide-N hash if present & listen to hashchange
+        function syncFromHash() {
+          const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
+          goTo(hashMatch ? Number(hashMatch[1]) - 1 : 0, false);
+        }
+        window.addEventListener('hashchange', syncFromHash);
+        syncFromHash();
+      })();
+    </script>
+  </body>
+</html>

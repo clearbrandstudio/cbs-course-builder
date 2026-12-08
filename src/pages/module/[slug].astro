@@ -52,13 +52,17 @@ const firstLessonUrl = withBase(
           </span>
         </div>
         <div class="hero-actions">
-          <a href={firstLessonUrl} class="btn btn-primary">
+          <a href={withBase(`/deck/${mod.data.slug}/`)} class="btn btn-primary">
+            <Icon name="monitor" size={16} />
+            <span>Launch Full Slide Deck (16:9)</span>
+          </a>
+          <a href={firstLessonUrl} class="btn">
             <Icon name="play" size={16} />
-            <span>Start Lesson 1</span>
+            <span>Start Quizzes &amp; Exam</span>
           </a>
           <a href={withBase(`/module/${mod.data.slug}/print/`)} class="btn">
             <Icon name="printer" size={16} />
-            <span>Export Module PDF</span>
+            <span>Export PDF</span>
           </a>
         </div>
       </div>

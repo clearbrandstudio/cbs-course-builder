@@ -80,7 +80,15 @@ const {
         <nav class="main-nav" aria-label="Primary">
           <a href={withBase('/')} class="nav-link" aria-current={currentPath === '/' ? 'page' : undefined}>
             <Icon name="book-open" size={16} />
-            <span>Course Home</span>
+            <span>Home</span>
+          </a>
+          <a
+            href={withBase('/deck/module-01/')}
+            class="nav-link"
+            aria-current={currentPath.startsWith('/deck/') ? 'page' : undefined}
+          >
+            <Icon name="monitor" size={16} />
+            <span>Live Slide Deck</span>
           </a>
           <a
             href={withBase('/module/module-01/')}
@@ -88,7 +96,7 @@ const {
             aria-current={currentPath.startsWith('/module/') ? 'page' : undefined}
           >
             <Icon name="layers" size={16} />
-            <span>Modules</span>
+            <span>Exam &amp; Modules</span>
           </a>
           <a
             href={withBase('/certificate/')}

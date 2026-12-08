@@ -47,13 +47,13 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
         </div>
 
         <div class="hero-actions">
-          <a href={startUrl} class="btn btn-primary" data-resume-cta>
-            <Icon name="play" size={16} />
-            <span data-resume-text>Start Module 1</span>
+          <a href={withBase(`/deck/${primaryModule?.data.slug || 'module-01'}/`)} class="btn btn-primary">
+            <Icon name="monitor" size={16} />
+            <span>Launch Live Slide Deck (16:9)</span>
           </a>
-          <a href={withBase(`/module/${primaryModule?.data.slug || 'module-01'}/`)} class="btn">
-            <Icon name="layers" size={16} />
-            <span>Browse syllabus</span>
+          <a href={startUrl} class="btn" data-resume-cta>
+            <Icon name="play" size={16} />
+            <span data-resume-text>Trainee Exam &amp; Quizzes</span>
           </a>
         </div>
       </div>
@@ -140,13 +140,17 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
               </div>
 
               <div class="row-wrap" style="padding-block-start: 0.5rem;">
-                <a href={withBase(`/module/${mod.data.slug}/`)} class="btn btn-primary">
-                  <span>Open module</span>
+                <a href={withBase(`/deck/${mod.data.slug}/`)} class="btn btn-primary">
+                  <Icon name="monitor" size={16} />
+                  <span>Live Slide Deck</span>
+                </a>
+                <a href={withBase(`/module/${mod.data.slug}/`)} class="btn">
+                  <span>Exam &amp; Quizzes</span>
                   <Icon name="arrow-right" size={16} />
                 </a>
                 <a href={withBase(`/module/${mod.data.slug}/print/`)} class="btn">
                   <Icon name="printer" size={16} />
-                  <span>Print / PDF</span>
+                  <span>PDF</span>
                 </a>
               </div>
             </article>
