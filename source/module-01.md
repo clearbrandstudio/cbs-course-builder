@@ -1,10 +1,10 @@
 ---
 slug: module-01
 order: 1
-title: "AI Growth Operator Agency Playbook"
-subtitle: "Clear Brand Studio — Coach-Level Training & Operations Manual"
-audience: "Aspiring AI Growth Operators, freelance marketers, and content producers moving from low-rate admin tasks to revenue-focused client delivery."
-summary: "Eight practical lessons turning raw client notes into fact-checked social engines, conversion product copy, documentary visuals, and reusable AI workflows — with zero hype and strict human QA."
+title: "AI Growth Operator Training"
+subtitle: "From Beginner VA to High-Value Marketing & AI Specialist"
+audience: "Complete beginners, undergraduates, and aspiring VAs looking to land $15–$45+/hr marketing jobs on Upwork — no prior marketing background required."
+summary: "Eight visual, hands-on chapters that take you from zero marketing experience to building fact-checked social calendars, conversion product copy, clean visuals, and Upwork-ready portfolios."
 outcomes:
   - "Position yourself as a revenue-driving specialist and price above a $15/hr net floor."
   - "Run the 5-Gear Prompting Transmission and CRIT interview brake to stop AI hallucinations."
@@ -58,21 +58,19 @@ lessons:
             - ["Conversion Copywriter", "$19.00 – $45.00+ / hr", "Product pages, ad copy, acquisition funnels", "Very low"]
           highlightLastRow: true
       - id: l1-s4
-        kind: concept
-        kicker: "The $15/hr net target floor"
+        kind: lab-ratecalc
+        kicker: "Live Interactive Rate Calculator ($15/hr Net Floor)"
         headline: "Price upward from your real take-home cash"
-        lead: "Upwork takes a flat 10% fee plus 1% to 2% for withdrawal rails. Build a 15% buffer into every quote."
-        codeBlock:
-          label: "Gross hourly rate formula"
-          language: "text"
-          code: |
-            Target Net Floor: $15.00 / hr
-            10% Platform Fee: $15.00 / 0.90 = $16.67 / hr
-            15% Total Operational Buffer: $15.00 / 0.85 = $17.65 / hr
-            Agency Baseline Quote: $16.70 to $18.00 / hr
+        lead: "Drag the slider during class to see the exact Upwork gross rate needed to protect your net hourly floor."
+        labConfig:
+          defaultNet: 15
+          minNet: 10
+          maxNet: 50
+          defaultBuffer: 15
+          hoursPerWeek: 20
         callout:
           title: "Operational pricing rule"
-          body: "Quote $16.70 to $18.00 per hour so you take home at least $15.00 net cash per billable hour."
+          body: "Upwork takes 10% plus transfer buffers (~15% total). Quote $16.70–$18.00/hr to net $15.00 pure cash."
           tone: "info"
       - id: l1-s5
         kind: example
@@ -273,6 +271,53 @@ lessons:
         attachHeroImage: true
         imageBadge: "9 min"
         imageCaption: "Shift gears cleanly: Extract -> Research -> Draft -> Direct Visuals -> Adversarial Audit."
+      - id: l3-s1b
+        kind: lab-moto
+        kicker: "Interactive AI Model Analogy — Motorcycle Gearbox"
+        headline: "Why AI has different models: shift gears for the hill ahead"
+        lead: "Click Gear 1 to Gear 4 live on Google Meet to watch the motorcycle climb steep hills versus cruise flat highways."
+        labConfig:
+          gears:
+            - gear: 1
+              name: "Gear 1 — Max Torque Climb"
+              modelTier: "Heavy Deep-Thinking Model (Pro / Max Reasoning)"
+              terrain: "Steep uphill climb (heavy complex work)"
+              slopeDeg: -22
+              speedSec: "3.2s"
+              torquePct: 96
+              speedPct: 24
+              useCase: "Full product-page strategy, auditing messy 20-page briefs, complex conversion architecture, and deep QA."
+              rule: "Use when accuracy and deep thinking matter more than speed — never waste heavy torque on tiny captions."
+            - gear: 2
+              name: "Gear 2 — Balanced Hill Climb"
+              modelTier: "Balanced Mid-High Model (Standard Pro / Sonnet)"
+              terrain: "Rolling hills (structured creative production)"
+              slopeDeg: -12
+              speedSec: "2.1s"
+              torquePct: 74
+              speedPct: 54
+              useCase: "Writing 7-day H-V-A social calendars, 50-word conversion product pages, and CRIT interviews."
+              rule: "Your daily workhorse gear — strong writing craft plus tight adherence to your Facts Sandbox."
+            - gear: 3
+              name: "Gear 3 — Fast Steady Cruise"
+              modelTier: "Fast Everyday Model (Flash)"
+              terrain: "Gentle incline (high-speed batch drafting)"
+              slopeDeg: -4
+              speedSec: "1.2s"
+              torquePct: 48
+              speedPct: 80
+              useCase: "Repurposing 1 approved post into 5 channels, brainstorming 20 hook angles, and summarizing voice notes."
+              rule: "Fast, low-cost leverage once your facts and winning structure are already locked."
+            - gear: 4
+              name: "Gear 4 — Top-Speed Flat Highway"
+              modelTier: "Ultra-Light Speed Model (Flash-Lite)"
+              terrain: "Open flat highway (instant micro-tasks)"
+              slopeDeg: 0
+              speedSec: "0.6s"
+              torquePct: 22
+              speedPct: 98
+              useCase: "Spelling checks, formatting bullets, counting words (<18/sentence), and tagging simple lists."
+              rule: "Never climb a steep strategy hill in 4th gear — you will stall and get robotic hallucinations."
       - id: l3-s2
         kind: steps
         kicker: "The 5-gear transmission"
@@ -493,8 +538,8 @@ lessons:
       - id: l4-s5
         kind: concept
         kicker: "6 Auto-Fail Red Lines"
-        headline: "One red-line error triggers instant rejection without review"
-        lead: "Check these six red lines plus the 13-Point QA Checklist before every Operations Manager handoff."
+        headline: "One red-line error costs you the client immediately"
+        lead: "Check these six red lines plus the 13-Point QA Checklist before sending any deliverable to a client."
         bullets:
           - "1. Hallucinated Claims: Any invented price, discount, ingredient, address, or delivery policy."
           - "2. Raw AI Submissions: Pasting unedited chat intros ('Sure, here are your posts') or raw markdown."
@@ -603,25 +648,40 @@ lessons:
           - "4. Treat every unchecked AI number, date, or address as wrong until verified."
           - "5. Keep tools separated: LLMs draft, Google Docs audit, Canva handles graphic typography."
         callout:
-          title: "90-Minute Live Cohort Rhythm"
-          body: "10m Homework Incognito Check -> 15m Business Logic -> 20m Live Demo -> 5m Break -> 30m Mics-Muted Sprint -> 8m Hot-Seat Red-Pen -> 2m Handoff."
+          title: "First-day privacy check"
+          body: "Open your AI tool settings right now and switch OFF 'Improve the model for everyone' so client briefs stay strictly confidential."
           tone: "info"
       - id: l5-s4
-        kind: table
-        kicker: "The 60/30/10 content funnel"
-        headline: "Balance every weekly calendar by buyer temperature"
-        lead: "Posting only sales promos repels strangers. Match content ratios to audience awareness."
-        imageFile: "metaphor-60-30-10-funnel"
-        imageAlt: "Three-tier glass funnel showing 60 percent blue Cold content, 30 percent amber Warm proof, and 10 percent green Hot offers"
-        imageCaption: "60% Cold value + 30% Warm proof earns trust for 10% Hot offers."
-        table:
-          caption: "Weekly social calendar mix across Cold, Warm, and Hot stages"
-          headers: ["Share & Tier", "Who it targets", "Goal", "Content focus"]
-          rows:
-            - ["60% Cold", "People who don't know the brand yet", "Stop the scroll and solve a real friction", "Practical tips, behind-the-scenes truths, common mistakes"]
-            - ["30% Warm", "Buyers comparing options", "Build craft authority and trust", "Process breakdowns, real ingredients, verified reviews"]
-            - ["10% Hot", "Buyers ready to order now", "Low-friction conversion", "Clear box pricing, batch cutoff alerts, ordering steps"]
-          highlightLastRow: true
+        kind: lab-funnel
+        kicker: "Interactive 60 / 30 / 10 Marketing Funnel"
+        headline: "Match every post to buyer temperature: Cold, Warm, Hot"
+        lead: "Click each animated funnel tier during class to show how Cold value builds trust before Warm proof and Hot offers."
+        labConfig:
+          tiers:
+            - id: cold
+              pct: "60%"
+              label: "Cold Audience — Problem-Aware"
+              tone: "accent"
+              who: "Strangers scrolling fast who have never heard of your client's brand."
+              goal: "Stop the scroll in 3 seconds by naming a real everyday frustration — zero hard selling."
+              example: "\"Most ensaymada uses cheap margarine. Here is why 18-hour pure butter brioche stays soft for 3 days.\""
+              cta: "Save this tip / drop a comment — never scream 'Buy now!' at cold traffic."
+            - id: warm
+              pct: "30%"
+              label: "Warm Audience — Solution-Aware & Proof"
+              tone: "warning"
+              who: "Interested shoppers comparing options and deciding whether to trust the brand."
+              goal: "Prove craftsmanship with behind-the-scenes process, real ingredients, and verified customer results."
+              example: "\"Baked fresh at 5:00 AM daily with 100% Anchor butter and aged Queso de Bola — watch our morning batch pull.\""
+              cta: "Invite questions in DM or link to the detailed product page."
+            - id: hot
+              pct: "10%"
+              label: "Hot Audience — Decision-Ready Buyers"
+              tone: "success"
+              who: "Buyers already convinced who just need clear pricing, cutoff time, and one frictionless step."
+              goal: "Convert immediately with zero confusion and a single concrete call to action."
+              example: "\"Box of 6 is ₱380, Box of 12 is ₱720. Today's batch closes at 3:00 PM — DM your box size and book Grab/Lalamove.\""
+              cta: "One clear action + exact deadline (never stack 3 competing links)."
       - id: l5-s5
         kind: example
         kicker: "1-to-5 Repurposing Engine"
@@ -831,7 +891,7 @@ lessons:
           - title: "45–55 min: Canva Visual Build"
             detail: "Pair one candid zero-text base photo with crisp, well-spaced typography."
           - title: "55–60 min: Incognito Ship Gate"
-            detail: "Format the Google Doc, test every link in Incognito, and paste the link into Meet chat."
+            detail: "Format the final Google Doc, test every link in an Incognito window, and verify zero permission prompts."
         labConfig:
           presets:
             - label: "15 min drill"
@@ -1028,20 +1088,37 @@ lessons:
             7. <few_shot_examples>: Top 2 human-approved deliverables from our thread.
             Output only the packaged System Instruction.
       - id: l8-s5
-        kind: example
-        kicker: "High-CTR Hook Engineering (<=12 words)"
-        headline: "Five fact-locked hook formulas + the 3-Second Hook Test"
-        lead: "Every hook must pass three instant checks: Grade-8 Clarity, Zero-Slop Buzzwords, and 100% Fact-Lock."
-        table:
-          caption: "Five proven hook formulas applied to Mila's Bakeshop (10–11 words each)"
-          headers: ["Hook formula", "Fact-locked example (<=12 words)"]
-          rows:
-            - ["1. Myth / Mistake Callout", "Most ensaymada uses cheap margarine. We bake with 100% pure Anchor butter."]
-            - ["2. Specific Pain-Point Question", "Tired of dry, flavorless pastries when you order breakfast treats?"]
-            - ["3. Concrete Number / Time Proof", "Our 18-hour slow brioche fermentation is why every bite stays tender."]
-            - ["4. Before-vs-After Contrast", "Stop settling for rubbery grocery bread. Here is real handcrafted brioche."]
-            - ["5. Direct Buyer Qualifier", "For Quezon City dessert lovers craving authentic, aged Queso de Bola."]
-          highlightLastRow: false
+        kind: lab-inspector
+        kicker: "Interactive Hook Formula Studio (<=12 words)"
+        headline: "Click each hook formula to inspect live fact-locked examples"
+        lead: "Every hook must pass the 3-Second Hook Test: Grade-8 clarity, zero buzzwords, and 100% Client Fact Sheet proof."
+        labConfig:
+          items:
+            - title: "1. Myth / Mistake Callout"
+              sub: "Challenge a cheap industry shortcut"
+              formula: "\"Most [products] use [cheap shortcut]. We use [verified differentiator].\""
+              example: "\"Most ensaymada uses cheap margarine. We bake with 100% pure Anchor butter.\" (11 words)"
+              tip: "Best for Cold feed posts stopping shoppers who settled for low-quality alternatives."
+            - title: "2. Specific Pain-Point Question"
+              sub: "Name an immediate everyday frustration"
+              formula: "\"Tired of [everyday frustration] every time you [common action]?\""
+              example: "\"Tired of dry, flavorless pastries when you order breakfast treats?\" (10 words)"
+              tip: "Triggers instant silent nodding — never invent a problem not found in real reviews."
+            - title: "3. Concrete Number / Time Proof"
+              sub: "Anchor trust in a verifiable metric"
+              formula: "\"[Exact time/process from Fact Sheet] is why [product] tastes different.\""
+              example: "\"Our 18-hour slow brioche fermentation is why every bite stays tender.\" (11 words)"
+              tip: "Numbers from the Client Fact Sheet beat vague adjectives like 'delicious' every time."
+            - title: "4. Before-vs-After Contrast"
+              sub: "Contrast status quo against the upgrade"
+              formula: "\"Stop settling for [bad outcome]. Here is what [good outcome] looks like.\""
+              example: "\"Stop settling for rubbery grocery bread. Here is real handcrafted brioche.\" (11 words)"
+              tip: "Pair with a candid close-up texture photo showing the real difference."
+            - title: "5. Direct Buyer Qualifier"
+              sub: "Flag your exact local buyer in line 1"
+              formula: "\"For [specific audience] in [location] who want [concrete result].\""
+              example: "\"For Quezon City dessert lovers craving authentic, aged Queso de Bola.\" (11 words)"
+              tip: "Calls out location and desire within the first 80 characters before '...See More'."
       - id: l8-s6
         kind: table
         kicker: "Platform limits & safe zones"

@@ -22,6 +22,59 @@ slides:
         studio surface
       caption: "Shift gears cleanly: Extract -> Research -> Draft -> Direct Visuals -> Adversarial Audit."
       badge: 9 min
+  - id: l3-s1b
+    kind: lab-moto
+    kicker: Interactive AI Model Analogy — Motorcycle Gearbox
+    headline: "Why AI has different models: shift gears for the hill ahead"
+    lead: Click Gear 1 to Gear 4 live on Google Meet to watch the motorcycle climb steep hills versus
+      cruise flat highways.
+    labConfig:
+      gears:
+        - gear: 1
+          name: Gear 1 — Max Torque Climb
+          modelTier: Heavy Deep-Thinking Model (Pro / Max Reasoning)
+          terrain: Steep uphill climb (heavy complex work)
+          slopeDeg: -22
+          speedSec: 3.2s
+          torquePct: 96
+          speedPct: 24
+          useCase: Full product-page strategy, auditing messy 20-page briefs, complex conversion architecture,
+            and deep QA.
+          rule: Use when accuracy and deep thinking matter more than speed — never waste heavy torque on tiny
+            captions.
+        - gear: 2
+          name: Gear 2 — Balanced Hill Climb
+          modelTier: Balanced Mid-High Model (Standard Pro / Sonnet)
+          terrain: Rolling hills (structured creative production)
+          slopeDeg: -12
+          speedSec: 2.1s
+          torquePct: 74
+          speedPct: 54
+          useCase: Writing 7-day H-V-A social calendars, 50-word conversion product pages, and CRIT
+            interviews.
+          rule: Your daily workhorse gear — strong writing craft plus tight adherence to your Facts Sandbox.
+        - gear: 3
+          name: Gear 3 — Fast Steady Cruise
+          modelTier: Fast Everyday Model (Flash)
+          terrain: Gentle incline (high-speed batch drafting)
+          slopeDeg: -4
+          speedSec: 1.2s
+          torquePct: 48
+          speedPct: 80
+          useCase: Repurposing 1 approved post into 5 channels, brainstorming 20 hook angles, and summarizing
+            voice notes.
+          rule: Fast, low-cost leverage once your facts and winning structure are already locked.
+        - gear: 4
+          name: Gear 4 — Top-Speed Flat Highway
+          modelTier: Ultra-Light Speed Model (Flash-Lite)
+          terrain: Open flat highway (instant micro-tasks)
+          slopeDeg: 0
+          speedSec: 0.6s
+          torquePct: 22
+          speedPct: 98
+          useCase: Spelling checks, formatting bullets, counting words (<18/sentence), and tagging simple
+            lists.
+          rule: Never climb a steep strategy hill in 4th gear — you will stall and get robotic hallucinations.
   - id: l3-s2
     kind: steps
     kicker: The 5-gear transmission

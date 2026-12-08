@@ -39,7 +39,8 @@ slides:
       - title: "45–55 min: Canva Visual Build"
         detail: Pair one candid zero-text base photo with crisp, well-spaced typography.
       - title: "55–60 min: Incognito Ship Gate"
-        detail: Format the Google Doc, test every link in Incognito, and paste the link into Meet chat.
+        detail: Format the final Google Doc, test every link in an Incognito window, and verify zero
+          permission prompts.
     labConfig:
       presets:
         - label: 15 min drill

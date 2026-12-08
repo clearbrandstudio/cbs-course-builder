@@ -118,28 +118,38 @@ slides:
         workflows
       caption: Validate live once, then bottle the winning recipe for weekly reuse.
   - id: l8-s5
-    kind: example
-    kicker: High-CTR Hook Engineering (<=12 words)
-    headline: Five fact-locked hook formulas + the 3-Second Hook Test
-    lead: "Every hook must pass three instant checks: Grade-8 Clarity, Zero-Slop Buzzwords, and 100%
-      Fact-Lock."
-    table:
-      caption: Five proven hook formulas applied to Mila's Bakeshop (10–11 words each)
-      headers:
-        - Hook formula
-        - Fact-locked example (<=12 words)
-      rows:
-        - - 1. Myth / Mistake Callout
-          - Most ensaymada uses cheap margarine. We bake with 100% pure Anchor butter.
-        - - 2. Specific Pain-Point Question
-          - Tired of dry, flavorless pastries when you order breakfast treats?
-        - - 3. Concrete Number / Time Proof
-          - Our 18-hour slow brioche fermentation is why every bite stays tender.
-        - - 4. Before-vs-After Contrast
-          - Stop settling for rubbery grocery bread. Here is real handcrafted brioche.
-        - - 5. Direct Buyer Qualifier
-          - For Quezon City dessert lovers craving authentic, aged Queso de Bola.
-      highlightLastRow: false
+    kind: lab-inspector
+    kicker: Interactive Hook Formula Studio (<=12 words)
+    headline: Click each hook formula to inspect live fact-locked examples
+    lead: "Every hook must pass the 3-Second Hook Test: Grade-8 clarity, zero buzzwords, and 100% Client
+      Fact Sheet proof."
+    labConfig:
+      items:
+        - title: 1. Myth / Mistake Callout
+          sub: Challenge a cheap industry shortcut
+          formula: '"Most [products] use [cheap shortcut]. We use [verified differentiator]."'
+          example: '"Most ensaymada uses cheap margarine. We bake with 100% pure Anchor butter." (11 words)'
+          tip: Best for Cold feed posts stopping shoppers who settled for low-quality alternatives.
+        - title: 2. Specific Pain-Point Question
+          sub: Name an immediate everyday frustration
+          formula: '"Tired of [everyday frustration] every time you [common action]?"'
+          example: '"Tired of dry, flavorless pastries when you order breakfast treats?" (10 words)'
+          tip: Triggers instant silent nodding — never invent a problem not found in real reviews.
+        - title: 3. Concrete Number / Time Proof
+          sub: Anchor trust in a verifiable metric
+          formula: '"[Exact time/process from Fact Sheet] is why [product] tastes different."'
+          example: '"Our 18-hour slow brioche fermentation is why every bite stays tender." (11 words)'
+          tip: Numbers from the Client Fact Sheet beat vague adjectives like 'delicious' every time.
+        - title: 4. Before-vs-After Contrast
+          sub: Contrast status quo against the upgrade
+          formula: '"Stop settling for [bad outcome]. Here is what [good outcome] looks like."'
+          example: '"Stop settling for rubbery grocery bread. Here is real handcrafted brioche." (11 words)'
+          tip: Pair with a candid close-up texture photo showing the real difference.
+        - title: 5. Direct Buyer Qualifier
+          sub: Flag your exact local buyer in line 1
+          formula: '"For [specific audience] in [location] who want [concrete result]."'
+          example: '"For Quezon City dessert lovers craving authentic, aged Queso de Bola." (11 words)'
+          tip: Calls out location and desire within the first 80 characters before '...See More'.
   - id: l8-s6
     kind: table
     kicker: Platform limits & safe zones

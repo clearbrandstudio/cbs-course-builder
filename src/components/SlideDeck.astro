@@ -339,6 +339,59 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
         </div>
       )}
 
+      {/* Motorcycle Model Gears Fallback in Self-Paced Portal */}
+      {slide.kind === 'lab-moto' && slide.labConfig?.gears && (
+        <ol class="step-list">
+          {slide.labConfig.gears.map((g: any) => (
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">{g.gear}</span>
+              <div>
+                <div class="step-title">{g.name} — {g.modelTier}</div>
+                <p class="step-detail">{g.useCase}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {/* 60/30/10 Funnel Fallback in Self-Paced Portal */}
+      {slide.kind === 'lab-funnel' && slide.labConfig?.tiers && (
+        <ol class="step-list">
+          {slide.labConfig.tiers.map((t: any, idx: number) => (
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">{idx + 1}</span>
+              <div>
+                <div class="step-title">{t.pct} {t.label}</div>
+                <p class="step-detail">{t.goal} Example: {t.example}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {/* Rate Calculator Fallback in Self-Paced Portal */}
+      {slide.kind === 'lab-ratecalc' && (
+        <div class="code-panel">
+          <div class="code-panel-bar"><span>Gross Hourly Rate Formula ($15/hr Net Floor)</span></div>
+          <pre><code>{`Target Net Floor: $15.00 / hr\n10% Upwork Fee: $15.00 / 0.90 = $16.67 / hr\n15% Full Buffer: $15.00 / 0.85 = $17.65 / hr (Quote $16.70–$18.00 / hr)`}</code></pre>
+        </div>
+      )}
+
+      {/* Hook Formula List in Self-Paced Portal */}
+      {slide.kind === 'lab-inspector' && slide.labConfig?.items && (
+        <ol class="step-list">
+          {slide.labConfig.items.map((item: any, iIdx: number) => (
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">{iIdx + 1}</span>
+              <div>
+                <div class="step-title">{item.title} — {item.formula}</div>
+                <p class="step-detail">{item.example}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
       {/* Callout Box */}
       {slide.callout && (
         <aside class="callout" data-tone={slide.callout.tone} aria-label={slide.callout.title}>

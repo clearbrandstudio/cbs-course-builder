@@ -1,4 +1,4 @@
-# Nano Banana Pro Prompt Sheet — AI Growth Operator Agency Playbook
+# Nano Banana Pro Prompt Sheet — AI Growth Operator Training
 
 Drop your rendered 16:9 PNG/JPG/WebP files into `source/images/module-01/` using the exact filenames below, then run `npm run build-course` to swap them into the slide deck automatically.
 
@@ -9,7 +9,7 @@ Bright natural daylight, 35mm documentary editorial photography, clean CBS Dayli
 
 ## 0. Course / Module Cover (`cover.png`)
 ```text
-Minimalist sunlit modern creative studio desk representing "AI Growth Operator Agency Playbook", clean architectural composition, closed linen notebook with cobalt pen, bright matte desk surface, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Minimalist sunlit modern creative studio desk representing "AI Growth Operator Training", clean architectural composition, closed linen notebook with cobalt pen, bright matte desk surface, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
 ## 1. The Profit-Center Shift & Named Skill Positioning (`lesson-01.png`)
@@ -55,11 +55,6 @@ Candid 35mm daylight storytelling photograph illustrating "Run all four passes i
 ## 5. Workspace Setup, Safe Habits & The 1-to-5 Content Engine (`lesson-05.png`)
 ```text
 Candid daylight editorial still life illustrating "Workspace Setup, Safe Habits & The 1-to-5 Content Engine" (Configure an agency-safe workspace and turn one core client asset into a balanced 60/30/10 weekly content calendar.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
-```
-
-### Slide Visual: Balance every weekly calendar by buyer temperature (`metaphor-60-30-10-funnel.png`)
-```text
-Candid 35mm daylight storytelling photograph illustrating "Balance every weekly calendar by buyer temperature" (Three-tier glass funnel showing 60 percent blue Cold content, 30 percent amber Warm proof, and 10 percent green Hot offers), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
 ## 6. Conversion Product Copy, Anti-AI Visuals & Client Handoff (`lesson-06.png`)

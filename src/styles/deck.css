@@ -1,5 +1,5 @@
-/* Hallmark v2 — CBS 2026+ Daylight EdTech Full-Screen 16:9 Live Training Slide Deck */
-/* Critique: Locked 100dvh three-row Keynote app shell (60px top bar, 1fr anti-clipping stage, 56px segmented progress bar) with zero literal colors or fonts past :root. */
+/* Hallmark v2 — CBS 2026+ Daylight EdTech Immersive 16:9 Live Training Slide Deck */
+/* Critique: Locked 100dvh Keynote stage with ambient daylight depth, staggered slide choreography, Laser Spotlight (L), Step-Reveal (B), and Chapter Quick-Jump — zero literal colors or fonts past :root. */
 
 @layer deck {
   html.deck-root,
@@ -21,6 +21,9 @@
     inline-size: 100%;
     max-inline-size: 100%;
     overflow: hidden;
+    background-image:
+      radial-gradient(circle at 12% 18%, var(--accent-soft) 0%, transparent 45%),
+      radial-gradient(circle at 88% 82%, var(--success-soft) 0%, transparent 42%);
   }
 
   /* Row 1: 60px Top Bar */
@@ -35,53 +38,40 @@
     min-height: 0;
     min-width: 0;
     overflow: hidden;
-  }
-
-  .deck-desktop-only {
-    display: none;
-  }
-
-  @media (min-width: 40rem) {
-    .deck-desktop-only {
-      display: inline-flex;
-    }
-  }
-
-  @media (max-width: 39.99rem) {
-    .deck-topbar .brand-badge {
-      font-size: 0.72rem;
-      padding: 0.25rem 0.5rem;
-    }
+    z-index: 20;
   }
 
   .deck-top-left,
   .deck-top-right {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
     min-width: 0;
   }
 
-  .deck-chapter-pill {
+  .deck-chapter-select {
     display: none;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.3rem 0.8rem;
+    appearance: none;
+    padding: 0.35rem 1.85rem 0.35rem 0.85rem;
     border-radius: var(--radius-pill);
     background-color: var(--bg-subtle);
     border: 1px solid var(--border);
-    color: var(--ink-secondary);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
     font-size: var(--text-xs);
     font-weight: 600;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-inline-size: 28rem;
+    max-inline-size: 24rem;
+    cursor: pointer;
+    background-image: linear-gradient(45deg, transparent 50%, var(--ink-secondary) 50%),
+      linear-gradient(135deg, var(--ink-secondary) 50%, transparent 50%);
+    background-position: calc(100% - 14px) 50%, calc(100% - 9px) 50%;
+    background-size: 5px 5px, 5px 5px;
+    background-repeat: no-repeat;
   }
 
   @media (min-width: 58rem) {
-    .deck-chapter-pill {
-      display: inline-flex;
+    .deck-chapter-select {
+      display: inline-block;
     }
   }
 
@@ -114,12 +104,18 @@
     text-decoration: none;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
 
   .deck-icon-btn:hover {
     background-color: var(--bg-subtle);
     border-color: var(--ink-muted);
+  }
+
+  .deck-icon-btn[aria-pressed="true"] {
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
   }
 
   .deck-icon-btn-primary {
@@ -134,33 +130,73 @@
     color: var(--ink-inverse);
   }
 
-  /* Row 2: 1fr Centered Widescreen Stage */
+  .deck-desktop-only {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .deck-desktop-only {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .deck-topbar .brand-badge {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.5rem;
+    }
+  }
+
+  /* Row 2: 1fr Centered Widescreen Keynote Stage */
   .deck-stage-wrap {
     min-height: 0;
     min-width: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     place-items: center;
-    padding: clamp(0.5rem, 1.5vw, 1.5rem);
+    padding: clamp(0.5rem, 1.5vw, 1.4rem);
     overflow: hidden;
   }
 
   .deck-stage {
     width: min(100%, 85rem);
     block-size: 100%;
-    max-block-size: 48rem;
+    max-block-size: 48.5rem;
     min-height: 0;
     min-width: 0;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
 
+  @keyframes deckSlideEnter {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.994);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes deckItemReveal {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
   .deck-slide {
     background-color: var(--bg-surface);
     border: 1px solid var(--border);
+    border-block-start: 4px solid var(--accent);
     border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
-    padding: clamp(1rem, 2.2vw, 2.5rem);
+    box-shadow: var(--shadow-pop);
+    padding: clamp(1rem, 2.2vw, 2.4rem);
     min-height: 0;
     min-width: 0;
     width: 100%;
@@ -170,20 +206,63 @@
     flex-direction: column;
   }
 
-  .deck-slide-inner {
-    margin-block: auto;
-    width: 100%;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(0.85rem, 1.5vw, 1.45rem);
+  .deck-slide[data-active="true"] {
+    animation: deckSlideEnter 240ms var(--ease-out) both;
   }
 
   .deck-slide[hidden] {
     display: none;
   }
 
-  /* Title / Cover Slide Layout */
+  .deck-slide-inner {
+    margin-block: auto;
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.85rem, 1.4vw, 1.4rem);
+  }
+
+  /* Choreographed Stagger on Active Slide Items */
+  .deck-slide[data-active="true"] .check-list li,
+  .deck-slide[data-active="true"] .deck-step-grid li {
+    animation: deckItemReveal 260ms var(--ease-out) both;
+  }
+
+  .deck-slide[data-active="true"] .check-list li:nth-child(2),
+  .deck-slide[data-active="true"] .deck-step-grid li:nth-child(2) {
+    animation-delay: 55ms;
+  }
+
+  .deck-slide[data-active="true"] .check-list li:nth-child(3),
+  .deck-slide[data-active="true"] .deck-step-grid li:nth-child(3) {
+    animation-delay: 110ms;
+  }
+
+  .deck-slide[data-active="true"] .check-list li:nth-child(4),
+  .deck-slide[data-active="true"] .deck-step-grid li:nth-child(4) {
+    animation-delay: 165ms;
+  }
+
+  .deck-slide[data-active="true"] .check-list li:nth-child(5),
+  .deck-slide[data-active="true"] .deck-step-grid li:nth-child(5) {
+    animation-delay: 220ms;
+  }
+
+  /* Presenter Step-by-Step Build Mode ([B]) */
+  .deck-slide [data-reveal-item][data-revealed="false"] {
+    opacity: 0.14;
+    transform: translateY(4px);
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+
+  .deck-slide [data-reveal-item][data-revealed="true"] {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  }
+
+  /* Title / Cover & Split Stage Layouts */
   .deck-cover-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -210,14 +289,14 @@
   }
 
   .deck-slide-title {
-    font-size: clamp(1.5rem, 1.15rem + 1.6vw, 2.55rem);
+    font-size: clamp(1.45rem, 1.1rem + 1.55vw, 2.45rem);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -0.025em;
   }
 
   .deck-slide-lead {
-    font-size: clamp(1rem, 0.94rem + 0.35vw, 1.25rem);
+    font-size: clamp(0.98rem, 0.92rem + 0.32vw, 1.22rem);
     color: var(--ink-secondary);
     max-inline-size: 62ch;
     line-height: 1.5;
@@ -226,12 +305,26 @@
   /* Chapter Opener Banner */
   .deck-chapter-card {
     border-inline-start: 5px solid var(--accent);
-    padding-inline-start: clamp(1rem, 2vw, 1.75rem);
+    padding-inline-start: clamp(0.9rem, 1.8vw, 1.6rem);
     display: grid;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
-  /* Balanced 2-Column Stage Grid (anti-clipping minmax(0, 1fr) + min-height: 0) */
+  .deck-chapter-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--accent);
+    color: var(--ink-inverse);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+  }
+
+  /* Balanced 2-Column Stage Grid */
   .deck-two-col {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -254,8 +347,9 @@
     border: 1px solid var(--border);
     background-color: var(--bg-subtle);
     aspect-ratio: 16 / 10;
-    max-block-size: 24rem;
+    max-block-size: 26rem;
     width: 100%;
+    box-shadow: var(--shadow-card);
   }
 
   .deck-visual-frame img {
@@ -274,10 +368,318 @@
     border: 1px solid var(--border);
     font-size: var(--text-xs);
     color: var(--ink-primary);
-    font-weight: 500;
+    font-weight: 600;
   }
 
-  /* Compact step grid for Keynote slides so 4–5 steps fit cleanly in 16:9 */
+  /* Interactive Rate Calculator Lab */
+  .rate-lab-card {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  .rate-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .rate-stat {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 1rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .rate-stat-highlight {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .rate-stat-label {
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+
+  .rate-stat-val {
+    font-family: var(--font-mono);
+    font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.95rem);
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .rate-stat-highlight .rate-stat-val {
+    color: var(--accent);
+  }
+
+  /* Interactive Stage / Niche / Formula Inspector Tabs */
+  .inspector-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: start;
+  }
+
+  @media (min-width: 54rem) {
+    .inspector-grid {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+  }
+
+  .inspector-tabs {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .inspector-tab {
+    display: grid;
+    gap: 0.2rem;
+    text-align: start;
+    padding: 0.8rem 1rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font: inherit;
+    cursor: pointer;
+    transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+
+  .inspector-tab[aria-selected="true"] {
+    border-color: var(--accent);
+    background-color: var(--accent-soft);
+  }
+
+  .inspector-tab-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-sm);
+  }
+
+  .inspector-tab-sub {
+    font-size: var(--text-xs);
+    color: var(--ink-secondary);
+  }
+
+  .inspector-detail {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border);
+    border-inline-start: 4px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  /* Interactive Motorcycle Hill-Climb AI Model Gears Lab */
+  .moto-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-sm);
+    align-items: stretch;
+  }
+
+  @media (min-width: 56rem) {
+    .moto-grid {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    }
+  }
+
+  .moto-stage {
+    position: relative;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--bg-canvas);
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: minmax(14rem, 1fr) auto;
+  }
+
+  .moto-scene-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @keyframes motoWheelSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes motoRoadMove {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -48; }
+  }
+
+  @keyframes motoBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2.5px); }
+  }
+
+  .moto-hill-group {
+    transform-origin: 240px 210px;
+    transition: transform 420ms var(--ease-out);
+  }
+
+  .moto-road-dashes {
+    animation: motoRoadMove var(--moto-speed, 2s) linear infinite;
+  }
+
+  .moto-bike-body {
+    animation: motoBounce var(--moto-speed, 2s) ease-in-out infinite;
+  }
+
+  .moto-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: motoWheelSpin var(--moto-speed, 2s) linear infinite;
+  }
+
+  .moto-gauges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-surface);
+    border-block-start: 1px solid var(--border);
+  }
+
+  .moto-meter-bar {
+    block-size: 0.45rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--bg-subtle);
+    overflow: hidden;
+    margin-block-start: 0.3rem;
+  }
+
+  .moto-meter-fill {
+    block-size: 100%;
+    background-color: var(--accent);
+    border-radius: var(--radius-pill);
+    transition: inline-size 320ms var(--ease-out);
+  }
+
+  .moto-meter-fill-speed {
+    background-color: var(--success);
+  }
+
+  .moto-gear-bar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+
+  .moto-gear-btn {
+    padding: 0.65rem 0.4rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+
+  .moto-gear-btn[aria-selected="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--ink-inverse);
+  }
+
+  /* Interactive Animated 60/30/10 Marketing Funnel Lab */
+  .funnel-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-md);
+    align-items: center;
+  }
+
+  @media (min-width: 54rem) {
+    .funnel-grid {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    }
+  }
+
+  .funnel-stack {
+    display: grid;
+    gap: 0.65rem;
+    justify-items: center;
+  }
+
+  @keyframes funnelPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  .funnel-tier-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    border-radius: var(--radius-md);
+    border: 2px solid transparent;
+    color: var(--ink-inverse);
+    font: inherit;
+    cursor: pointer;
+    text-align: start;
+    opacity: 0.58;
+    transform: scale(0.97);
+    transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+  }
+
+  .funnel-tier-btn[data-tier="cold"] {
+    width: 100%;
+    background-color: var(--accent);
+  }
+
+  .funnel-tier-btn[data-tier="warm"] {
+    width: 84%;
+    background-color: var(--warning);
+  }
+
+  .funnel-tier-btn[data-tier="hot"] {
+    width: 68%;
+    background-color: var(--success);
+  }
+
+  .funnel-tier-btn[aria-selected="true"] {
+    opacity: 1;
+    transform: scale(1.02);
+    box-shadow: var(--shadow-pop);
+    border-color: var(--ink-primary);
+    animation: funnelPulse 2.4s ease-in-out infinite;
+  }
+
+  .funnel-pct {
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+    font-weight: 800;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .moto-road-dashes,
+    .moto-bike-body,
+    .moto-wheel,
+    .funnel-tier-btn[aria-selected="true"] {
+      animation: none;
+    }
+    .moto-hill-group,
+    .moto-meter-fill,
+    .funnel-tier-btn {
+      transition: none;
+    }
+  }
+
+  /* Compact step grid */
   .deck-step-grid {
     list-style: none;
     margin: 0;
@@ -294,7 +696,7 @@
   }
 
   .deck-slide .code-panel pre {
-    max-block-size: 14.5rem;
+    max-block-size: 14rem;
     font-size: clamp(0.78rem, 0.75rem + 0.14vw, 0.875rem);
   }
 
@@ -304,7 +706,7 @@
 
   .deck-slide .data-table th,
   .deck-slide .data-table td {
-    padding: 0.65rem 0.85rem;
+    padding: 0.62rem 0.85rem;
   }
 
   /* Row 3: 56px Bottom Bar */
@@ -317,6 +719,7 @@
     background-color: var(--bg-surface);
     border-block-start: 1px solid var(--border);
     min-height: 0;
+    z-index: 20;
   }
 
   .deck-segments {
@@ -382,7 +785,7 @@
     white-space: nowrap;
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 72rem) {
     .deck-hint {
       display: inline;
     }
@@ -394,7 +797,64 @@
     gap: 0.5rem;
   }
 
-  /* [G] Slide Index Grid Dialog (Native <dialog> per Modern Web Guidance) */
+  /* Laser Pointer Spotlight Overlay ([L]) */
+  .deck-laser {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 999px;
+    border: 3px solid var(--danger);
+    background-color: rgba(220, 38, 38, 0.16);
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0.12);
+    pointer-events: none;
+    z-index: 80;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0);
+    transition: opacity 120ms ease;
+  }
+
+  body.laser-active .deck-laser {
+    opacity: 1;
+  }
+
+  /* Coach Speaker Cue Drawer ([N]) */
+  .deck-notes-drawer {
+    position: fixed;
+    inset-inline-end: 1.25rem;
+    inset-block-end: 4.5rem;
+    width: min(100% - 2rem, 26rem);
+    background-color: var(--ink-primary);
+    color: var(--ink-inverse);
+    border-radius: var(--radius-md);
+    padding: 1rem 1.15rem;
+    box-shadow: var(--shadow-pop);
+    z-index: 60;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .deck-notes-drawer[hidden] {
+    display: none;
+  }
+
+  .deck-notes-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent-border);
+  }
+
+  .deck-notes-body {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--ink-inverse);
+  }
+
+  /* [G] Slide Index Grid Dialog */
   dialog.deck-grid-modal {
     width: min(100% - 2rem, 74rem);
     max-block-size: 86dvh;
@@ -474,21 +934,28 @@
     color: var(--ink-muted);
   }
 
-  /* Hide text label on small phones to keep topbar one clean row */
   .deck-btn-label {
     display: none;
   }
 
-  @media (min-width: 44rem) {
+  @media (min-width: 52rem) {
     .deck-btn-label {
       display: inline;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .deck-slide[data-active="true"],
+    .deck-slide[data-active="true"] .check-list li,
+    .deck-slide[data-active="true"] .deck-step-grid li {
+      animation: none;
+    }
+
     .deck-icon-btn,
     .deck-seg,
-    .deck-thumb-btn {
+    .deck-thumb-btn,
+    .inspector-tab,
+    .deck-slide [data-reveal-item] {
       transition: none;
     }
   }

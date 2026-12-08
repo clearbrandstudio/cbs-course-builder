@@ -37,6 +37,10 @@ const slideSchema = z.object({
       'lab-flipcards',
       'lab-scorecard',
       'lab-timer',
+      'lab-ratecalc',
+      'lab-inspector',
+      'lab-moto',
+      'lab-funnel',
       'takeaways',
     ])
     .default('concept'),

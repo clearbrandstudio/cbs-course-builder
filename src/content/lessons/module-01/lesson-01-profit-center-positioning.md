@@ -80,23 +80,22 @@ slides:
           - Very low
       highlightLastRow: true
   - id: l1-s4
-    kind: concept
-    kicker: The $15/hr net target floor
+    kind: lab-ratecalc
+    kicker: Live Interactive Rate Calculator ($15/hr Net Floor)
     headline: Price upward from your real take-home cash
-    lead: Upwork takes a flat 10% fee plus 1% to 2% for withdrawal rails. Build a 15% buffer into every
-      quote.
+    lead: Drag the slider during class to see the exact Upwork gross rate needed to protect your net
+      hourly floor.
     callout:
       title: Operational pricing rule
-      body: Quote $16.70 to $18.00 per hour so you take home at least $15.00 net cash per billable hour.
+      body: Upwork takes 10% plus transfer buffers (~15% total). Quote $16.70–$18.00/hr to net $15.00 pure
+        cash.
       tone: info
-    codeBlock:
-      label: Gross hourly rate formula
-      language: text
-      code: |
-        Target Net Floor: $15.00 / hr
-        10% Platform Fee: $15.00 / 0.90 = $16.67 / hr
-        15% Total Operational Buffer: $15.00 / 0.85 = $17.65 / hr
-        Agency Baseline Quote: $16.70 to $18.00 / hr
+    labConfig:
+      defaultNet: 15
+      minNet: 10
+      maxNet: 50
+      defaultBuffer: 15
+      hoursPerWeek: 20
   - id: l1-s5
     kind: example
     kicker: Named skill positioning example

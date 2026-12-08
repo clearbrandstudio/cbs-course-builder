@@ -112,9 +112,9 @@ slides:
   - id: l4-s5
     kind: concept
     kicker: 6 Auto-Fail Red Lines
-    headline: One red-line error triggers instant rejection without review
-    lead: Check these six red lines plus the 13-Point QA Checklist before every Operations Manager
-      handoff.
+    headline: One red-line error costs you the client immediately
+    lead: Check these six red lines plus the 13-Point QA Checklist before sending any deliverable to a
+      client.
     bullets:
       - "1. Hallucinated Claims: Any invented price, discount, ingredient, address, or delivery
         policy."

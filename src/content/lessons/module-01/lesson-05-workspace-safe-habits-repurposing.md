@@ -59,41 +59,46 @@ slides:
       - 4. Treat every unchecked AI number, date, or address as wrong until verified.
       - "5. Keep tools separated: LLMs draft, Google Docs audit, Canva handles graphic typography."
     callout:
-      title: 90-Minute Live Cohort Rhythm
-      body: 10m Homework Incognito Check -> 15m Business Logic -> 20m Live Demo -> 5m Break -> 30m
-        Mics-Muted Sprint -> 8m Hot-Seat Red-Pen -> 2m Handoff.
+      title: First-day privacy check
+      body: Open your AI tool settings right now and switch OFF 'Improve the model for everyone' so client
+        briefs stay strictly confidential.
       tone: info
   - id: l5-s4
-    kind: table
-    kicker: The 60/30/10 content funnel
-    headline: Balance every weekly calendar by buyer temperature
-    lead: Posting only sales promos repels strangers. Match content ratios to audience awareness.
-    table:
-      caption: Weekly social calendar mix across Cold, Warm, and Hot stages
-      headers:
-        - Share & Tier
-        - Who it targets
-        - Goal
-        - Content focus
-      rows:
-        - - 60% Cold
-          - People who don't know the brand yet
-          - Stop the scroll and solve a real friction
-          - Practical tips, behind-the-scenes truths, common mistakes
-        - - 30% Warm
-          - Buyers comparing options
-          - Build craft authority and trust
-          - Process breakdowns, real ingredients, verified reviews
-        - - 10% Hot
-          - Buyers ready to order now
-          - Low-friction conversion
-          - Clear box pricing, batch cutoff alerts, ordering steps
-      highlightLastRow: true
-    image:
-      src: /images/module-01/metaphor-60-30-10-funnel.svg
-      alt: Three-tier glass funnel showing 60 percent blue Cold content, 30 percent amber Warm proof, and
-        10 percent green Hot offers
-      caption: 60% Cold value + 30% Warm proof earns trust for 10% Hot offers.
+    kind: lab-funnel
+    kicker: Interactive 60 / 30 / 10 Marketing Funnel
+    headline: "Match every post to buyer temperature: Cold, Warm, Hot"
+    lead: Click each animated funnel tier during class to show how Cold value builds trust before Warm
+      proof and Hot offers.
+    labConfig:
+      tiers:
+        - id: cold
+          pct: 60%
+          label: Cold Audience — Problem-Aware
+          tone: accent
+          who: Strangers scrolling fast who have never heard of your client's brand.
+          goal: Stop the scroll in 3 seconds by naming a real everyday frustration — zero hard selling.
+          example: '"Most ensaymada uses cheap margarine. Here is why 18-hour pure butter brioche stays soft
+            for 3 days."'
+          cta: Save this tip / drop a comment — never scream 'Buy now!' at cold traffic.
+        - id: warm
+          pct: 30%
+          label: Warm Audience — Solution-Aware & Proof
+          tone: warning
+          who: Interested shoppers comparing options and deciding whether to trust the brand.
+          goal: Prove craftsmanship with behind-the-scenes process, real ingredients, and verified customer
+            results.
+          example: '"Baked fresh at 5:00 AM daily with 100% Anchor butter and aged Queso de Bola — watch our
+            morning batch pull."'
+          cta: Invite questions in DM or link to the detailed product page.
+        - id: hot
+          pct: 10%
+          label: Hot Audience — Decision-Ready Buyers
+          tone: success
+          who: Buyers already convinced who just need clear pricing, cutoff time, and one frictionless step.
+          goal: Convert immediately with zero confusion and a single concrete call to action.
+          example: "\"Box of 6 is ₱380, Box of 12 is ₱720. Today's batch closes at 3:00 PM — DM your box size
+            and book Grab/Lalamove.\""
+          cta: One clear action + exact deadline (never stack 3 competing links).
   - id: l5-s5
     kind: example
     kicker: 1-to-5 Repurposing Engine

@@ -1,13 +1,13 @@
 ---
 slug: module-01
 order: 1
-title: AI Growth Operator Agency Playbook
-subtitle: Clear Brand Studio — Coach-Level Training & Operations Manual
-audience: Aspiring AI Growth Operators, freelance marketers, and content producers moving from
-  low-rate admin tasks to revenue-focused client delivery.
-summary: Eight practical lessons turning raw client notes into fact-checked social engines,
-  conversion product copy, documentary visuals, and reusable AI workflows — with zero hype and
-  strict human QA.
+title: AI Growth Operator Training
+subtitle: From Beginner VA to High-Value Marketing & AI Specialist
+audience: Complete beginners, undergraduates, and aspiring VAs looking to land $15–$45+/hr marketing
+  jobs on Upwork — no prior marketing background required.
+summary: Eight visual, hands-on chapters that take you from zero marketing experience to building
+  fact-checked social calendars, conversion product copy, clean visuals, and Upwork-ready
+  portfolios.
 outcomes:
   - Position yourself as a revenue-driving specialist and price above a $15/hr net floor.
   - Run the 5-Gear Prompting Transmission and CRIT interview brake to stop AI hallucinations.
