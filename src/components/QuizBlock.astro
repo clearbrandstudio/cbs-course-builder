@@ -1,0 +1,208 @@
+---
+import Icon from './Icon.astro';
+
+export interface QuizQuestion {
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
+
+export interface Props {
+  lessonKey: string;
+  questions: QuizQuestion[];
+  nextLessonUrl?: string;
+  nextLessonTitle?: string;
+  moduleUrl: string;
+}
+
+const { lessonKey, questions, nextLessonUrl, nextLessonTitle, moduleUrl } = Astro.props;
+---
+
+<section class="quiz-card quiz-section" aria-labelledby="quiz-heading" data-quiz-root={lessonKey}>
+  <div class="stack-xs">
+    <span class="section-kicker">End-of-lesson knowledge check</span>
+    <h2 id="quiz-heading">3-Question Quick Quiz</h2>
+    <p class="lead-text">Pick one answer per question for instant feedback. Passing saves your lesson progress automatically.</p>
+  </div>
+
+  <form class="stack-sm" data-quiz-form>
+    {questions.map((q, qIdx) => (
+      <fieldset class="quiz-question" data-q-index={qIdx} data-correct={q.correctIndex} data-explanation={q.explanation}>
+        <legend>
+          {qIdx + 1}. {q.question}
+        </legend>
+        <div class="stack-xs">
+          {q.options.map((opt, oIdx) => (
+            <label class="quiz-option" data-opt-index={oIdx}>
+              <input type="radio" name={`q-${lessonKey}-${qIdx}`} value={oIdx} />
+              <span>{opt}</span>
+            </label>
+          ))}
+        </div>
+        <div class="quiz-feedback" data-feedback hidden aria-live="polite"></div>
+      </fieldset>
+    ))}
+
+    <div class="row-wrap">
+      <button type="submit" class="btn btn-primary">
+        <Icon name="check-circle" size={18} />
+        <span>Check answers &amp; save progress</span>
+      </button>
+      <button type="button" class="btn btn-ghost" data-quiz-reset>
+        <Icon name="rotate-ccw" size={16} />
+        <span>Reset quiz</span>
+      </button>
+    </div>
+  </form>
+
+  <div class="callout" data-tone="info" data-quiz-summary hidden aria-live="polite">
+    <div class="callout-title" data-summary-title></div>
+    <p data-summary-body></p>
+    <div class="row-wrap" style="margin-block-start: 0.4rem;">
+      {nextLessonUrl ? (
+        <a href={nextLessonUrl} class="btn btn-success">
+          <span>Continue to {nextLessonTitle || 'Next lesson'}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      ) : (
+        <a href="/certificate/" class="btn btn-success">
+          <Icon name="award" size={16} />
+          <span>Claim your completion certificate</span>
+        </a>
+      )}
+      <a href={moduleUrl} class="btn">
+        <span>Back to module overview</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-quiz-root]').forEach((root) => {
+      const lessonKey = root.getAttribute('data-quiz-root');
+      const form = root.querySelector('[data-quiz-form]');
+      const resetBtn = root.querySelector('[data-quiz-reset]');
+      const summary = root.querySelector('[data-quiz-summary]');
+      const summaryTitle = root.querySelector('[data-summary-title]');
+      const summaryBody = root.querySelector('[data-summary-body]');
+      const fieldsets = Array.from(root.querySelectorAll('fieldset[data-q-index]'));
+
+      // Instant single-question feedback on radio change
+      fieldsets.forEach((fs) => {
+        const correct = Number(fs.getAttribute('data-correct'));
+        const explanation = fs.getAttribute('data-explanation') || '';
+        const feedback = fs.querySelector('[data-feedback]');
+        const options = Array.from(fs.querySelectorAll('.quiz-option'));
+
+        fs.addEventListener('change', (e) => {
+          const input = e.target;
+          if (!input || input.type !== 'radio') return;
+          const picked = Number(input.value);
+          options.forEach((optEl) => {
+            const idx = Number(optEl.getAttribute('data-opt-index'));
+            optEl.removeAttribute('data-state');
+            if (idx === picked) {
+              optEl.setAttribute('data-state', picked === correct ? 'correct' : 'wrong');
+            }
+          });
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.setAttribute('data-result', picked === correct ? 'correct' : 'wrong');
+            feedback.textContent =
+              picked === correct
+                ? `Correct — ${explanation}`
+                : `Not quite — ${explanation}`;
+          }
+        });
+      });
+
+      // Restore previous score if already completed
+      if (window.cbsStorage) {
+        const saved = window.cbsStorage.read();
+        if (saved.scores && saved.scores[lessonKey]) {
+          const s = saved.scores[lessonKey];
+          summary.hidden = false;
+          summary.setAttribute('data-tone', s.score === s.total ? 'success' : 'info');
+          summaryTitle.textContent = `Previously completed — Score ${s.score}/${s.total}`;
+          summaryBody.textContent = 'Your progress is saved. You can retake the quiz anytime or continue forward.';
+        }
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let score = 0;
+        let answered = 0;
+
+        fieldsets.forEach((fs) => {
+          const correct = Number(fs.getAttribute('data-correct'));
+          const explanation = fs.getAttribute('data-explanation') || '';
+          const checked = fs.querySelector('input[type="radio"]:checked');
+          const feedback = fs.querySelector('[data-feedback]');
+          const options = Array.from(fs.querySelectorAll('.quiz-option'));
+
+          if (!checked) {
+            if (feedback) {
+              feedback.hidden = false;
+              feedback.setAttribute('data-result', 'wrong');
+              feedback.textContent = 'Please select an answer above.';
+            }
+            return;
+          }
+
+          answered++;
+          const picked = Number(checked.value);
+          if (picked === correct) score++;
+
+          options.forEach((optEl) => {
+            const idx = Number(optEl.getAttribute('data-opt-index'));
+            optEl.removeAttribute('data-state');
+            if (idx === correct) optEl.setAttribute('data-state', 'correct');
+            else if (idx === picked && picked !== correct) optEl.setAttribute('data-state', 'wrong');
+          });
+
+          if (feedback) {
+            feedback.hidden = false;
+            feedback.setAttribute('data-result', picked === correct ? 'correct' : 'wrong');
+            feedback.textContent =
+              picked === correct
+                ? `Correct — ${explanation}`
+                : `Review this rule — ${explanation}`;
+          }
+        });
+
+        if (answered < fieldsets.length) {
+          window.cbsToast('Please answer every question first');
+          return;
+        }
+
+        const total = fieldsets.length;
+        const passed = score >= Math.ceil(total * 0.66);
+        summary.hidden = false;
+        summary.setAttribute('data-tone', passed ? 'success' : 'warning');
+        summaryTitle.textContent = passed
+          ? `Lesson complete — You scored ${score} of ${total}`
+          : `Scored ${score} of ${total} — Review feedback and retry`;
+        summaryBody.textContent = passed
+          ? 'Your completion is saved in this browser and counted toward your certificate.'
+          : 'Check the highlighted explanations above and click Reset quiz to aim for 100%.';
+
+        if (passed && window.cbsStorage) {
+          window.cbsStorage.markLesson(lessonKey, { score, total, date: new Date().toISOString().slice(0, 10) });
+          window.cbsToast('Lesson progress saved');
+        }
+      });
+
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        fieldsets.forEach((fs) => {
+          fs.querySelectorAll('.quiz-option').forEach((o) => o.removeAttribute('data-state'));
+          const fb = fs.querySelector('[data-feedback]');
+          if (fb) fb.hidden = true;
+        });
+        summary.hidden = true;
+      });
+    });
+  })();
+</script>

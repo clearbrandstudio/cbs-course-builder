@@ -1,0 +1,57 @@
+/* Hallmark v2 — Fullscreen 16:9 Presenter Mode (CBS Daylight EdTech) */
+/* Critique: Locked 16:9 stage centered inside viewport with zero clipping, clean top/bottom bars for Google Meet & Zoom screen sharing. */
+
+body.presenter-active {
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+body.presenter-active .site-header,
+body.presenter-active .site-footer,
+body.presenter-active .lesson-breadcrumb,
+body.presenter-active .quiz-section,
+body.presenter-active .lesson-footer-nav {
+  display: none;
+}
+
+body.presenter-active .page-main {
+  padding: 0;
+  min-block-size: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+body.presenter-active .container-reading {
+  width: 100%;
+  max-inline-size: 100%;
+  padding: 0.75rem;
+  display: grid;
+  place-items: center;
+}
+
+body.presenter-active .slide-deck-shell {
+  width: min(100%, calc((100dvh - 1.5rem) * 16 / 9), 86rem);
+  aspect-ratio: 16 / 9;
+  max-block-size: calc(100dvh - 1.5rem);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.65rem;
+}
+
+body.presenter-active .slide-card {
+  overflow-y: auto;
+  min-height: 0;
+  padding: var(--space-md) var(--space-lg);
+  align-content: center;
+}
+
+body.presenter-active .slide-card .code-panel pre {
+  max-block-size: 13rem;
+}
+
+@media (max-width: 48rem) {
+  body.presenter-active .slide-deck-shell {
+    aspect-ratio: auto;
+    block-size: calc(100dvh - 1rem);
+  }
+}

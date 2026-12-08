@@ -1,0 +1,151 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ProgressBar from '../components/ProgressBar.astro';
+
+const modules = (await getCollection('modules')).sort((a, b) => a.data.order - b.data.order);
+const lessons = (await getCollection('lessons')).sort((a, b) => {
+  if (a.data.moduleSlug !== b.data.moduleSlug) return a.data.moduleSlug.localeCompare(b.data.moduleSlug);
+  return a.data.order - b.data.order;
+});
+
+const allLessonIds = lessons.map((l) => `${l.data.moduleSlug}/${l.data.lessonSlug}`);
+const moduleNames = modules.map((m) => m.data.title);
+---
+
+<BaseLayout
+  title="Completion Certificate"
+  description="Track your course completion and print your Clear Brand Studio certificate."
+  currentPath="/certificate/"
+>
+  <div class="container-reading stack-md">
+    <section class="surface-card stack-sm no-print" aria-labelledby="cert-controls-heading">
+      <span class="section-kicker">Course completion</span>
+      <h1 id="cert-controls-heading">Completion Certificate</h1>
+      <ProgressBar id="cert-progress" label="Verified lesson progress" lessonIds={allLessonIds} />
+
+      <div class="grid-2" style="align-items: end;">
+        <div class="stack-xs">
+          <label for="learner-name" style="font-weight: 600; font-size: var(--text-sm);">
+            Your full name for the certificate
+          </label>
+          <input
+            id="learner-name"
+            type="text"
+            autocomplete="name"
+            placeholder="e.g. Maria Santos"
+            style="min-block-size: 2.75rem; padding: 0.55rem 0.85rem; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); font: inherit; background-color: var(--bg-surface); color: var(--ink-primary);"
+          />
+        </div>
+
+        <div class="row-wrap">
+          <button type="button" class="btn btn-primary" onclick="window.print()">
+            <Icon name="printer" size={16} />
+            <span>Print / Save Certificate PDF</span>
+          </button>
+          <a href="/module/module-01/" class="btn">
+            <span>Review lessons</span>
+          </a>
+        </div>
+      </div>
+
+      <p id="cert-status-note" style="font-size: var(--text-sm); color: var(--ink-secondary);"></p>
+    </section>
+
+    <!-- Printable Certificate Frame -->
+    <article
+      class="surface-card certificate-sheet stack-md"
+      aria-label="Course completion certificate"
+      style="padding: var(--space-xl); border: 2px solid var(--accent); text-align: center;"
+    >
+      <div class="stack-xs" style="justify-items: center;">
+        <span class="brand-badge">JO 3D × Clear Brand Studio</span>
+        <span class="section-kicker">Certificate of Practical Completion</span>
+      </div>
+
+      <div class="stack-xs" style="justify-items: center;">
+        <p style="color: var(--ink-secondary);">This certifies that</p>
+        <h2 id="cert-display-name" style="font-size: var(--text-h1); color: var(--accent);">
+          Your Name Here
+        </h2>
+        <p class="lead-text" style="text-align: center;">
+          has completed the practical curriculum, drills, and knowledge checks for
+        </p>
+        <h3 style="font-size: var(--text-h2);">AI Growth Operator Agency Course</h3>
+      </div>
+
+      <div class="row-wrap" style="justify-content: center;">
+        {moduleNames.map((name) => (
+          <span class="meta-pill">{name}</span>
+        ))}
+      </div>
+
+      <div
+        class="grid-3"
+        style="padding-block-start: var(--space-md); border-block-start: 1px solid var(--border); text-align: center;"
+      >
+        <div class="stack-xs">
+          <span style="font-size: var(--text-xs); color: var(--ink-muted);">Verified completion</span>
+          <strong id="cert-completed-tally">0 of {allLessonIds.length} lessons</strong>
+        </div>
+        <div class="stack-xs">
+          <span style="font-size: var(--text-xs); color: var(--ink-muted);">Issued date</span>
+          <strong id="cert-date">—</strong>
+        </div>
+        <div class="stack-xs">
+          <span style="font-size: var(--text-xs); color: var(--ink-muted);">Lead mentor</span>
+          <strong>JO 3D — Clear Brand Studio</strong>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <script is:inline define:vars={{ totalLessons: allLessonIds.length, allLessonIds }}>
+    (function () {
+      const nameInput = document.getElementById('learner-name');
+      const displayName = document.getElementById('cert-display-name');
+      const dateEl = document.getElementById('cert-date');
+      const tallyEl = document.getElementById('cert-completed-tally');
+      const statusNote = document.getElementById('cert-status-note');
+
+      const today = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+      });
+      if (dateEl) dateEl.textContent = today;
+
+      function hydrate() {
+        if (!window.cbsStorage) return;
+        const state = window.cbsStorage.read();
+        const done = allLessonIds.filter((id) => state.completed && state.completed[id]).length;
+        if (tallyEl) tallyEl.textContent = `${done} of ${totalLessons} lessons`;
+        if (state.learnerName && nameInput && displayName) {
+          nameInput.value = state.learnerName;
+          displayName.textContent = state.learnerName;
+        }
+        if (statusNote) {
+          statusNote.textContent =
+            done === totalLessons
+              ? 'All lessons completed — your certificate is ready to print or save as PDF.'
+              : `You have completed ${done} of ${totalLessons} lessons so far. Finish the remaining quizzes to reach 100%, or preview your certificate anytime.`;
+        }
+      }
+
+      if (nameInput && displayName) {
+        nameInput.addEventListener('input', () => {
+          const val = nameInput.value.trim();
+          displayName.textContent = val || 'Your Name Here';
+          if (window.cbsStorage) {
+            const state = window.cbsStorage.read();
+            state.learnerName = val;
+            window.cbsStorage.write(state);
+          }
+        });
+      }
+
+      hydrate();
+    })();
+  </script>
+</BaseLayout>

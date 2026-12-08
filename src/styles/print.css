@@ -1,0 +1,83 @@
+/* Hallmark v2 — Clean Print & PDF Export Stylesheet */
+/* Critique: Strips chrome, expands all slides cleanly with break-inside:avoid, preserves readable ink contrast for ink-saving PDF handouts. */
+
+@media print {
+  @page {
+    size: auto;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .site-header,
+  .site-footer,
+  .no-print,
+  .slide-controls,
+  .slide-topbar,
+  .hero-actions,
+  .copy-btn,
+  .toast {
+    display: none !important;
+  }
+
+  .container,
+  .container-reading {
+    width: 100%;
+    max-inline-size: 100%;
+    margin: 0;
+  }
+
+  .page-main {
+    padding: 0;
+    gap: 1rem;
+  }
+
+  .slide-card,
+  .slide-card[hidden] {
+    display: grid !important;
+    box-shadow: none;
+    border: 1px solid var(--border-strong);
+    padding: 1rem;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .surface-card,
+  .quiz-card,
+  .print-lesson-block {
+    box-shadow: none;
+    border: 1px solid var(--border-strong);
+  }
+
+  .print-lesson-block {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-lesson-block:first-of-type {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .code-panel {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    border: 1px solid var(--border-strong);
+  }
+
+  .code-panel pre {
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  .certificate-sheet {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

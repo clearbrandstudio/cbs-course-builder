@@ -1,0 +1,52 @@
+---
+export interface Props {
+  id: string;
+  label: string;
+  lessonIds: string[];
+}
+
+const { id, label, lessonIds } = Astro.props;
+---
+
+<div class="progress-wrap" data-progress-widget={id} data-lesson-ids={JSON.stringify(lessonIds)}>
+  <div class="progress-meta">
+    <span>{label}</span>
+    <span data-progress-text>0 of {lessonIds.length} completed (0%)</span>
+  </div>
+  <div
+    class="progress-track"
+    role="progressbar"
+    aria-label={label}
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    data-progress-bar
+  >
+    <div class="progress-fill" data-progress-fill></div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    function syncProgressWidgets() {
+      if (!window.cbsStorage) return;
+      const state = window.cbsStorage.read();
+      document.querySelectorAll('[data-progress-widget]').forEach((wrap) => {
+        const ids = JSON.parse(wrap.getAttribute('data-lesson-ids') || '[]');
+        const done = ids.filter((id) => state.completed && state.completed[id]).length;
+        const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+        const textEl = wrap.querySelector('[data-progress-text]');
+        const barEl = wrap.querySelector('[data-progress-bar]');
+        const fillEl = wrap.querySelector('[data-progress-fill]');
+        if (textEl) textEl.textContent = `${done} of ${ids.length} completed (${pct}%)`;
+        if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+        if (fillEl) {
+          fillEl.style.inlineSize = `${pct}%`;
+          fillEl.classList.toggle('progress-fill-complete', pct === 100);
+        }
+      });
+    }
+    syncProgressWidgets();
+    window.addEventListener('cbs:progress-updated', syncProgressWidgets);
+  })();
+</script>

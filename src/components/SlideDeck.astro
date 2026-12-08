@@ -1,0 +1,625 @@
+---
+import Icon from './Icon.astro';
+
+export interface Slide {
+  id: string;
+  kind: string;
+  kicker?: string;
+  headline: string;
+  lead?: string;
+  bullets?: string[];
+  steps?: { title: string; detail: string }[];
+  table?: {
+    caption?: string;
+    headers: string[];
+    rows: string[][];
+    highlightLastRow?: boolean;
+  };
+  callout?: {
+    title: string;
+    body: string;
+    tone: 'info' | 'success' | 'warning' | 'danger';
+  };
+  codeBlock?: {
+    label?: string;
+    language?: string;
+    code: string;
+    copyable?: boolean;
+  };
+  image?: {
+    src: string;
+    alt: string;
+    caption?: string;
+    badge?: string;
+  };
+  labConfig?: Record<string, any>;
+}
+
+export interface Props {
+  lessonTitle: string;
+  moduleTitle: string;
+  lessonOrder: number;
+  durationMinutes: number;
+  slides: Slide[];
+}
+
+const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro.props;
+---
+
+<section class="slide-deck-shell" data-slide-deck aria-label={`${lessonTitle} slide deck`}>
+  <!-- Top Deck Chrome -->
+  <div class="slide-topbar">
+    <div class="row-wrap">
+      <span class="meta-pill meta-pill-accent">Lesson {lessonOrder}</span>
+      <span class="meta-pill">{moduleTitle}</span>
+      <span class="meta-pill">
+        <Icon name="clock" size={14} />
+        <span>{durationMinutes} min</span>
+      </span>
+    </div>
+
+    <div class="row-wrap">
+      <span class="meta-pill" data-slide-counter aria-live="polite">
+        Slide 1 of {slides.length}
+      </span>
+      <button type="button" class="btn" data-presenter-toggle aria-pressed="false">
+        <Icon name="monitor" size={16} />
+        <span data-presenter-label>Presenter 16:9 (P)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide Cards (all visible in print / when JS disabled, stepped interactively when JS active) -->
+  {slides.map((slide, idx) => (
+    <article
+      class="slide-card"
+      data-slide-panel
+      data-slide-index={idx}
+      aria-labelledby={`heading-${slide.id}`}
+    >
+      {slide.image ? (
+        <div class="slide-visual-grid">
+          <div class="stack-sm">
+            {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+            <h1 id={`heading-${slide.id}`} style={idx > 0 ? 'font-size: var(--text-h2);' : undefined}>
+              {slide.headline}
+            </h1>
+            {slide.lead && <p class="lead-text">{slide.lead}</p>}
+          </div>
+
+          <figure class="slide-figure">
+            <img src={slide.image.src} alt={slide.image.alt} loading={idx === 0 ? 'eager' : 'lazy'} />
+            {slide.image.caption && <figcaption>{slide.image.caption}</figcaption>}
+          </figure>
+        </div>
+      ) : (
+        <div class="stack-xs" style="max-inline-size: 62ch;">
+          {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+          {idx === 0 ? (
+            <h1 id={`heading-${slide.id}`}>{slide.headline}</h1>
+          ) : (
+            <h2 id={`heading-${slide.id}`}>{slide.headline}</h2>
+          )}
+          {slide.lead && <p class="lead-text">{slide.lead}</p>}
+        </div>
+      )}
+
+      {/* Bullets */}
+      {slide.bullets && slide.bullets.length > 0 && (
+        <ul class="check-list">
+          {slide.bullets.map((item) => (
+            <li>
+              <span class="check-icon">
+                <Icon name="check-circle" size={18} />
+              </span>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {/* Numbered Steps */}
+      {slide.steps && slide.steps.length > 0 && (
+        <ol class="step-list">
+          {slide.steps.map((step, sIdx) => (
+            <li class="step-item">
+              <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
+              <div>
+                <div class="step-title">{step.title}</div>
+                <p class="step-detail">{step.detail}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {/* Comparison / Spec Table */}
+      {slide.table && (
+        <div class="table-scroll">
+          <table class="data-table">
+            {slide.table.caption && <caption>{slide.table.caption}</caption>}
+            <thead>
+              <tr>
+                {slide.table.headers.map((h) => (
+                  <th scope="col">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {slide.table.rows.map((row, rIdx) => {
+                const isHighlight = Boolean(
+                  slide.table?.highlightLastRow && rIdx === slide.table.rows.length - 1
+                );
+                return (
+                  <tr class={isHighlight ? 'row-highlight' : undefined}>
+                    {row.map((cell, cIdx) =>
+                      cIdx === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                    )}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {/* Copy-Ready Prompt / Code Block */}
+      {slide.codeBlock && (
+        <div class="code-panel">
+          <div class="code-panel-bar">
+            <span>{slide.codeBlock.label || 'Copy-ready template'}</span>
+            {slide.codeBlock.copyable !== false && (
+              <button
+                type="button"
+                class="copy-btn no-print"
+                data-copy-target={`code-${slide.id}`}
+              >
+                <Icon name="copy" size={14} />
+                <span>Copy</span>
+              </button>
+            )}
+          </div>
+          <pre id={`code-${slide.id}`}><code>{slide.codeBlock.code}</code></pre>
+        </div>
+      )}
+
+      {/* CBS Signature Lab 1: Word-Swap Flip-Cards */}
+      {slide.kind === 'lab-flipcards' && slide.labConfig?.cards && (
+        <div class="flip-grid" data-flip-lab>
+          {slide.labConfig.cards.map((card: any) => (
+            <button
+              type="button"
+              class="flip-chip"
+              aria-pressed="false"
+              data-front={card.front}
+              data-why={card.why}
+              data-back={card.back}
+            >
+              <span class="flip-label" data-flip-status>Banned cliché — click to swap</span>
+              <span class="flip-main" data-flip-main>{card.front}</span>
+              <span class="flip-sub" data-flip-sub>{card.why}</span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* CBS Signature Lab 2: Scroll-Stopper Phone Feed Mockup + Live Poll + X-Ray Audit */}
+      {slide.kind === 'lab-xray' && slide.labConfig && (
+        <div class="stack-sm" data-xray-lab>
+          <div class="grid-2">
+            <div class="phone-mockup">
+              <div class="phone-head">
+                <div>
+                  <div class="phone-author">{slide.labConfig.brand} — Draft A</div>
+                  <div class="phone-meta">{slide.labConfig.metaA}</div>
+                </div>
+                <button type="button" class="btn no-print" data-vote="a">
+                  <span>Vote A</span>
+                  <span class="meta-pill" data-vote-count="a">0</span>
+                </button>
+              </div>
+              <p class="phone-copy">{slide.labConfig.postAPlain}</p>
+              <div class="xray-panel-fail" data-xray-reveal hidden>
+                <strong>X-Ray Audit — Fails Auto-Fail Red Line:</strong>
+                <ul class="xray-findings">
+                  {(slide.labConfig.findingsA || []).map((f: string) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div class="phone-mockup">
+              <div class="phone-head">
+                <div>
+                  <div class="phone-author">{slide.labConfig.brand} — Draft B</div>
+                  <div class="phone-meta">{slide.labConfig.metaB}</div>
+                </div>
+                <button type="button" class="btn no-print" data-vote="b">
+                  <span>Vote B</span>
+                  <span class="meta-pill" data-vote-count="b">0</span>
+                </button>
+              </div>
+              <p class="phone-copy">{slide.labConfig.postBPlain}</p>
+              <div class="xray-panel-pass" data-xray-reveal hidden>
+                <strong>X-Ray Audit — Passes 13-Point QA:</strong>
+                <ul class="xray-findings">
+                  {(slide.labConfig.findingsB || []).map((f: string) => (
+                    <li>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="row-wrap no-print">
+            <button type="button" class="btn btn-primary" data-xray-toggle aria-expanded="false">
+              <Icon name="eye" size={16} />
+              <span data-xray-btn-text>Reveal X-Ray Audit</span>
+            </button>
+            <span class="meta-pill" data-poll-summary aria-live="polite">Classroom votes: 0 total</span>
+          </div>
+        </div>
+      )}
+
+      {/* CBS Signature Lab 3: Live 100-Point Agency Rubric Simulator */}
+      {slide.kind === 'lab-scorecard' && slide.labConfig?.criteria && (
+        <div
+          class="stack-sm"
+          data-scorecard-lab
+          data-passing-score={slide.labConfig.passingScore || 80}
+        >
+          <div class="score-banner" data-score-banner data-pass="true" aria-live="polite">
+            <div>
+              <div class="callout-title" data-score-status>Passing — Ready for graduation sign-off</div>
+              <div class="phone-meta">Check any deduction found during Peer QA Swap (80+ required, zero Auto-Fail red lines).</div>
+            </div>
+            <div class="score-number" data-score-value>100 / 100</div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table">
+              <caption>100-Point Agency Graduation Rubric (30 / 20 / 15 / 15 / 10 / 10)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Criterion</th>
+                  <th scope="col">Max pts</th>
+                  <th scope="col">Deduction trigger</th>
+                  <th scope="col" class="no-print">Flag error</th>
+                </tr>
+              </thead>
+              <tbody>
+                {slide.labConfig.criteria.map((c: any) => (
+                  <tr>
+                    <th scope="row">{c.name}</th>
+                    <td>{c.maxPoints}</td>
+                    <td>{c.trigger}</td>
+                    <td class="no-print">
+                      <label class="row-wrap" style="cursor: pointer;">
+                        <input
+                          type="checkbox"
+                          data-deduct-box
+                          data-penalty={c.penalty}
+                          data-autofail={String(Boolean(c.autoFail))}
+                        />
+                        <span>-{c.penalty}{c.autoFail ? ' (Auto-Fail)' : ''}</span>
+                      </label>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* CBS Signature Lab 4: Live Sprint Countdown Timer */}
+      {slide.kind === 'lab-timer' && slide.labConfig?.presets && (
+        <div class="timer-box no-print" data-timer-lab>
+          <div class="stack-xs">
+            <span class="callout-title">Live Sprint Countdown Timer</span>
+            <div class="timer-readout" data-timer-display aria-live="off">60:00</div>
+          </div>
+          <div class="row-wrap">
+            {slide.labConfig.presets.map((p: any) => (
+              <button type="button" class="btn" data-timer-preset={p.seconds}>
+                {p.label}
+              </button>
+            ))}
+            <button type="button" class="btn btn-primary" data-timer-start>
+              <Icon name="play" size={16} />
+              <span data-timer-start-label>Start</span>
+            </button>
+            <button type="button" class="btn btn-ghost" data-timer-reset>
+              <Icon name="rotate-ccw" size={16} />
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Callout Box */}
+      {slide.callout && (
+        <aside class="callout" data-tone={slide.callout.tone} aria-label={slide.callout.title}>
+          <div class="callout-title">{slide.callout.title}</div>
+          <p>{slide.callout.body}</p>
+        </aside>
+      )}
+    </article>
+  ))}
+
+  <!-- Bottom Slide Controls -->
+  <nav class="slide-controls no-print" aria-label="Slide navigation">
+    <button type="button" class="btn" data-prev-slide disabled>
+      <Icon name="arrow-left" size={16} />
+      <span>Back</span>
+    </button>
+
+    <div class="slide-dots" role="group" aria-label="Jump to slide">
+      {slides.map((slide, idx) => (
+        <button
+          type="button"
+          class="slide-step-btn"
+          data-jump-slide={idx}
+          aria-current={idx === 0 ? 'step' : undefined}
+          aria-label={`Slide ${idx + 1}: ${slide.headline}`}
+        >
+          {idx + 1}
+        </button>
+      ))}
+    </div>
+
+    <button type="button" class="btn btn-primary" data-next-slide>
+      <span data-next-label>Next slide</span>
+      <Icon name="arrow-right" size={16} />
+    </button>
+  </nav>
+</section>
+
+<script is:inline>
+  (function () {
+    const deck = document.querySelector('[data-slide-deck]');
+    if (!deck) return;
+
+    const panels = Array.from(deck.querySelectorAll('[data-slide-panel]'));
+    const prevBtn = deck.querySelector('[data-prev-slide]');
+    const nextBtn = deck.querySelector('[data-next-slide]');
+    const nextLabel = deck.querySelector('[data-next-label]');
+    const counter = deck.querySelector('[data-slide-counter]');
+    const jumpBtns = Array.from(deck.querySelectorAll('[data-jump-slide]'));
+    const presenterBtn = deck.querySelector('[data-presenter-toggle]');
+    const presenterLabel = deck.querySelector('[data-presenter-label]');
+
+    let current = 0;
+
+    function render(index) {
+      current = Math.max(0, Math.min(panels.length - 1, index));
+      panels.forEach((p, idx) => {
+        p.hidden = idx !== current;
+      });
+      jumpBtns.forEach((b, idx) => {
+        if (idx === current) b.setAttribute('aria-current', 'step');
+        else b.removeAttribute('aria-current');
+      });
+      if (counter) counter.textContent = `Slide ${current + 1} of ${panels.length}`;
+      if (prevBtn) prevBtn.disabled = current === 0;
+      if (nextBtn) {
+        const isLast = current === panels.length - 1;
+        if (nextLabel) nextLabel.textContent = isLast ? 'Go to quiz' : 'Next slide';
+      }
+    }
+
+    function togglePresenter(forceState) {
+      const nextState =
+        typeof forceState === 'boolean'
+          ? forceState
+          : !document.body.classList.contains('presenter-active');
+      document.body.classList.toggle('presenter-active', nextState);
+      if (presenterBtn) presenterBtn.setAttribute('aria-pressed', String(nextState));
+      if (presenterLabel) {
+        presenterLabel.textContent = nextState ? 'Exit presenter (Esc)' : 'Presenter 16:9 (P)';
+      }
+      if (nextState && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else if (!nextState && document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => render(current - 1));
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (current < panels.length - 1) {
+          render(current + 1);
+        } else {
+          if (document.body.classList.contains('presenter-active')) togglePresenter(false);
+          const quizEl = document.querySelector('[data-quiz-root]');
+          if (quizEl) quizEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    }
+
+    jumpBtns.forEach((b) => {
+      b.addEventListener('click', () => render(Number(b.getAttribute('data-jump-slide'))));
+    });
+
+    if (presenterBtn) presenterBtn.addEventListener('click', () => togglePresenter());
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && document.body.classList.contains('presenter-active')) {
+        document.body.classList.remove('presenter-active');
+        if (presenterBtn) presenterBtn.setAttribute('aria-pressed', 'false');
+        if (presenterLabel) presenterLabel.textContent = 'Presenter 16:9 (P)';
+      }
+    });
+
+    // Keyboard shortcuts (ignore inside form fields)
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        render(current + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        render(current - 1);
+      } else if (e.key.toLowerCase() === 'p' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        togglePresenter();
+      } else if (e.key === 'Escape' && document.body.classList.contains('presenter-active')) {
+        e.preventDefault();
+        togglePresenter(false);
+      }
+    });
+
+    // Support URL hash ?presenter=1 for direct presenter entry
+    if (new URLSearchParams(window.location.search).get('presenter') === '1') {
+      togglePresenter(true);
+    }
+
+    // Lab 1: Flip-cards
+    deck.querySelectorAll('[data-flip-lab] .flip-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const flipped = chip.getAttribute('aria-pressed') === 'true';
+        const next = !flipped;
+        chip.setAttribute('aria-pressed', String(next));
+        const statusEl = chip.querySelector('[data-flip-status]');
+        const mainEl = chip.querySelector('[data-flip-main]');
+        const subEl = chip.querySelector('[data-flip-sub]');
+        if (next) {
+          if (statusEl) statusEl.textContent = 'Plain Grade-8 swap';
+          if (mainEl) mainEl.textContent = chip.getAttribute('data-back');
+          if (subEl) subEl.textContent = `Replaces "${chip.getAttribute('data-front')}"`;
+        } else {
+          if (statusEl) statusEl.textContent = 'Banned cliché — click to swap';
+          if (mainEl) mainEl.textContent = chip.getAttribute('data-front');
+          if (subEl) subEl.textContent = chip.getAttribute('data-why');
+        }
+      });
+    });
+
+    // Lab 2: X-Ray Poll & Audit Reveal
+    deck.querySelectorAll('[data-xray-lab]').forEach((lab) => {
+      const votes = { a: 0, b: 0 };
+      const summary = lab.querySelector('[data-poll-summary]');
+      lab.querySelectorAll('[data-vote]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const side = btn.getAttribute('data-vote');
+          votes[side]++;
+          const badge = lab.querySelector(`[data-vote-count="${side}"]`);
+          if (badge) badge.textContent = String(votes[side]);
+          const total = votes.a + votes.b;
+          const pctA = total ? Math.round((votes.a / total) * 100) : 0;
+          const pctB = total ? Math.round((votes.b / total) * 100) : 0;
+          if (summary) summary.textContent = `Votes: A ${pctA}% (${votes.a}) vs B ${pctB}% (${votes.b})`;
+        });
+      });
+
+      const toggleBtn = lab.querySelector('[data-xray-toggle]');
+      const btnText = lab.querySelector('[data-xray-btn-text]');
+      const panelsReveal = lab.querySelectorAll('[data-xray-reveal]');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const open = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', String(!open));
+          panelsReveal.forEach((p) => {
+            p.hidden = open;
+          });
+          if (btnText) btnText.textContent = open ? 'Reveal X-Ray Audit' : 'Hide X-Ray Audit';
+        });
+      }
+    });
+
+    // Lab 3: Live 100-Point Scorecard Simulator
+    deck.querySelectorAll('[data-scorecard-lab]').forEach((lab) => {
+      const passFloor = Number(lab.getAttribute('data-passing-score') || 80);
+      const banner = lab.querySelector('[data-score-banner]');
+      const statusEl = lab.querySelector('[data-score-status]');
+      const valEl = lab.querySelector('[data-score-value]');
+      const boxes = Array.from(lab.querySelectorAll('[data-deduct-box]'));
+
+      function recalc() {
+        let score = 100;
+        let autoFailed = false;
+        boxes.forEach((box) => {
+          if (box.checked) {
+            score -= Number(box.getAttribute('data-penalty') || 0);
+            if (box.getAttribute('data-autofail') === 'true') autoFailed = true;
+          }
+        });
+        score = Math.max(0, score);
+        const passed = score >= passFloor && !autoFailed;
+        if (valEl) valEl.textContent = `${score} / 100`;
+        if (banner) banner.setAttribute('data-pass', String(passed));
+        if (statusEl) {
+          if (autoFailed) statusEl.textContent = 'AUTO-FAIL RED LINE — Must rewrite & resubmit within 24 hours';
+          else if (passed) statusEl.textContent = 'Passing — Ready for graduation sign-off';
+          else statusEl.textContent = `Below ${passFloor} points — Needs revision before sign-off`;
+        }
+      }
+      boxes.forEach((b) => b.addEventListener('change', recalc));
+    });
+
+    // Lab 4: Sprint Countdown Timer
+    deck.querySelectorAll('[data-timer-lab]').forEach((lab) => {
+      const display = lab.querySelector('[data-timer-display]');
+      const startBtn = lab.querySelector('[data-timer-start]');
+      const startLabel = lab.querySelector('[data-timer-start-label]');
+      const resetBtn = lab.querySelector('[data-timer-reset]');
+      let baseSeconds = 3600;
+      let remaining = baseSeconds;
+      let intervalId = null;
+
+      function draw() {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        if (display) display.textContent = `${m}:${s}`;
+      }
+
+      function stop() {
+        if (intervalId) clearInterval(intervalId);
+        intervalId = null;
+        if (startLabel) startLabel.textContent = 'Start';
+      }
+
+      lab.querySelectorAll('[data-timer-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          stop();
+          baseSeconds = Number(btn.getAttribute('data-timer-preset'));
+          remaining = baseSeconds;
+          draw();
+        });
+      });
+
+      if (startBtn) {
+        startBtn.addEventListener('click', () => {
+          if (intervalId) {
+            stop();
+            return;
+          }
+          if (startLabel) startLabel.textContent = 'Pause';
+          intervalId = setInterval(() => {
+            if (remaining <= 0) {
+              stop();
+              window.cbsToast('Sprint timer finished');
+              return;
+            }
+            remaining--;
+            draw();
+          }, 1000);
+        });
+      }
+
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          stop();
+          remaining = baseSeconds;
+          draw();
+        });
+      }
+      draw();
+    });
+
+    render(0);
+  })();
+</script>

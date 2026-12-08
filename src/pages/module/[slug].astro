@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ProgressBar from '../../components/ProgressBar.astro';
+
+export async function getStaticPaths() {
+  const modules = await getCollection('modules');
+  return modules.map((mod) => ({
+    params: { slug: mod.data.slug },
+    props: { mod },
+  }));
+}
+
+const { mod } = Astro.props;
+const allLessons = (await getCollection('lessons'))
+  .filter((l) => l.data.moduleSlug === mod.data.slug)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const lessonIds = allLessons.map((l) => `${l.data.moduleSlug}/${l.data.lessonSlug}`);
+const firstLessonUrl = allLessons[0]
+  ? `/lesson/${allLessons[0].data.moduleSlug}/${allLessons[0].data.lessonSlug}/`
+  : '/';
+---
+
+<BaseLayout
+  title={mod.data.title}
+  description={mod.data.summary}
+  currentPath={`/module/${mod.data.slug}/`}
+>
+  <div class="container stack-md">
+    <nav aria-label="Breadcrumb" class="row-wrap">
+      <a href="/" class="btn btn-ghost">
+        <Icon name="arrow-left" size={16} />
+        <span>Back to Course Home</span>
+      </a>
+    </nav>
+
+    <section class="hero-grid" aria-labelledby="module-heading">
+      <div class="hero-copy">
+        <span class="section-kicker">Module {String(mod.data.order).padStart(2, '0')} overview</span>
+        <h1 id="module-heading">{mod.data.title}</h1>
+        <p class="lead-text">{mod.data.summary}</p>
+        <div class="row-wrap">
+          <span class="meta-pill meta-pill-accent">{mod.data.lessonCount} lessons</span>
+          <span class="meta-pill">
+            <Icon name="clock" size={14} />
+            <span>{mod.data.estimatedMinutes} min estimated</span>
+          </span>
+        </div>
+        <div class="hero-actions">
+          <a href={firstLessonUrl} class="btn btn-primary">
+            <Icon name="play" size={16} />
+            <span>Start Lesson 1</span>
+          </a>
+          <a href={`/module/${mod.data.slug}/print/`} class="btn">
+            <Icon name="printer" size={16} />
+            <span>Export Module PDF</span>
+          </a>
+        </div>
+      </div>
+
+      {mod.data.coverImage && (
+        <div class="hero-media">
+          <img src={mod.data.coverImage} alt={mod.data.coverAlt || mod.data.title} />
+        </div>
+      )}
+    </section>
+
+    <section class="surface-card stack-sm" aria-label="Module progress">
+      <ProgressBar id={`module-${mod.data.slug}`} label="Your module completion" lessonIds={lessonIds} />
+    </section>
+
+    <section class="stack-sm" aria-labelledby="lesson-list-heading">
+      <div class="row-wrap" style="justify-content: space-between;">
+        <h2 id="lesson-list-heading">Lesson menu</h2>
+        <span class="meta-pill">Click any lesson to open slides or Presenter 16:9</span>
+      </div>
+
+      <ol class="step-list" data-module-lesson-list>
+        {allLessons.map((lesson) => {
+          const lessonKey = `${lesson.data.moduleSlug}/${lesson.data.lessonSlug}`;
+          const lessonUrl = `/lesson/${lessonKey}/`;
+          return (
+            <li
+              class="surface-card"
+              style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;"
+              data-lesson-row={lessonKey}
+            >
+              <div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.9rem; align-items: start; flex: 1 1 20rem;">
+                <span class="step-num" data-lesson-badge={lessonKey}>
+                  {String(lesson.data.order).padStart(2, '0')}
+                </span>
+                <div class="stack-xs">
+                  <div class="row-wrap">
+                    <h3 style="font-size: var(--text-lg);">{lesson.data.title}</h3>
+                    <span class="meta-pill">
+                      <Icon name="clock" size={14} />
+                      <span>{lesson.data.durationMinutes} min</span>
+                    </span>
+                    <span class="meta-pill meta-pill-success" data-lesson-done={lessonKey} hidden>
+                      Completed
+                    </span>
+                  </div>
+                  <p style="color: var(--ink-secondary); font-size: var(--text-sm);">{lesson.data.learningGoal}</p>
+                </div>
+              </div>
+
+              <div class="row-wrap">
+                <a href={lessonUrl} class="btn btn-primary">
+                  <span>Open lesson</span>
+                  <Icon name="arrow-right" size={16} />
+                </a>
+                <a href={`${lessonUrl}?presenter=1`} class="btn" aria-label={`Present Lesson ${lesson.data.order} in 16:9 mode`}>
+                  <Icon name="monitor" size={16} />
+                  <span>Present</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </div>
+
+  <script is:inline>
+    (function () {
+      if (!window.cbsStorage) return;
+      const state = window.cbsStorage.read();
+      document.querySelectorAll('[data-lesson-done]').forEach((badge) => {
+        const key = badge.getAttribute('data-lesson-done');
+        if (state.completed && state.completed[key]) {
+          badge.hidden = false;
+          const score = state.scores && state.scores[key];
+          if (score) badge.textContent = `Completed (${score.score}/${score.total})`;
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

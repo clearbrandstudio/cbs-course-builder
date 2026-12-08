@@ -1,0 +1,19 @@
+{
+  "name": "cbs-course-builder",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Reusable doc-to-course Astro static site builder for Clear Brand Studio",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "convert": "node scripts/build-course.mjs --no-build",
+    "build-course": "node scripts/build-course.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.0",
+    "marked": "^15.0.0",
+    "yaml": "^2.7.0"
+  }
+}

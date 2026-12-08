@@ -1,0 +1,160 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Icon from '../../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const modules = await getCollection('modules');
+  return modules.map((mod) => ({
+    params: { slug: mod.data.slug },
+    props: { mod },
+  }));
+}
+
+const { mod } = Astro.props;
+const lessons = (await getCollection('lessons'))
+  .filter((l) => l.data.moduleSlug === mod.data.slug)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title={`Print Handbook — ${mod.data.title}`}
+  description={`Printable PDF study handbook for ${mod.data.title}.`}
+  currentPath={`/module/${mod.data.slug}/print/`}
+>
+  <div class="container-reading stack-md">
+    <div class="surface-card row-wrap no-print" style="justify-content: space-between;">
+      <div class="stack-xs">
+        <strong>Print &amp; PDF Handbook View</strong>
+        <span style="color: var(--ink-secondary); font-size: var(--text-sm);">
+          All {lessons.length} lessons expanded cleanly for browser Print -> Save as PDF.
+        </span>
+      </div>
+      <div class="row-wrap">
+        <a href={`/module/${mod.data.slug}/`} class="btn">
+          <Icon name="arrow-left" size={16} />
+          <span>Back to module</span>
+        </a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          <Icon name="printer" size={16} />
+          <span>Print / Save PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="surface-card stack-sm">
+      <span class="section-kicker">Clear Brand Studio Study Handbook — Module {String(mod.data.order).padStart(2, '0')}</span>
+      <h1>{mod.data.title}</h1>
+      <p class="lead-text">{mod.data.summary}</p>
+      <div class="row-wrap">
+        <span class="meta-pill">{mod.data.lessonCount} lessons</span>
+        <span class="meta-pill">{mod.data.estimatedMinutes} min study time</span>
+        <span class="meta-pill">Updated {mod.data.updatedAt}</span>
+      </div>
+    </header>
+
+    {lessons.map((entry) => {
+      const lesson = entry.data;
+      return (
+        <section class="surface-card stack-md print-lesson-block" aria-labelledby={`print-l-${lesson.order}`}>
+          <div class="stack-xs" style="border-block-end: 1px solid var(--border); padding-block-end: 0.75rem;">
+            <span class="section-kicker">Lesson {lesson.order} ({lesson.durationMinutes} min)</span>
+            <h2 id={`print-l-${lesson.order}`}>{lesson.title}</h2>
+            <p style="color: var(--ink-secondary);">
+              <strong>Learning goal:</strong> {lesson.learningGoal}
+            </p>
+          </div>
+
+          {lesson.slides.map((slide) => (
+            <div class="stack-xs" style="padding-block-end: 0.75rem; border-block-end: 1px solid var(--border);">
+              <h3>{slide.headline}</h3>
+              {slide.lead && <p style="color: var(--ink-secondary);">{slide.lead}</p>}
+
+              {slide.bullets && slide.bullets.length > 0 && (
+                <ul class="check-list">
+                  {slide.bullets.map((b) => (
+                    <li>
+                      <span class="check-icon"><Icon name="check" size={16} /></span>
+                      <span>{b}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {slide.steps && slide.steps.length > 0 && (
+                <ol class="step-list">
+                  {slide.steps.map((s, idx) => (
+                    <li class="step-item">
+                      <span class="step-num">{idx + 1}</span>
+                      <div>
+                        <div class="step-title">{s.title}</div>
+                        <p class="step-detail">{s.detail}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              )}
+
+              {slide.table && (
+                <div class="table-scroll">
+                  <table class="data-table">
+                    {slide.table.caption && <caption>{slide.table.caption}</caption>}
+                    <thead>
+                      <tr>
+                        {slide.table.headers.map((h) => (
+                          <th scope="col">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {slide.table.rows.map((r) => (
+                        <tr>
+                          {r.map((cell, cIdx) =>
+                            cIdx === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                          )}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+
+              {slide.codeBlock && (
+                <div class="code-panel">
+                  <div class="code-panel-bar">
+                    <span>{slide.codeBlock.label || 'Template'}</span>
+                  </div>
+                  <pre><code>{slide.codeBlock.code}</code></pre>
+                </div>
+              )}
+
+              {slide.callout && (
+                <div class="callout" data-tone={slide.callout.tone}>
+                  <div class="callout-title">{slide.callout.title}</div>
+                  <p>{slide.callout.body}</p>
+                </div>
+              )}
+            </div>
+          ))}
+
+          <div class="stack-xs">
+            <h3>Knowledge check review</h3>
+            <ol class="step-list">
+              {lesson.quiz.map((q, qIdx) => (
+                <li class="step-item">
+                  <span class="step-num">{qIdx + 1}</span>
+                  <div>
+                    <div class="step-title">{q.question}</div>
+                    <p class="step-detail">
+                      <strong>Answer:</strong> {q.options[q.correctIndex]} — {q.explanation}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>

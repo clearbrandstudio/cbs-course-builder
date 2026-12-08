@@ -1,0 +1,120 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SlideDeck from '../../components/SlideDeck.astro';
+import QuizBlock from '../../components/QuizBlock.astro';
+import Icon from '../../components/Icon.astro';
+
+export async function getStaticPaths() {
+  const lessons = await getCollection('lessons');
+  const modules = await getCollection('modules');
+  const moduleMap = new Map(modules.map((m) => [m.data.slug, m.data]));
+
+  // Sort lessons inside each module to compute Prev / Next links cleanly
+  const byModule = new Map<string, typeof lessons>();
+  for (const lesson of lessons) {
+    const arr = byModule.get(lesson.data.moduleSlug) || [];
+    arr.push(lesson);
+    byModule.set(lesson.data.moduleSlug, arr);
+  }
+  for (const arr of byModule.values()) {
+    arr.sort((a, b) => a.data.order - b.data.order);
+  }
+
+  return lessons.map((lesson) => {
+    const siblings = byModule.get(lesson.data.moduleSlug) || [];
+    const idx = siblings.findIndex((s) => s.data.lessonSlug === lesson.data.lessonSlug);
+    const prev = idx > 0 ? siblings[idx - 1] : null;
+    const next = idx < siblings.length - 1 ? siblings[idx + 1] : null;
+    return {
+      params: { slug: `${lesson.data.moduleSlug}/${lesson.data.lessonSlug}` },
+      props: {
+        lesson: lesson.data,
+        moduleMeta: moduleMap.get(lesson.data.moduleSlug),
+        prevLesson: prev ? prev.data : null,
+        nextLesson: next ? next.data : null,
+      },
+    };
+  });
+}
+
+const { lesson, moduleMeta, prevLesson, nextLesson } = Astro.props;
+const lessonKey = `${lesson.moduleSlug}/${lesson.lessonSlug}`;
+const moduleUrl = `/module/${lesson.moduleSlug}/`;
+const prevUrl = prevLesson ? `/lesson/${prevLesson.moduleSlug}/${prevLesson.lessonSlug}/` : null;
+const nextUrl = nextLesson ? `/lesson/${nextLesson.moduleSlug}/${nextLesson.lessonSlug}/` : null;
+---
+
+<BaseLayout
+  title={`Lesson ${lesson.order}: ${lesson.title}`}
+  description={lesson.learningGoal}
+  currentPath={`/lesson/${lessonKey}/`}
+>
+  <div class="container-reading stack-md">
+    <nav class="lesson-breadcrumb row-wrap no-print" aria-label="Breadcrumb" style="justify-content: space-between;">
+      <a href={moduleUrl} class="btn btn-ghost">
+        <Icon name="arrow-left" size={16} />
+        <span>{moduleMeta?.title || 'Module overview'}</span>
+      </a>
+      <a href={`/module/${lesson.moduleSlug}/print/`} class="btn">
+        <Icon name="printer" size={16} />
+        <span>Print / PDF Module</span>
+      </a>
+    </nav>
+
+    <SlideDeck
+      lessonTitle={lesson.title}
+      moduleTitle={moduleMeta?.title || lesson.moduleSlug}
+      lessonOrder={lesson.order}
+      durationMinutes={lesson.durationMinutes}
+      slides={lesson.slides}
+    />
+
+    <QuizBlock
+      lessonKey={lessonKey}
+      questions={lesson.quiz}
+      nextLessonUrl={nextUrl || undefined}
+      nextLessonTitle={nextLesson ? `Lesson ${nextLesson.order}: ${nextLesson.title}` : undefined}
+      moduleUrl={moduleUrl}
+    />
+
+    <nav class="lesson-footer-nav row-wrap no-print" aria-label="Lesson sequence" style="justify-content: space-between;">
+      {prevUrl ? (
+        <a href={prevUrl} class="btn">
+          <Icon name="arrow-left" size={16} />
+          <span>Previous: Lesson {prevLesson?.order}</span>
+        </a>
+      ) : (
+        <a href={moduleUrl} class="btn">
+          <Icon name="arrow-left" size={16} />
+          <span>Module overview</span>
+        </a>
+      )}
+
+      {nextUrl ? (
+        <a href={nextUrl} class="btn btn-primary">
+          <span>Next: Lesson {nextLesson?.order}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      ) : (
+        <a href="/certificate/" class="btn btn-success">
+          <Icon name="award" size={16} />
+          <span>View completion certificate</span>
+        </a>
+      )}
+    </nav>
+  </div>
+
+  <script
+    is:inline
+    define:vars={{
+      lessonKey,
+      lessonUrl: `/lesson/${lessonKey}/`,
+      lessonLabel: `Lesson ${lesson.order}: ${lesson.title}`,
+    }}
+  >
+    if (window.cbsStorage) {
+      window.cbsStorage.setLastLesson(lessonKey, lessonUrl, lessonLabel);
+    }
+  </script>
+</BaseLayout>

@@ -1,0 +1,81 @@
+/* Hallmark v2 — CBS 2026+ Daylight EdTech Design Tokens (JO 3D x Clear Brand Studio) */
+/* Critique: Crisp daylight canvas (#F5F7FB), cobalt hierarchy (#2563EB), zoom-safe clamp() scale (<=2.5x ratio), zero literal colors or fonts past :root. */
+
+@layer tokens {
+  :root {
+    /* Palette — CBS 2026+ Daylight EdTech */
+    --bg-canvas: #F5F7FB;
+    --bg-surface: #FFFFFF;
+    --bg-subtle: #EEF2F8;
+    --bg-code: #0F172A;
+
+    --ink-primary: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --ink-inverse: #FFFFFF;
+    --ink-code: #E2E8F0;
+
+    --accent: #2563EB;
+    --accent-hover: #1D4ED8;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+
+    --success: #059669;
+    --success-deep: #047857;
+    --success-soft: #ECFDF5;
+    --success-border: #A7F3D0;
+
+    --warning: #B45309;
+    --warning-soft: #FFFBEB;
+    --warning-border: #FDE68A;
+
+    --danger: #DC2626;
+    --danger-deep: #B91C1C;
+    --danger-soft: #FEF2F2;
+    --danger-border: #FECACA;
+
+    --border: #E2E8F0;
+    --border-strong: #CBD5E1;
+
+    --shadow-card: 0 10px 30px -10px rgba(15, 23, 42, 0.06);
+    --shadow-pop: 0 18px 40px -16px rgba(15, 23, 42, 0.14);
+    --scrim-overlay: linear-gradient(90deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.34) 55%, rgba(15, 23, 42, 0.08) 100%);
+
+    /* Typography — Plus Jakarta Sans + Inter + JetBrains Mono */
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-body: "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    /* Fluid Typography (WCAG 1.4.4 zoom-safe: max <= 2.5x min) */
+    --text-xs: clamp(0.8125rem, 0.79rem + 0.12vw, 0.875rem);
+    --text-sm: clamp(0.9rem, 0.87rem + 0.16vw, 0.975rem);
+    --text-base: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+    --text-lg: clamp(1.125rem, 1.05rem + 0.4vw, 1.325rem);
+    --text-h3: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+    --text-h2: clamp(1.45rem, 1.2rem + 1.1vw, 2.1rem);
+    --text-h1: clamp(1.8rem, 1.35rem + 2vw, 3rem);
+
+    /* Fluid Spacing */
+    --space-2xs: clamp(0.35rem, 0.3rem + 0.2vw, 0.5rem);
+    --space-xs: clamp(0.6rem, 0.5rem + 0.35vw, 0.85rem);
+    --space-sm: clamp(0.9rem, 0.75rem + 0.6vw, 1.25rem);
+    --space-md: clamp(1.25rem, 1rem + 1.1vw, 2rem);
+    --space-lg: clamp(1.75rem, 1.3rem + 1.8vw, 2.75rem);
+    --space-xl: clamp(2.25rem, 1.7rem + 2.4vw, 4rem);
+
+    /* Geometry & Containers */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.875rem;
+    --radius-lg: 1.125rem;
+    --radius-pill: 999px;
+
+    --container-max: 74rem;
+    --container-reading: 64rem;
+    --topbar-height: 4rem;
+
+    /* Motion */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --dur-fast: 140ms;
+    --dur-med: 240ms;
+  }
+}
