@@ -40,6 +40,11 @@ slides:
       - title: "Pass 4: Technical & Incognito Gate"
         detail: Verify 1080x1350 / 1080x1920 specs, zero baked-in image text, and test all Drive links in
           Incognito.
+    image:
+      src: /images/module-01/metaphor-four-pass-gate.svg
+      alt: Four sequential quality inspection gates filtering clichés, hallucinations, long sentences, and
+        broken links
+      caption: Every deliverable passes all 4 gates before reaching the client.
   - id: l4-s3
     kind: lab-flipcards
     kicker: Interactive Word-Swap Lab

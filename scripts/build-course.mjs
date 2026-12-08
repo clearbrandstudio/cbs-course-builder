@@ -175,11 +175,16 @@ function parseStructuredModule(fileName, raw) {
           ...(slide.labConfig ? { labConfig: slide.labConfig } : {}),
         };
 
-        // Attach matched hero image to the first visual/goal slide when image exists
-        if (slide.attachHeroImage && heroImage) {
+        // Attach matched hero image OR per-slide storytelling image when file exists
+        const resolvedImg = slide.imageFile
+          ? findImage(baseSlug, slide.imageFile)
+          : slide.attachHeroImage
+            ? heroImage
+            : null;
+        if (resolvedImg) {
           slideObj.image = {
-            src: heroImage,
-            alt: slide.imageAlt || lesson.heroAlt || `${lesson.title} editorial visual`,
+            src: resolvedImg,
+            alt: slide.imageAlt || lesson.heroAlt || `${slide.headline} editorial photograph`,
             ...(slide.imageCaption ? { caption: slide.imageCaption } : {}),
             ...(slide.imageBadge ? { badge: slide.imageBadge } : {}),
           };
@@ -560,6 +565,22 @@ function writeNanoBananaPromptSheet(moduleMeta, lessons) {
     );
     lines.push('```');
     lines.push('');
+
+    // Also emit Nano Banana Pro prompts for any inner storytelling slide visuals
+    (lesson.slides || []).forEach((s) => {
+      if (s.image && s.image.src) {
+        const base = path.basename(s.image.src, path.extname(s.image.src));
+        if (base !== `lesson-${String(lesson.order).padStart(2, '0')}`) {
+          lines.push(`### Slide Visual: ${s.headline} (\`${base}.png\`)`);
+          lines.push('```text');
+          lines.push(
+            `Candid 35mm daylight storytelling photograph illustrating "${s.headline}" (${s.image.alt || s.lead || lesson.title}), ${styleLock}`
+          );
+          lines.push('```');
+          lines.push('');
+        }
+      }
+    });
   });
 
   fs.writeFileSync(promptPath, lines.join('\n'), 'utf8');

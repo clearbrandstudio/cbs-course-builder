@@ -89,6 +89,11 @@ slides:
           - Low-friction conversion
           - Clear box pricing, batch cutoff alerts, ordering steps
       highlightLastRow: true
+    image:
+      src: /images/module-01/metaphor-60-30-10-funnel.svg
+      alt: Three-tier glass funnel showing 60 percent blue Cold content, 30 percent amber Warm proof, and
+        10 percent green Hot offers
+      caption: 60% Cold value + 30% Warm proof earns trust for 10% Hot offers.
   - id: l5-s5
     kind: example
     kicker: 1-to-5 Repurposing Engine

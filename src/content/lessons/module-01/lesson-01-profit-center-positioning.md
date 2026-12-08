@@ -43,6 +43,11 @@ slides:
           - If $500 makes $2,500 back, that spend pays for itself.
           - Protected and expanded when sales grow.
       highlightLastRow: true
+    image:
+      src: /images/module-01/metaphor-cost-vs-profit.svg
+      alt: Visual contrast between a draining cost-center paperwork stack and a rising profit-center
+        revenue chart
+      caption: Expense gets cut first; revenue engines get protected.
   - id: l1-s3
     kind: table
     kicker: Upwork rate realities

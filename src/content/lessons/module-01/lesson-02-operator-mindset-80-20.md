@@ -6,7 +6,7 @@ title: The AI Growth Operator Mindset & 80/20 Rule
 durationMinutes: 6
 learningGoal: Separate what AI drafts (80% volume) from the human quality control that creates your
   agency moat (20% value).
-heroImage: /images/module-01/lesson-02.svg
+heroImage: /images/module-01/lesson-02.jpg
 heroAlt: Candid morning daylight photograph of a chef's hands plating golden brioche beside
   stainless prep tools
 slides:
@@ -17,7 +17,7 @@ slides:
     lead: Traditional VAs pause whenever a brief is messy. AI Growth Operators organize raw facts, flag
       gaps, and deliver publish-ready packs.
     image:
-      src: /images/module-01/lesson-02.svg
+      src: /images/module-01/lesson-02.jpg
       alt: Candid morning daylight photograph of a chef's hands plating golden brioche beside stainless
         prep tools
       caption: AI generates raw clay; you sculpt the finished plate before it leaves the pass.
@@ -67,6 +67,11 @@ slides:
       body: Clients never pay premium rates for pushing a microwave button. They pay for the chef who
         guarantees every dish leaving the pass.
       tone: success
+    image:
+      src: /images/module-01/metaphor-highway-builder.svg
+      alt: Paved multi-lane highway winding smoothly through bright morning hills representing repeatable
+        marketing systems
+      caption: Pave the content highway once so client growth flows every week.
   - id: l2-s4
     kind: steps
     kicker: The 80/20 operator rule

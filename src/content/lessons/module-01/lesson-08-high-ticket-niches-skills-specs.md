@@ -112,6 +112,11 @@ slides:
         7. <few_shot_examples>: Top 2 human-approved deliverables from our thread.
 
         Output only the packaged System Instruction.
+    image:
+      src: /images/module-01/metaphor-bottled-skills.svg
+      alt: Three glass apothecary bottles lined neatly on a sunlit shelf symbolizing bottled reusable AI
+        workflows
+      caption: Validate live once, then bottle the winning recipe for weekly reuse.
   - id: l8-s5
     kind: example
     kicker: High-CTR Hook Engineering (<=12 words)
@@ -165,6 +170,11 @@ slides:
           - Not clickable in caption (Bio / DM)
           - Not clickable (Bio / pinned comment)
       highlightLastRow: false
+    image:
+      src: /images/module-01/metaphor-platform-safe-zones.svg
+      alt: Portrait 4:5 and vertical 9:16 phone frames highlighting safe text center zones versus red UI
+        button danger zones
+      caption: Keep TikTok bottom 20% and right 15% completely clear of text.
   - id: l8-s7
     kind: activity
     kicker: Final capstone drill

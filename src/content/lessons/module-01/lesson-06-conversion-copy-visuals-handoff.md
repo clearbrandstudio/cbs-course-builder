@@ -106,6 +106,11 @@ slides:
         3. What We Need Next: Please check lines 14 and 22 to confirm the holiday opening hours. If
         everything looks good, simply reply "Approved" by Thursday 5:00 PM and we will schedule all
         assets for publishing.
+    image:
+      src: /images/module-01/metaphor-3-line-bridge.svg
+      alt: Clean three-span bridge connecting a finished client document directly to a green approval
+        check
+      caption: Three clear lines bridge your finished work straight to client approval.
   - id: l6-s6
     kind: activity
     kicker: "Hands-on activity (Portfolio #3 prep)"

@@ -33,6 +33,9 @@ lessons:
         kicker: "The economics of value"
         headline: "Move from cost center to profit center"
         lead: "Business owners cut admin overhead first and protect spend that brings in customers and checkout sales."
+        imageFile: "metaphor-cost-vs-profit"
+        imageAlt: "Visual contrast between a draining cost-center paperwork stack and a rising profit-center revenue chart"
+        imageCaption: "Expense gets cut first; revenue engines get protected."
         table:
           caption: "How small and medium businesses classify freelance spend"
           headers: ["Category", "Typical roles", "Client mental model", "Budget priority"]
@@ -170,6 +173,9 @@ lessons:
         kicker: "Two grounded mental models"
         headline: "Think like a Chef and a Highway Builder"
         lead: "Keep these two everyday comparisons in front of you during every client sprint."
+        imageFile: "metaphor-highway-builder"
+        imageAlt: "Paved multi-lane highway winding smoothly through bright morning hills representing repeatable marketing systems"
+        imageCaption: "Pave the content highway once so client growth flows every week."
         steps:
           - title: "The Chef vs. The Microwave"
             detail: "Beginners press start on a microwave and serve soggy AI copy. Chefs use fast gear for prep, then taste, season, and plate cleanly."
@@ -288,6 +294,9 @@ lessons:
         kicker: "The CRIT anti-guessing brake"
         headline: "Force AI to interview you before writing a single line"
         lead: "When a client brief is incomplete, CRIT stops the model from inventing prices, discounts, or delivery promises."
+        imageFile: "metaphor-crit-brake"
+        imageAlt: "Locked client fact vault passing through an amber interview pause brake before green verified output"
+        imageCaption: "CRIT hits pause so AI asks 3–5 questions instead of guessing."
         table:
           caption: "CRIT Framework breakdown (Context, Role, Interview, Task)"
           headers: ["Letter", "Meaning", "Operational rule"]
@@ -413,6 +422,9 @@ lessons:
         kicker: "The 4-pass audit protocol"
         headline: "Run all four passes in order on every deliverable"
         lead: "Skip one pass and client-breaking errors slip straight into production."
+        imageFile: "metaphor-four-pass-gate"
+        imageAlt: "Four sequential quality inspection gates filtering clichés, hallucinations, long sentences, and broken links"
+        imageCaption: "Every deliverable passes all 4 gates before reaching the client."
         steps:
           - title: "Pass 1: Lexical Sweep"
             detail: "Hunt and delete banned robot words like delve, elevate, tapestry, seamless, nestled, and game-changer."
@@ -599,6 +611,9 @@ lessons:
         kicker: "The 60/30/10 content funnel"
         headline: "Balance every weekly calendar by buyer temperature"
         lead: "Posting only sales promos repels strangers. Match content ratios to audience awareness."
+        imageFile: "metaphor-60-30-10-funnel"
+        imageAlt: "Three-tier glass funnel showing 60 percent blue Cold content, 30 percent amber Warm proof, and 10 percent green Hot offers"
+        imageCaption: "60% Cold value + 30% Warm proof earns trust for 10% Hot offers."
         table:
           caption: "Weekly social calendar mix across Cold, Warm, and Hot stages"
           headers: ["Share & Tier", "Who it targets", "Goal", "Content focus"]
@@ -731,6 +746,9 @@ lessons:
         kicker: "Asynchronous client communication"
         headline: "Never send 'Let me know what you think!' — use the 3-Line Bridge"
         lead: "Busy owners ignore vague messages. Tell them what finished, where it lives, and the exact approval deadline."
+        imageFile: "metaphor-3-line-bridge"
+        imageAlt: "Clean three-span bridge connecting a finished client document directly to a green approval check"
+        imageCaption: "Three clear lines bridge your finished work straight to client approval."
         codeBlock:
           label: "The 3-Line Bridge Status Update"
           language: "text"
@@ -992,6 +1010,9 @@ lessons:
         kicker: "Bottling winning workflows"
         headline: "Turn validated threads into reusable self-auditing Skills"
         lead: "Validate live first -> Extract DNA -> Package with placeholders -> Embed the 4-Pass Ruthless Audit Gate."
+        imageFile: "metaphor-bottled-skills"
+        imageAlt: "Three glass apothecary bottles lined neatly on a sunlit shelf symbolizing bottled reusable AI workflows"
+        imageCaption: "Validate live once, then bottle the winning recipe for weekly reuse."
         codeBlock:
           label: "Copy-Paste 'Turn This Into a Reusable Skill' Meta-Prompt"
           language: "text"
@@ -1026,6 +1047,9 @@ lessons:
         kicker: "Platform limits & safe zones"
         headline: "Never copy-paste one caption block across Facebook, IG, and TikTok"
         lead: "If your hook hides behind '...See More' or TikTok UI buttons, the post fails."
+        imageFile: "metaphor-platform-safe-zones"
+        imageAlt: "Portrait 4:5 and vertical 9:16 phone frames highlighting safe text center zones versus red UI button danger zones"
+        imageCaption: "Keep TikTok bottom 20% and right 15% completely clear of text."
         table:
           caption: "Operational specs for Facebook, Instagram, and TikTok campaigns"
           headers: ["Dimension", "Facebook", "Instagram", "TikTok"]

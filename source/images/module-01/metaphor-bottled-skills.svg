@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Visual metaphor of bottling winning AI workflows into reusable glass bottles on a sunlit studio shelf">
+  <defs>
+    <linearGradient id="bgBt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EBF1FA"/>
+    </linearGradient>
+    <linearGradient id="btBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="btGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="btAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <filter id="shBt" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#0F172A" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#bgBt)"/>
+  <!-- Sunlit oak shelf -->
+  <rect x="110" y="378" width="580" height="22" rx="11" fill="#CBD5E1"/>
+  <!-- 3 Bottled Reusable Skills -->
+  <g filter="url(#shBt)">
+    <!-- Bottle 1 (Cobalt) -->
+    <rect x="206" y="130" width="44" height="36" rx="8" fill="#1E3A8A"/>
+    <path d="M196 166 H260 L282 214 V358 A20 20 0 0 1 262 378 H194 A20 20 0 0 1 174 358 V214 Z" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2.5"/>
+    <path d="M184 252 H272 V356 A12 12 0 0 1 260 368 H196 A12 12 0 0 1 184 356 Z" fill="url(#btBlue)"/>
+    <rect x="198" y="280" width="60" height="44" rx="8" fill="#FFFFFF" opacity="0.92"/>
+
+    <!-- Bottle 2 (Emerald — Center Hero) -->
+    <rect x="378" y="102" width="44" height="36" rx="8" fill="#065F46"/>
+    <path d="M368 138 H432 L458 192 V358 A22 22 0 0 1 436 378 H364 A22 22 0 0 1 342 358 V192 Z" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2.5"/>
+    <path d="M352 228 H448 V356 A12 12 0 0 1 436 368 H364 A12 12 0 0 1 352 356 Z" fill="url(#btGreen)"/>
+    <circle cx="400" cy="296" r="24" fill="#FFFFFF" opacity="0.95"/>
+    <path d="M390 296 l7 7 l14 -15" fill="none" stroke="#059669" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Bottle 3 (Amber) -->
+    <rect x="550" y="130" width="44" height="36" rx="8" fill="#92400E"/>
+    <path d="M540 166 H604 L626 214 V358 A20 20 0 0 1 606 378 H538 A20 20 0 0 1 518 358 V214 Z" fill="#FFFFFF" stroke="#FDE68A" stroke-width="2.5"/>
+    <path d="M528 252 H616 V356 A12 12 0 0 1 604 368 H540 A12 12 0 0 1 528 356 Z" fill="url(#btAmber)"/>
+    <rect x="542" y="280" width="60" height="44" rx="8" fill="#FFFFFF" opacity="0.92"/>
+  </g>
+</svg>

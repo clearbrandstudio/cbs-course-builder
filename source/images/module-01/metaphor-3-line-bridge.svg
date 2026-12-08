@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Visual metaphor of the 3-Line Bridge smoothly connecting completed work to client approval">
+  <defs>
+    <linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F0F6FF"/>
+      <stop offset="100%" stop-color="#E2ECFB"/>
+    </linearGradient>
+    <linearGradient id="waterB" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#BFDBFE"/>
+      <stop offset="100%" stop-color="#93C5FD"/>
+    </linearGradient>
+    <filter id="shB" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.09"/>
+    </filter>
+  </defs>
+  <rect width="800" height="500" fill="url(#skyB)"/>
+  <!-- Calm river below -->
+  <rect x="0" y="348" width="800" height="152" fill="url(#waterB)"/>
+  <!-- Left & right banks -->
+  <path d="M0 320 H210 L250 420 H0 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <path d="M590 320 H800 V420 H550 Z" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+  <!-- Clean 3-Span Architectural Bridge Arch -->
+  <g filter="url(#shB)">
+    <path d="M180 320 Q400 180 620 320" fill="none" stroke="#2563EB" stroke-width="10" stroke-linecap="round"/>
+    <line x1="170" y1="320" x2="630" y2="320" stroke="#0F172A" stroke-width="12" stroke-linecap="round"/>
+    <!-- 3 vertical bridge cables representing the 3 Lines -->
+    <line x1="295" y1="262" x2="295" y2="318" stroke="#2563EB" stroke-width="4"/>
+    <line x1="400" y1="250" x2="400" y2="318" stroke="#2563EB" stroke-width="4"/>
+    <line x1="505" y1="262" x2="505" y2="318" stroke="#2563EB" stroke-width="4"/>
+    <!-- 3 floating line nodes above bridge -->
+    <circle cx="295" cy="240" r="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+    <circle cx="400" cy="218" r="18" fill="#FFFFFF" stroke="#2563EB" stroke-width="3"/>
+    <circle cx="505" cy="240" r="18" fill="#FFFFFF" stroke="#059669" stroke-width="3"/>
+  </g>
+  <!-- Left: Finished Doc Icon / Right: Client Approval Check -->
+  <g filter="url(#shB)">
+    <rect x="54" y="180" width="110" height="122" rx="16" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="2"/>
+    <rect x="76" y="212" width="66" height="10" rx="5" fill="#2563EB"/>
+    <rect x="76" y="236" width="54" height="10" rx="5" fill="#CBD5E1"/>
+    <rect x="76" y="260" width="60" height="10" rx="5" fill="#CBD5E1"/>
+
+    <rect x="636" y="180" width="110" height="122" rx="16" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="2"/>
+    <circle cx="691" cy="241" r="30" fill="#059669"/>
+    <path d="M678 241 l9 9 l17 -18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -254,14 +254,108 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
               ) : (
                 /* STANDARD & LAB TEACHING SLIDES */
                 <>
-                  {slide.image ? (
+                  {slide.image && !slide.table && !slide.codeBlock ? (
                     <div class="deck-cover-grid">
-                      <div class="deck-chapter-card">
-                        {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
-                        <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
-                        {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                      <div class="stack-sm" style="min-width: 0;">
+                        <div class="deck-chapter-card">
+                          {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+                          <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
+                          {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                        </div>
+
+                        {slide.bullets && slide.bullets.length > 0 && (
+                          <ul class="check-list">
+                            {slide.bullets.map((item) => (
+                              <li>
+                                <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                                <span style="font-size: var(--text-sm);">{item}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+
+                        {slide.steps && slide.steps.length > 0 && (
+                          <ol class="deck-step-grid" data-cols="1">
+                            {slide.steps.map((step, sIdx) => (
+                              <li class="step-item">
+                                <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
+                                <div>
+                                  <div class="step-title">{step.title}</div>
+                                  <p class="step-detail">{step.detail}</p>
+                                </div>
+                              </li>
+                            ))}
+                          </ol>
+                        )}
+
+                        {slide.callout && (
+                          <aside class="callout" data-tone={slide.callout.tone} aria-label={slide.callout.title}>
+                            <div class="callout-title">{slide.callout.title}</div>
+                            <p style="font-size: var(--text-sm);">{slide.callout.body}</p>
+                          </aside>
+                        )}
                       </div>
-                      <figure class="deck-visual-frame">
+
+                      <figure class="deck-visual-frame" style="max-block-size: 28rem;">
+                        <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
+                        {slide.image.caption && (
+                          <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>
+                        )}
+                      </figure>
+                    </div>
+                  ) : slide.image && (slide.table || slide.codeBlock) ? (
+                    <div class="deck-cover-grid deck-media-split">
+                      <div class="stack-sm" style="min-width: 0;">
+                        <div class="stack-xs">
+                          {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+                          <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
+                          {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                        </div>
+
+                        {slide.table && (
+                          <div class="table-scroll">
+                            <table class="data-table">
+                              {slide.table.caption && <caption>{slide.table.caption}</caption>}
+                              <thead>
+                                <tr>
+                                  {slide.table.headers.map((h) => (
+                                    <th scope="col">{h}</th>
+                                  ))}
+                                </tr>
+                              </thead>
+                              <tbody>
+                                {slide.table.rows.map((row, rIdx) => {
+                                  const isHighlight = Boolean(
+                                    slide.table?.highlightLastRow && rIdx === slide.table.rows.length - 1
+                                  );
+                                  return (
+                                    <tr class={isHighlight ? 'row-highlight' : undefined}>
+                                      {row.map((cell, cIdx) =>
+                                        cIdx === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                                      )}
+                                    </tr>
+                                  );
+                                })}
+                              </tbody>
+                            </table>
+                          </div>
+                        )}
+
+                        {slide.codeBlock && (
+                          <div class="code-panel">
+                            <div class="code-panel-bar">
+                              <span>{slide.codeBlock.label || 'Copy-ready template'}</span>
+                              <button type="button" class="copy-btn" data-copy-target={`deck-code-${idx}`}>
+                                <Icon name="copy" size={14} />
+                                <span>Copy</span>
+                              </button>
+                            </div>
+                            <pre id={`deck-code-${idx}`}><code>{slide.codeBlock.code}</code></pre>
+                          </div>
+                        )}
+                      </div>
+
+                      <figure class="deck-visual-frame" style="max-block-size: 26rem;">
                         <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
                         {slide.image.caption && (
                           <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>
@@ -269,39 +363,41 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       </figure>
                     </div>
                   ) : (
-                    <div class="stack-xs" style="max-inline-size: 64ch;">
-                      {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
-                      <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
-                      {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
-                    </div>
+                    <>
+                      <div class="stack-xs" style="max-inline-size: 64ch;">
+                        {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
+                        <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
+                        {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                      </div>
+
+                      {slide.bullets && slide.bullets.length > 0 && (
+                        <ul class="check-list">
+                          {slide.bullets.map((item) => (
+                            <li>
+                              <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {slide.steps && slide.steps.length > 0 && (
+                        <ol class="deck-step-grid" data-cols={slide.steps.length >= 4 ? '2' : '1'}>
+                          {slide.steps.map((step, sIdx) => (
+                            <li class="step-item">
+                              <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
+                              <div>
+                                <div class="step-title">{step.title}</div>
+                                <p class="step-detail">{step.detail}</p>
+                              </div>
+                            </li>
+                          ))}
+                        </ol>
+                      )}
+                    </>
                   )}
 
-                  {slide.bullets && slide.bullets.length > 0 && (
-                    <ul class="check-list">
-                      {slide.bullets.map((item) => (
-                        <li>
-                          <span class="check-icon"><Icon name="check-circle" size={18} /></span>
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-
-                  {slide.steps && slide.steps.length > 0 && (
-                    <ol class="deck-step-grid" data-cols={slide.steps.length >= 4 ? '2' : '1'}>
-                      {slide.steps.map((step, sIdx) => (
-                        <li class="step-item">
-                          <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
-                          <div>
-                            <div class="step-title">{step.title}</div>
-                            <p class="step-detail">{step.detail}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  )}
-
-                  {slide.table && (
+                  {slide.table && !slide.image && (
                     <div class="table-scroll">
                       <table class="data-table">
                         {slide.table.caption && <caption>{slide.table.caption}</caption>}
@@ -330,7 +426,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                     </div>
                   )}
 
-                  {slide.codeBlock && (
+                  {slide.codeBlock && !slide.image && (
                     <div class="code-panel">
                       <div class="code-panel-bar">
                         <span>{slide.codeBlock.label || 'Copy-ready template'}</span>
@@ -496,7 +592,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                     </div>
                   )}
 
-                  {slide.callout && (
+                  {slide.callout && !(slide.image && !slide.table && !slide.codeBlock) && (
                     <aside class="callout" data-tone={slide.callout.tone} aria-label={slide.callout.title}>
                       <div class="callout-title">{slide.callout.title}</div>
                       <p style="font-size: var(--text-sm);">{slide.callout.body}</p>

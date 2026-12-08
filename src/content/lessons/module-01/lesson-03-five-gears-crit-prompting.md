@@ -66,6 +66,11 @@ slides:
           - Task
           - Execute H-V-A copy rules and negative constraints only after the interview is answered.
       highlightLastRow: false
+    image:
+      src: /images/module-01/metaphor-crit-brake.svg
+      alt: Locked client fact vault passing through an amber interview pause brake before green verified
+        output
+      caption: CRIT hits pause so AI asks 3–5 questions instead of guessing.
   - id: l3-s4
     kind: prompt
     kicker: Copy-paste CRIT starter
