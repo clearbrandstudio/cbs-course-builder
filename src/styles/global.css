@@ -1157,6 +1157,64 @@
     filter: drop-shadow(var(--shadow-cutout-dark));
   }
 
+  .v2-compare-col {
+    display: grid;
+    gap: 0.65rem;
+    align-content: start;
+  }
+
+  .v2-compare-art {
+    margin: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .v2-compare-art img {
+    width: auto;
+    max-width: 100%;
+    max-block-size: clamp(9.5rem, 17vw, 13.5rem);
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(var(--shadow-cutout));
+  }
+
+  /* V2 Client Fact Sheet Showcase */
+  .v2-factsheet-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
+    align-items: center;
+  }
+
+  @media (min-width: 54rem) {
+    .v2-factsheet-grid {
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    }
+  }
+
+  .v2-doc-shot {
+    margin: 0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 0.45rem;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .v2-doc-shot img {
+    width: 100%;
+    max-block-size: 27rem;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+  }
+
   /* V2 Compare Cards (Single elevation: 1px semantic border, zero 4px stripe) */
   .v2-compare-grid {
     display: grid;

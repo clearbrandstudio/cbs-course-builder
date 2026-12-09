@@ -573,7 +573,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                                 data-usecase={g.useCase}
                                 data-rule={g.rule}
                               >
-                                Gear {g.gear}
+                                {g.shortLabel || `Gear ${g.gear}`}
                               </button>
                             ))}
                           </div>

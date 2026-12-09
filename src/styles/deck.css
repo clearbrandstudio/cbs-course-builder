@@ -778,6 +778,14 @@
     max-block-size: 11rem;
   }
 
+  .deck-slide .v2-compare-art img {
+    max-block-size: 11.5rem;
+  }
+
+  .deck-slide .v2-doc-shot img {
+    max-block-size: 25.5rem;
+  }
+
   /* Row 3: 56px Bottom Bar */
   .deck-bottombar {
     display: grid;

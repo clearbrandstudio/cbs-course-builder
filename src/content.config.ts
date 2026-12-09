@@ -48,6 +48,7 @@ const slideSchema = z.object({
       'safe-zone',
       'cheat-sheet',
       'compare-cards',
+      'fact-sheet',
       'takeaways',
     ])
     .default('concept'),

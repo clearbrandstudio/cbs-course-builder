@@ -16,31 +16,45 @@ const { kind, labConfig, image } = Astro.props;
 const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
 ---
 
-{/* 1. Side-by-Side Compare Cards (Cost vs Profit, Bio, Privacy, Pushback) */}
+{/* 1. Side-by-Side Compare Cards (Cost vs Profit, Bio, Privacy with optional Jo-Ed poses, Pushback) */}
 {kind === 'compare-cards' && labConfig && (
   <div class="v2-compare-grid">
-    <div class="v2-compare-card" data-tone={labConfig.leftTone || 'danger'}>
-      <div class="v2-compare-head">
-        <div class="v2-compare-title">{labConfig.leftTitle}</div>
-        {labConfig.leftBadge && <span class="v2-compare-badge">{labConfig.leftBadge}</span>}
+    <div class="v2-compare-col">
+      {labConfig.leftImage && (
+        <figure class="v2-compare-art">
+          <img src={withBase(labConfig.leftImage)} alt={labConfig.leftImageAlt || labConfig.leftTitle} loading="eager" />
+        </figure>
+      )}
+      <div class="v2-compare-card" data-tone={labConfig.leftTone || 'danger'}>
+        <div class="v2-compare-head">
+          <div class="v2-compare-title">{labConfig.leftTitle}</div>
+          {labConfig.leftBadge && <span class="v2-compare-badge">{labConfig.leftBadge}</span>}
+        </div>
+        <ul class="v2-compare-list">
+          {(labConfig.leftItems || []).map((item: string) => (
+            <li data-reveal-item data-revealed="true">{item}</li>
+          ))}
+        </ul>
       </div>
-      <ul class="v2-compare-list">
-        {(labConfig.leftItems || []).map((item: string) => (
-          <li data-reveal-item data-revealed="true">{item}</li>
-        ))}
-      </ul>
     </div>
 
-    <div class="v2-compare-card" data-tone={labConfig.rightTone || 'success'}>
-      <div class="v2-compare-head">
-        <div class="v2-compare-title">{labConfig.rightTitle}</div>
-        {labConfig.rightBadge && <span class="v2-compare-badge">{labConfig.rightBadge}</span>}
+    <div class="v2-compare-col">
+      {labConfig.rightImage && (
+        <figure class="v2-compare-art">
+          <img src={withBase(labConfig.rightImage)} alt={labConfig.rightImageAlt || labConfig.rightTitle} loading="eager" />
+        </figure>
+      )}
+      <div class="v2-compare-card" data-tone={labConfig.rightTone || 'success'}>
+        <div class="v2-compare-head">
+          <div class="v2-compare-title">{labConfig.rightTitle}</div>
+          {labConfig.rightBadge && <span class="v2-compare-badge">{labConfig.rightBadge}</span>}
+        </div>
+        <ul class="v2-compare-list">
+          {(labConfig.rightItems || []).map((item: string) => (
+            <li data-reveal-item data-revealed="true">{item}</li>
+          ))}
+        </ul>
       </div>
-      <ul class="v2-compare-list">
-        {(labConfig.rightItems || []).map((item: string) => (
-          <li data-reveal-item data-revealed="true">{item}</li>
-        ))}
-      </ul>
     </div>
   </div>
 )}
@@ -82,7 +96,7 @@ const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
             class="v2-gemini-opt"
             data-tone={m.tone || 'neutral'}
             data-gemini-opt={m.name}
-            aria-selected={idx === 1 ? 'true' : 'false'}
+            aria-selected={idx === 0 ? 'true' : 'false'}
           >
             <div class="v2-gemini-opt-head">
               <span class="v2-gemini-opt-name">{m.name}</span>
@@ -204,7 +218,45 @@ const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
   </div>
 )}
 
-{/* 7. 1-Page Day-1 Cheat Sheet + Transparent Jo-Ed */}
+{/* 8. Client Fact Sheet Template Showcase (Real Google Doc Screenshot + Attach Steps + Download) */}
+{kind === 'fact-sheet' && labConfig && (
+  <div class="v2-factsheet-grid">
+    <figure class="v2-doc-shot">
+      <img
+        src={withBase(labConfig.docPreview)}
+        alt={labConfig.docPreviewAlt || 'Client Fact Sheet Google Doc sample filled with Mila Bakeshop dummy data'}
+        loading="eager"
+      />
+    </figure>
+
+    <div class="stack-sm">
+      <ol class="step-list">
+        {(labConfig.steps || []).map((st: any, idx: number) => (
+          <li class="step-item" data-reveal-item data-revealed="true">
+            <span class="step-num" aria-hidden="true">{idx + 1}</span>
+            <div>
+              <div class="step-title">{st.title}</div>
+              <p class="step-detail">{st.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="row-wrap no-print">
+        {labConfig.pdfDownload && (
+          <a href={withBase(labConfig.pdfDownload)} download class="btn btn-primary">
+            <span>Download Fact Sheet PDF</span>
+          </a>
+        )}
+        {labConfig.googleDocUrl && (
+          <a href={labConfig.googleDocUrl} target="_blank" rel="noopener noreferrer" class="btn">
+            <span>Open Google Doc Template</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+)}
 {kind === 'cheat-sheet' && labConfig?.quadrants && (
   <div class="v2-cheat-wrap">
     <div class="v2-cheat-grid">
