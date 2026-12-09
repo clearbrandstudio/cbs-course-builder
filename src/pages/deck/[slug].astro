@@ -65,7 +65,7 @@ const deckSlides: DeckSlide[] = [];
 const chapterJumps: { label: string; slideIndex: number }[] = [];
 
 // Slide 01: Opening Cover Slide
-chapterJumps.push({ label: `00 · Opening Cover`, slideIndex: 0 });
+chapterJumps.push({ label: `00 — Opening Cover`, slideIndex: 0 });
 deckSlides.push({
   uid: 'cover',
   chapterIndex: 0,
@@ -92,7 +92,7 @@ deckSlides.push({
 for (const entry of lessons) {
   const lesson = entry.data;
   const chapterLabel = `Ch ${lesson.order}: ${lesson.title}`;
-  chapterJumps.push({ label: `${String(lesson.order).padStart(2, '0')} · ${lesson.title}`, slideIndex: deckSlides.length });
+  chapterJumps.push({ label: `${String(lesson.order).padStart(2, '0')} — ${lesson.title}`, slideIndex: deckSlides.length });
 
   for (const s of lesson.slides) {
     const defaultCue =
@@ -130,7 +130,7 @@ for (const entry of lessons) {
 }
 
 // Final Slide: Exam Portal Handoff
-chapterJumps.push({ label: `End · Trainee Exam Portal`, slideIndex: deckSlides.length });
+chapterJumps.push({ label: `End — Trainee Exam Portal`, slideIndex: deckSlides.length });
 deckSlides.push({
   uid: 'exam-handoff',
   chapterIndex: 99,
@@ -257,7 +257,6 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                 {slide.isCover ? (
                   <div class="deck-cover-grid">
                     <div class="stack-sm">
-                      {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
                       <h1 id={`deck-h-${idx}`} class="deck-cover-title">{slide.headline}</h1>
                       {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
                       {slide.outcomes && slide.outcomes.length > 0 && (
@@ -295,7 +294,6 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                   /* CLOSING EXAM HANDOFF SLIDE */
                   <div class="stack-md" style="max-inline-size: 56rem;">
                     <div class="deck-chapter-card">
-                      <span class="section-kicker">{slide.kicker}</span>
                       <h1 id={`deck-h-${idx}`} class="deck-cover-title">{slide.headline}</h1>
                       {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
                     </div>
@@ -331,10 +329,6 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       <div class="deck-cover-grid">
                         <div class="stack-sm" style="min-width: 0;">
                           <div class="deck-chapter-card">
-                            {slide.kind === 'goal' && (
-                              <span class="deck-chapter-num">Chapter {String(slide.chapterIndex).padStart(2, '0')}</span>
-                            )}
-                            {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
                             <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
                             {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
                           </div>
@@ -343,7 +337,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                             <ul class="check-list">
                               {slide.bullets.map((item) => (
                                 <li data-reveal-item data-revealed="true">
-                                  <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                                  <span class="check-icon">
+                                    <Icon name={slide.theme === 'dark' ? 'alert-triangle' : 'check-circle'} size={18} />
+                                  </span>
                                   <span style="font-size: var(--text-sm);">{item}</span>
                                 </li>
                               ))}
@@ -383,7 +379,6 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       <div class="deck-cover-grid deck-media-split">
                         <div class="stack-sm" style="min-width: 0;">
                           <div class="stack-xs">
-                            {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
                             <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
                             {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
                           </div>
@@ -441,7 +436,6 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                     ) : (
                       <>
                         <div class="stack-xs" style="max-inline-size: 64ch;">
-                          {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
                           <h2 id={`deck-h-${idx}`} class="deck-slide-title">{slide.headline}</h2>
                           {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
                         </div>
@@ -450,7 +444,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                           <ul class="check-list">
                             {slide.bullets.map((item) => (
                               <li data-reveal-item data-revealed="true">
-                                <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                                <span class="check-icon">
+                                  <Icon name={slide.theme === 'dark' ? 'alert-triangle' : 'check-circle'} size={18} />
+                                </span>
                                 <span>{item}</span>
                               </li>
                             ))}
@@ -518,83 +514,48 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       </div>
                     )}
 
-                    {/* NEW LAB C: Interactive Motorcycle Hill-Climb AI Model Gears */}
+                    {/* STUDIO-GRADE LAB C: Interactive Motorcycle AI Model Gears (Transparent Jo-Ed Art + Telemetry) */}
                     {slide.kind === 'lab-moto' && slide.labConfig?.gears && (
-                      <div class="moto-grid" data-moto-lab style="--moto-speed: 3.2s;">
-                        <div class="moto-stage">
-                          <svg class="moto-scene-svg" viewBox="0 0 480 270" role="img" aria-label="Animated motorcycle climbing a hill to illustrate AI model gears">
-                            <defs>
-                              <linearGradient id="motoSky" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#EFF6FF"/>
-                                <stop offset="100%" stop-color="#DBEAFE"/>
-                              </linearGradient>
-                            </defs>
-                            <rect width="480" height="270" fill="url(#motoSky)"/>
-                            <!-- Distant sunlit hills -->
-                            <circle cx="404" cy="54" r="24" fill="#FDE68A"/>
-                            <path d="M0 190 Q110 135 230 175 T480 155 L480 270 L0 270 Z" fill="#A7F3D0" opacity="0.7"/>
-                            <!-- Tilting hill road + motorcycle group -->
-                            <g class="moto-hill-group" data-moto-tilt style="transform: rotate(-22deg);">
-                              <!-- Hill road slab -->
-                              <rect x="-120" y="198" width="760" height="140" fill="#334155"/>
-                              <line x1="-120" y1="202" x2="640" y2="202" stroke="#1E293B" stroke-width="5"/>
-                              <line class="moto-road-dashes" x1="-120" y1="226" x2="640" y2="226" stroke="#F8FAFC" stroke-width="4" stroke-dasharray="24 24" stroke-linecap="round"/>
-
-                              <!-- Motorcycle + Rider (outer translate avoids CSS animation transform override) -->
-                              <g transform="translate(160 119)">
-                                <g class="moto-bike-body">
-                                <!-- Rear wheel -->
-                                <g class="moto-wheel">
-                                  <circle cx="28" cy="58" r="21" fill="#0F172A"/>
-                                  <circle cx="28" cy="58" r="12" fill="#E2E8F0"/>
-                                  <line x1="28" y1="46" x2="28" y2="70" stroke="#475569" stroke-width="2.5"/>
-                                  <line x1="16" y1="58" x2="40" y2="58" stroke="#475569" stroke-width="2.5"/>
-                                </g>
-                                <!-- Front wheel -->
-                                <g class="moto-wheel">
-                                  <circle cx="132" cy="58" r="21" fill="#0F172A"/>
-                                  <circle cx="132" cy="58" r="12" fill="#E2E8F0"/>
-                                  <line x1="132" y1="46" x2="132" y2="70" stroke="#475569" stroke-width="2.5"/>
-                                  <line x1="120" y1="58" x2="144" y2="58" stroke="#475569" stroke-width="2.5"/>
-                                </g>
-                                <!-- Frame & Cobalt Fairing -->
-                                <path d="M28 58 L62 34 L108 32 L132 58" fill="none" stroke="#1E293B" stroke-width="6" stroke-linejoin="round"/>
-                                <path d="M46 30 Q74 16 112 24 L126 38 L86 46 Z" fill="#2563EB"/>
-                                <rect x="66" y="42" width="28" height="16" rx="4" fill="#64748B"/>
-                                <!-- Headlight beam -->
-                                <polygon points="128,32 186,18 186,48" fill="#FDE68A" opacity="0.45"/>
-                                <!-- Rider silhouette -->
-                                <circle cx="80" cy="6" r="11" fill="#0F172A"/>
-                                <path d="M74 16 L60 36 L86 40 L108 26" fill="none" stroke="#0F172A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-                                </g>
-                              </g>
-                            </g>
-                          </svg>
+                      <div class="moto-grid" data-moto-lab>
+                        <div class="moto-visual-col">
+                          <div class="moto-art-stage">
+                            <div
+                              class="moto-art-tilt"
+                              data-moto-tilt
+                              style={`transform: rotate(${slide.labConfig.gears[0].slopeDeg || -8}deg);`}
+                            >
+                              <img
+                                src={withBase(slide.image?.src || '/images/brand/jo-ed/joed-moto-alpha.png')}
+                                alt={slide.image?.alt || 'Jo-Ed riding a sport motorbike shifting gears uphill'}
+                                loading="eager"
+                              />
+                            </div>
+                          </div>
 
                           <div class="moto-gauges">
                             <div>
                               <div class="row-wrap" style="justify-content: space-between; font-size: var(--text-xs); font-weight: 600;">
-                                <span>Reasoning Torque (Heavy Lift)</span>
-                                <span style="font-family: var(--font-mono); color: var(--accent);" data-moto-torque-txt>96%</span>
+                                <span>Reasoning power</span>
+                                <span style="font-family: var(--font-mono); color: var(--accent); font-variant-numeric: tabular-nums;" data-moto-torque-txt>{slide.labConfig.gears[0].torquePct}%</span>
                               </div>
                               <div class="moto-meter-bar">
-                                <div class="moto-meter-fill" data-moto-torque-bar style="inline-size: 96%;"></div>
+                                <div class="moto-meter-fill" data-moto-torque-bar style={`transform: scaleX(${(slide.labConfig.gears[0].torquePct || 96) / 100});`}></div>
                               </div>
                             </div>
                             <div>
                               <div class="row-wrap" style="justify-content: space-between; font-size: var(--text-xs); font-weight: 600;">
-                                <span>Response Speed (Flat Highway)</span>
-                                <span style="font-family: var(--font-mono); color: var(--success-deep);" data-moto-speed-txt>24%</span>
+                                <span>Response speed</span>
+                                <span style="font-family: var(--font-mono); color: var(--success-deep); font-variant-numeric: tabular-nums;" data-moto-speed-txt>{slide.labConfig.gears[0].speedPct}%</span>
                               </div>
                               <div class="moto-meter-bar">
-                                <div class="moto-meter-fill moto-meter-fill-speed" data-moto-speed-bar style="inline-size: 24%;"></div>
+                                <div class="moto-meter-fill moto-meter-fill-speed" data-moto-speed-bar style={`transform: scaleX(${(slide.labConfig.gears[0].speedPct || 28) / 100});`}></div>
                               </div>
                             </div>
                           </div>
                         </div>
 
                         <div class="stack-sm">
-                          <div class="moto-gear-bar" role="tablist" aria-label="Select motorcycle gear">
+                          <div class="moto-gear-bar" role="tablist" aria-label="Select AI gear">
                             {slide.labConfig.gears.map((g: any, gIdx: number) => (
                               <button
                                 type="button"
@@ -607,7 +568,6 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                                 data-model={g.modelTier}
                                 data-terrain={g.terrain}
                                 data-slope={g.slopeDeg}
-                                data-speed-sec={g.speedSec}
                                 data-torque={g.torquePct}
                                 data-speed-pct={g.speedPct}
                                 data-usecase={g.useCase}
@@ -618,84 +578,82 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                             ))}
                           </div>
 
-                          <div class="inspector-detail" role="tabpanel" aria-live="polite">
-                            <span class="section-kicker" data-moto-name>{slide.labConfig.gears[0].name}</span>
-                            <div class="stack-xs">
-                              <strong style="font-size: var(--text-xs); color: var(--ink-muted);">AI Model Tier &amp; Road Terrain</strong>
-                              <p style="font-weight: 700; font-size: var(--text-base);" data-moto-model>
-                                {slide.labConfig.gears[0].modelTier}
-                              </p>
-                              <span class="meta-pill" data-moto-terrain>{slide.labConfig.gears[0].terrain}</span>
+                          <div class="v2-spec-panel" role="tabpanel" aria-live="polite">
+                            <div class="v2-spec-row">
+                              <div class="row-wrap" style="justify-content: space-between;">
+                                <span class="v2-spec-value" style="color: var(--accent);" data-moto-name>{slide.labConfig.gears[0].name}</span>
+                                <span class="meta-pill" data-moto-model>{slide.labConfig.gears[0].modelTier}</span>
+                              </div>
+                              <p class="v2-spec-body" data-moto-terrain>{slide.labConfig.gears[0].terrain}</p>
                             </div>
-                            <div class="stack-xs">
-                              <strong style="font-size: var(--text-xs); color: var(--ink-muted);">Agency tasks built for this gear</strong>
-                              <p style="font-size: var(--text-sm); color: var(--ink-secondary);" data-moto-usecase>
-                                {slide.labConfig.gears[0].useCase}
-                              </p>
+                            <div class="v2-spec-row">
+                              <span class="v2-spec-label">Best client jobs for this gear</span>
+                              <p class="v2-spec-body" data-moto-usecase>{slide.labConfig.gears[0].useCase}</p>
                             </div>
-                            <aside class="callout" data-tone="info">
-                              <div class="callout-title">Operator shifting rule</div>
-                              <p style="font-size: var(--text-sm);" data-moto-rule>{slide.labConfig.gears[0].rule}</p>
-                            </aside>
+                            <div class="v2-spec-row">
+                              <span class="v2-spec-label">Shifting rule</span>
+                              <p class="v2-spec-body" style="color: var(--ink-primary); font-weight: 600;" data-moto-rule>{slide.labConfig.gears[0].rule}</p>
+                            </div>
                           </div>
                         </div>
                       </div>
                     )}
 
-                    {/* NEW LAB D: Interactive Animated 60/30/10 Marketing Funnel */}
+                    {/* STUDIO-GRADE LAB D: Interactive 60/30/10 Marketing Funnel (Transparent Jo-Ed Art + Proportional Bar) */}
                     {slide.kind === 'lab-funnel' && slide.labConfig?.tiers && (
                       <div class="funnel-grid" data-funnel-lab>
-                        <div class="funnel-stack" role="tablist" aria-label="Marketing funnel temperatures">
-                          {slide.labConfig.tiers.map((t: any, tIdx: number) => (
-                            <button
-                              type="button"
-                              role="tab"
-                              class="funnel-tier-btn"
-                              data-tier={t.id}
-                              aria-selected={tIdx === 0 ? 'true' : 'false'}
-                              data-funnel-btn
-                              data-pct={t.pct}
-                              data-label={t.label}
-                              data-who={t.who}
-                              data-goal={t.goal}
-                              data-example={t.example}
-                              data-cta={t.cta}
-                            >
-                              <div class="stack-xs" style="gap: 0.1rem;">
-                                <span style="font-weight: 700; font-size: var(--text-base);">{t.label}</span>
-                                <span style="font-size: var(--text-xs); opacity: 0.92;">Click to inspect buyer mindset</span>
-                              </div>
-                              <span class="funnel-pct">{t.pct}</span>
-                            </button>
-                          ))}
+                        <div class="funnel-visual-col">
+                          <figure class="funnel-art" style="margin: 0;">
+                            <img
+                              src={withBase(slide.image?.src || '/images/brand/jo-ed/joed-funnel-alpha.png')}
+                              alt={slide.image?.alt || 'Jo-Ed sorting social post cards into a 60/30/10 marketing funnel'}
+                              loading="eager"
+                            />
+                          </figure>
+
+                          <div class="funnel-proportion-bar" role="tablist" aria-label="Marketing funnel mix">
+                            {slide.labConfig.tiers.map((t: any, tIdx: number) => (
+                              <button
+                                type="button"
+                                role="tab"
+                                class="funnel-seg-btn"
+                                data-tier={t.id}
+                                aria-selected={tIdx === 0 ? 'true' : 'false'}
+                                data-funnel-btn
+                                data-pct={t.pct}
+                                data-label={t.label}
+                                data-who={t.who}
+                                data-goal={t.goal}
+                                data-example={t.example}
+                                data-cta={t.cta}
+                              >
+                                <span class="funnel-seg-pct">{t.pct}</span>
+                                <span class="funnel-seg-lbl">{t.id === 'cold' ? 'Strangers' : t.id === 'warm' ? 'Interested' : 'Buy'}</span>
+                              </button>
+                            ))}
+                          </div>
                         </div>
 
-                        <div class="inspector-detail" role="tabpanel" aria-live="polite">
-                          <div class="row-wrap" style="justify-content: space-between;">
-                            <span class="section-kicker" data-fn-label>{slide.labConfig.tiers[0].label}</span>
-                            <span class="meta-pill meta-pill-accent" data-fn-pct>{slide.labConfig.tiers[0].pct} of weekly posts</span>
+                        <div class="v2-spec-panel" role="tabpanel" aria-live="polite">
+                          <div class="v2-spec-row">
+                            <div class="row-wrap" style="justify-content: space-between;">
+                              <span class="v2-spec-value" style="color: var(--accent);" data-fn-label>{slide.labConfig.tiers[0].label}</span>
+                              <span class="meta-pill meta-pill-accent" data-fn-pct>{slide.labConfig.tiers[0].pct} of weekly posts</span>
+                            </div>
+                            <p class="v2-spec-body" data-fn-who>{slide.labConfig.tiers[0].who}</p>
                           </div>
-                          <div class="stack-xs">
-                            <strong style="font-size: var(--text-xs); color: var(--ink-muted);">Who you are talking to</strong>
-                            <p style="font-size: var(--text-sm);" data-fn-who>{slide.labConfig.tiers[0].who}</p>
+                          <div class="v2-spec-row">
+                            <span class="v2-spec-label">Goal of this post</span>
+                            <p class="v2-spec-body" style="color: var(--ink-primary); font-weight: 600;" data-fn-goal>{slide.labConfig.tiers[0].goal}</p>
                           </div>
-                          <div class="stack-xs">
-                            <strong style="font-size: var(--text-xs); color: var(--ink-muted);">Goal of this content</strong>
-                            <p style="font-size: var(--text-sm); font-weight: 600;" data-fn-goal>{slide.labConfig.tiers[0].goal}</p>
+                          <div class="v2-spec-row">
+                            <span class="v2-spec-label">Mila's Bakeshop post example</span>
+                            <p class="v2-spec-value" style="font-size: var(--text-sm); line-height: 1.45;" data-fn-example>{slide.labConfig.tiers[0].example}</p>
                           </div>
-                          <div class="stack-xs">
-                            <strong style="font-size: var(--text-xs); color: var(--ink-muted);">Live Mila's Bakeshop post angle</strong>
-                            <p
-                              style="font-family: var(--font-display); font-weight: 700; font-size: var(--text-base); background-color: var(--bg-surface); padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border);"
-                              data-fn-example
-                            >
-                              {slide.labConfig.tiers[0].example}
-                            </p>
+                          <div class="v2-spec-row">
+                            <span class="v2-spec-label">Call to action rule</span>
+                            <p class="v2-spec-body" style="color: var(--success-deep); font-weight: 600;" data-fn-cta>{slide.labConfig.tiers[0].cta}</p>
                           </div>
-                          <aside class="callout" data-tone="success">
-                            <div class="callout-title">CTA discipline</div>
-                            <p style="font-size: var(--text-sm);" data-fn-cta>{slide.labConfig.tiers[0].cta}</p>
-                          </aside>
                         </div>
                       </div>
                     )}
@@ -705,7 +663,6 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       <div class={slide.image ? 'deck-cover-grid deck-media-split' : undefined}>
                         <div
                           class="rate-lab-card"
-                          style="background-color: var(--bg-surface);"
                           data-ratecalc-lab
                           data-hours={slide.labConfig.hoursPerWeek || 20}
                         >
@@ -864,7 +821,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                               </div>
                             </div>
                             <div class="v2-fb-footer">
-                              <span>{slide.labConfig.likesA || '4 likes · 0 comments'}</span>
+                              <span>{slide.labConfig.likesA || '4 likes, 0 comments'}</span>
                               <span>Facebook Feed</span>
                             </div>
                           </div>
@@ -907,7 +864,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                               </div>
                             </div>
                             <div class="v2-fb-footer">
-                              <span>{slide.labConfig.likesB || '42 likes · 14 comments'}</span>
+                              <span>{slide.labConfig.likesB || '42 likes, 14 comments'}</span>
                               <span>Facebook Feed</span>
                             </div>
                           </div>
@@ -1304,7 +1261,19 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
           }
         });
 
-        // Interactive Motorcycle Hill-Climb AI Model Gears Lab
+        // Interactive Gemini Model Picker
+        app.querySelectorAll('[data-gemini-picker]').forEach((picker) => {
+          const opts = Array.from(picker.querySelectorAll('[data-gemini-opt]'));
+          const pill = picker.querySelector('[data-gemini-active]');
+          opts.forEach((opt) => {
+            opt.addEventListener('click', () => {
+              opts.forEach((x) => x.setAttribute('aria-selected', String(x === opt)));
+              if (pill) pill.textContent = opt.getAttribute('data-gemini-opt') || '';
+            });
+          });
+        });
+
+        // Interactive Motorcycle AI Model Gears Lab (GPU-safe transform scaleX — never animating width)
         app.querySelectorAll('[data-moto-lab]').forEach((lab) => {
           const btns = Array.from(lab.querySelectorAll('[data-gear-btn]'));
           const tilt = lab.querySelector('[data-moto-tilt]');
@@ -1322,15 +1291,13 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
             btn.addEventListener('click', () => {
               btns.forEach((x) => x.setAttribute('aria-selected', String(x === btn)));
               const slope = btn.getAttribute('data-slope') || '0';
-              const spdSec = btn.getAttribute('data-speed-sec') || '1.5s';
-              const torque = btn.getAttribute('data-torque') || '50';
-              const spdPct = btn.getAttribute('data-speed-pct') || '50';
-              lab.style.setProperty('--moto-speed', spdSec);
+              const torque = Number(btn.getAttribute('data-torque') || 50);
+              const spdPct = Number(btn.getAttribute('data-speed-pct') || 50);
               if (tilt) tilt.style.transform = `rotate(${slope}deg)`;
               if (tTxt) tTxt.textContent = `${torque}%`;
-              if (tBar) tBar.style.inlineSize = `${torque}%`;
+              if (tBar) tBar.style.transform = `scaleX(${torque / 100})`;
               if (sTxt) sTxt.textContent = `${spdPct}%`;
-              if (sBar) sBar.style.inlineSize = `${spdPct}%`;
+              if (sBar) sBar.style.transform = `scaleX(${spdPct / 100})`;
               if (nameEl) nameEl.textContent = btn.getAttribute('data-name');
               if (modelEl) modelEl.textContent = btn.getAttribute('data-model');
               if (terrainEl) terrainEl.textContent = btn.getAttribute('data-terrain');
@@ -1380,9 +1347,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
             const fee = gross - net;
             const monthly = Math.round(net * hrsPerWeek * 4);
             if (netOut) netOut.textContent = `$${net}/hr`;
-            if (grossOut) grossOut.textContent = `$${gross.toFixed(2)} / hr`;
-            if (feeOut) feeOut.textContent = `$${fee.toFixed(2)} / hr`;
-            if (monthOut) monthOut.textContent = `$${monthly.toLocaleString()} / mo`;
+            if (grossOut) grossOut.textContent = `$${gross.toFixed(2)}/hr`;
+            if (feeOut) feeOut.textContent = `$${fee.toFixed(2)}/hr`;
+            if (monthOut) monthOut.textContent = `$${monthly.toLocaleString()}/mo`;
           }
 
           slider.addEventListener('input', calc);

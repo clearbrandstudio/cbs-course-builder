@@ -84,7 +84,6 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
       {slide.image && !['safe-zone', 'cheat-sheet'].includes(slide.kind) ? (
         <div class="slide-visual-grid">
           <div class="stack-sm">
-            {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
             <h1 id={`heading-${slide.id}`} style={idx > 0 ? 'font-size: var(--text-h2);' : undefined}>
               {slide.headline}
             </h1>
@@ -98,7 +97,6 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
         </div>
       ) : (
         <div class="stack-xs" style="max-inline-size: 62ch;">
-          {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
           {idx === 0 ? (
             <h1 id={`heading-${slide.id}`}>{slide.headline}</h1>
           ) : (
@@ -117,7 +115,7 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
           {slide.bullets.map((item) => (
             <li>
               <span class="check-icon">
-                <Icon name="check-circle" size={18} />
+                <Icon name={slide.theme === 'dark' ? 'alert-triangle' : 'check-circle'} size={18} />
               </span>
               <span>{item}</span>
             </li>
@@ -252,7 +250,7 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
                 </div>
               </div>
               <div class="v2-fb-footer">
-                <span>{slide.labConfig.likesA || '4 likes · 0 comments'}</span>
+                <span>{slide.labConfig.likesA || '4 likes, 0 comments'}</span>
                 <span>Facebook Feed</span>
               </div>
             </div>
@@ -295,7 +293,7 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
                 </div>
               </div>
               <div class="v2-fb-footer">
-                <span>{slide.labConfig.likesB || '42 likes · 14 comments'}</span>
+                <span>{slide.labConfig.likesB || '42 likes, 14 comments'}</span>
                 <span>Facebook Feed</span>
               </div>
             </div>

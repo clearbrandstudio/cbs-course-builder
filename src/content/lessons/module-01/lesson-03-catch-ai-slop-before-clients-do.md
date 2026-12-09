@@ -19,10 +19,10 @@ slides:
       brand: Mila's Bakeshop
       photo: /images/brand/jo-ed/ensaymada-feed.jpg
       photoAlt: Freshly baked Filipino brioche ensaymada topped with shredded aged cheese on wooden board
-      metaA: 2m · Quezon City
-      metaB: 2m · Quezon City
-      likesA: 4 likes · 0 comments
-      likesB: 42 likes · 14 comments
+      metaA: 2m ago, Quezon City
+      metaB: 2m ago, Quezon City
+      likesA: 4 likes, 0 comments
+      likesB: 42 likes, 14 comments
       postAPlain: In today's fast-paced world, look no further! Nestled in the vibrant tapestry of Quezon
         City, Mila's unveils our game-changing ensaymada. Elevating your morning seamlessly — plus
         free home delivery!... See more

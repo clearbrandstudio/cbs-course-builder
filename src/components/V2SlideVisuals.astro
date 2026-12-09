@@ -63,36 +63,40 @@ const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
   </div>
 )}
 
-{/* 3. Chrome Browser + Gemini Model Switcher Walkthrough */}
+{/* 3. Interactive Gemini Model Picker Walkthrough (Clean UI, zero hand-drawn browser window) */}
 {kind === 'chrome-gemini' && labConfig && (
-  <div class="v2-chrome-grid">
-    <div class="v2-chrome-win" aria-label="Chrome Gemini model switcher illustration">
-      <div class="v2-chrome-bar">
-        <span class="meta-pill" style="padding: 0.15rem 0.5rem;">Chrome</span>
-        <div class="v2-chrome-url">{labConfig.url || 'https://gemini.google.com'}</div>
-      </div>
-      <div class="v2-chrome-body">
-        <div class="v2-gemini-head">
+  <div class="v2-chrome-grid" data-gemini-picker>
+    <div class="v2-gemini-picker" aria-label="Interactive Gemini model selector">
+      <div class="v2-gemini-head">
+        <div class="row-wrap" style="gap: 0.65rem;">
           <span class="v2-gemini-brand">Gemini</span>
-          <span class="v2-gemini-pill">{labConfig.activePill || '2.5 Flash'} ▾</span>
+          <span class="v2-gemini-pill" data-gemini-active>{labConfig.activePill || '2.5 Flash'}</span>
         </div>
-        <div class="v2-gemini-menu">
-          {(labConfig.models || []).map((m: any) => (
-            <div class="v2-gemini-opt" data-tone={m.tone || 'neutral'}>
-              <div class="v2-gemini-opt-head">
-                <span class="v2-gemini-opt-name">{m.name}</span>
-                {m.badge && <span class="meta-pill">{m.badge}</span>}
-              </div>
-              <div class="v2-gemini-opt-desc">{m.desc}</div>
+        <span class="v2-gemini-url">{labConfig.url || 'gemini.google.com'}</span>
+      </div>
+      <div class="v2-gemini-list" role="listbox" aria-label="Gemini model options">
+        {(labConfig.models || []).map((m: any, idx: number) => (
+          <button
+            type="button"
+            role="option"
+            class="v2-gemini-opt"
+            data-tone={m.tone || 'neutral'}
+            data-gemini-opt={m.name}
+            aria-selected={idx === 1 ? 'true' : 'false'}
+          >
+            <div class="v2-gemini-opt-head">
+              <span class="v2-gemini-opt-name">{m.name}</span>
+              {m.badge && <span class="meta-pill">{m.badge}</span>}
             </div>
-          ))}
-        </div>
+            <div class="v2-gemini-opt-desc">{m.desc}</div>
+          </button>
+        ))}
       </div>
     </div>
 
     <ol class="step-list">
       {(labConfig.steps || []).map((st: any, sIdx: number) => (
-        <li class="step-item" style="background-color: var(--bg-surface);" data-reveal-item data-revealed="true">
+        <li class="step-item" data-reveal-item data-revealed="true">
           <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
           <div>
             <div class="step-title">{st.title.replace(/^\d+\.\s*/, '')}</div>

@@ -220,7 +220,7 @@ lessons:
               name: "Gear 1 — Steep Hill (Pro / Thinking)"
               modelTier: "Gemini Pro / Thinking"
               terrain: "Steep mountain climb — maximum reasoning"
-              slopeDeg: -22
+              slopeDeg: -8
               speedSec: "3.2s"
               torquePct: 96
               speedPct: 28
@@ -230,7 +230,7 @@ lessons:
               name: "Gear 2 — City Road (Balanced Everyday)"
               modelTier: "Balanced Default Model"
               terrain: "Smooth city streets — everyday drafting"
-              slopeDeg: -10
+              slopeDeg: -3
               speedSec: "1.9s"
               torquePct: 68
               speedPct: 66
@@ -325,10 +325,10 @@ lessons:
           brand: "Mila's Bakeshop"
           photo: "/images/brand/jo-ed/ensaymada-feed.jpg"
           photoAlt: "Freshly baked Filipino brioche ensaymada topped with shredded aged cheese on wooden board"
-          metaA: "2m · Quezon City"
-          metaB: "2m · Quezon City"
-          likesA: "4 likes · 0 comments"
-          likesB: "42 likes · 14 comments"
+          metaA: "2m ago, Quezon City"
+          metaB: "2m ago, Quezon City"
+          likesA: "4 likes, 0 comments"
+          likesB: "42 likes, 14 comments"
           postAPlain: "In today's fast-paced world, look no further! Nestled in the vibrant tapestry of Quezon City, Mila's unveils our game-changing ensaymada. Elevating your morning seamlessly — plus free home delivery!... See more"
           postBPlain: "Most ensaymada uses cheap margarine. Ours is baked with 100% pure Anchor butter and aged Queso de Bola. Box of 6 is ₱380. Orders close daily at 3:00 PM — message us to reserve your box!"
           findingsA:

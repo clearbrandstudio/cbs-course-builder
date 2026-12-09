@@ -68,7 +68,7 @@ slides:
           name: Gear 1 — Steep Hill (Pro / Thinking)
           modelTier: Gemini Pro / Thinking
           terrain: Steep mountain climb — maximum reasoning
-          slopeDeg: -22
+          slopeDeg: -8
           speedSec: 3.2s
           torquePct: 96
           speedPct: 28
@@ -78,7 +78,7 @@ slides:
           name: Gear 2 — City Road (Balanced Everyday)
           modelTier: Balanced Default Model
           terrain: Smooth city streets — everyday drafting
-          slopeDeg: -10
+          slopeDeg: -3
           speedSec: 1.9s
           torquePct: 68
           speedPct: 66
