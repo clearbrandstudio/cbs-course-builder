@@ -14,5 +14,5 @@ outcomes:
 estimatedMinutes: 16
 lessonCount: 2
 sourceFile: source/module-02.md
-updatedAt: 2026-12-08
+updatedAt: 2026-12-09
 ---

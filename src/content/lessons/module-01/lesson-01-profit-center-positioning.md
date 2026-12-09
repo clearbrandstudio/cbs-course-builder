@@ -6,7 +6,7 @@ title: The Profit-Center Shift & Named Skill Positioning
 durationMinutes: 7
 learningGoal: Position yourself as a revenue-driving specialist and calculate a gross hourly quote
   that protects a $15/hr net floor.
-heroImage: /images/module-01/lesson-01.jpg
+heroImage: /images/module-01/lesson-01.png
 heroAlt: Sunlit studio still life of ascending pale oak blocks beside a matte cobalt geometric prism
 slides:
   - id: l1-s1
@@ -16,7 +16,7 @@ slides:
     lead: Generative AI flooded the market with robotic copy. Become a disciplined operator who solves
       revenue bottlenecks and owns your career accounts.
     image:
-      src: /images/module-01/lesson-01.jpg
+      src: /images/module-01/lesson-01.png
       alt: Sunlit studio still life of ascending pale oak blocks beside a matte cobalt geometric prism
       caption: Own your Google Workspace, Upwork profile, and verified 3-sample portfolio.
       badge: 7 min
@@ -44,7 +44,7 @@ slides:
           - Protected and expanded when sales grow.
       highlightLastRow: true
     image:
-      src: /images/module-01/metaphor-cost-vs-profit.svg
+      src: /images/module-01/metaphor-cost-vs-profit.png
       alt: Visual contrast between a draining cost-center paperwork stack and a rising profit-center
         revenue chart
       caption: Expense gets cut first; revenue engines get protected.

@@ -6,7 +6,7 @@ title: High-Ticket Niches, Bottled AI Skills & Platform Specs
 durationMinutes: 9
 learningGoal: Target high-LTV niches, bottle validated workflows into self-auditing reusable Skills,
   and engineer hooks that survive platform truncation.
-heroImage: /images/module-01/lesson-08.svg
+heroImage: /images/module-01/lesson-08.png
 heroAlt: Sunlit contemporary custom home interior corner with limestone wall, warm oak bench, and
   olive planter
 slides:
@@ -17,7 +17,7 @@ slides:
     lead: Work with businesses where one closed deal funds your entire retainer, and bottle winning
       prompts so weekly delivery runs in minutes.
     image:
-      src: /images/module-01/lesson-08.svg
+      src: /images/module-01/lesson-08.png
       alt: Sunlit contemporary custom home interior corner with limestone wall, warm oak bench, and olive
         planter
       caption: "Discipline beats secret tools: verify facts, bottle winning workflows, and respect every
@@ -113,7 +113,7 @@ slides:
 
         Output only the packaged System Instruction.
     image:
-      src: /images/module-01/metaphor-bottled-skills.svg
+      src: /images/module-01/metaphor-bottled-skills.png
       alt: Three glass apothecary bottles lined neatly on a sunlit shelf symbolizing bottled reusable AI
         workflows
       caption: Validate live once, then bottle the winning recipe for weekly reuse.

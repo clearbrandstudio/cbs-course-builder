@@ -16,7 +16,7 @@ outcomes:
     reusable AI Skills.
 estimatedMinutes: 64
 lessonCount: 8
-coverImage: /images/module-01/cover.jpg
+coverImage: /images/module-01/cover.png
 coverAlt: Minimalist sunlit studio desk with matte laptop, linen notebook, cobalt pen, and ceramic coffee cup
 sourceFile: source/module-01.md
 updatedAt: 2026-12-08

@@ -6,7 +6,7 @@ title: The 5-Gear Prompting Transmission & CRIT Brake
 durationMinutes: 9
 learningGoal: Match the right prompting gear to each production stage and stop AI hallucinations
   with CRIT before drafting starts.
-heroImage: /images/module-01/lesson-03.jpg
+heroImage: /images/module-01/lesson-03.png
 heroAlt: Five precision brushed-aluminum and matte cobalt gear rings arranged diagonally on a sunlit
   studio surface
 slides:
@@ -17,7 +17,7 @@ slides:
     lead: Shift deliberately through five prompting gears and engage the CRIT interview brake so AI
       never guesses missing client facts.
     image:
-      src: /images/module-01/lesson-03.jpg
+      src: /images/module-01/lesson-03.png
       alt: Five precision brushed-aluminum and matte cobalt gear rings arranged diagonally on a sunlit
         studio surface
       caption: "Shift gears cleanly: Extract -> Research -> Draft -> Direct Visuals -> Adversarial Audit."
@@ -120,7 +120,7 @@ slides:
           - Execute H-V-A copy rules and negative constraints only after the interview is answered.
       highlightLastRow: false
     image:
-      src: /images/module-01/metaphor-crit-brake.svg
+      src: /images/module-01/metaphor-crit-brake.png
       alt: Locked client fact vault passing through an amber interview pause brake before green verified
         output
       caption: CRIT hits pause so AI asks 3–5 questions instead of guessing.

@@ -57,6 +57,11 @@ Candid 35mm daylight storytelling photograph illustrating "Run all four passes i
 Candid daylight editorial still life illustrating "Workspace Setup, Safe Habits & The 1-to-5 Content Engine" (Configure an agency-safe workspace and turn one core client asset into a balanced 60/30/10 weekly content calendar.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
+### Slide Visual: Turn one 2-minute bakery video into 5 channel assets (`metaphor-60-30-10-funnel.png`)
+```text
+Candid 35mm daylight storytelling photograph illustrating "Turn one 2-minute bakery video into 5 channel assets" (Jo-Ed guiding social content cards into a 60/30/10 Cold, Warm, and Hot marketing funnel), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+```
+
 ## 6. Conversion Product Copy, Anti-AI Visuals & Client Handoff (`lesson-06.png`)
 ```text
 Candid daylight editorial still life illustrating "Conversion Product Copy, Anti-AI Visuals & Client Handoff" (Deliver fact-locked dual-format product listings, candid zero-text base photos, and an action-driving 3-Line Bridge client update.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9

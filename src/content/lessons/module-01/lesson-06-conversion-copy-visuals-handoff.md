@@ -6,7 +6,7 @@ title: Conversion Product Copy, Anti-AI Visuals & Client Handoff
 durationMinutes: 8
 learningGoal: Deliver fact-locked dual-format product listings, candid zero-text base photos, and an
   action-driving 3-Line Bridge client update.
-heroImage: /images/module-01/lesson-06.jpg
+heroImage: /images/module-01/lesson-06.png
 heroAlt: Candid 35mm morning sunlight photograph of golden brioche ensaymada topped with shredded
   cheese on pale oak
 slides:
@@ -17,7 +17,7 @@ slides:
     lead: Shoppers skip walls of text and plastic AI graphics. Deliver crisp dual-format listings,
       documentary photos, and friction-free handoffs.
     image:
-      src: /images/module-01/lesson-06.jpg
+      src: /images/module-01/lesson-06.png
       alt: Candid 35mm morning sunlight photograph of golden brioche ensaymada topped with shredded cheese
         on pale oak
       caption: Candid 35mm daylight photography + clean HTML/Canva typography = authentic brand trust.

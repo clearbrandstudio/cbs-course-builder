@@ -6,7 +6,7 @@ title: Workspace Setup, Safe Habits & The 1-to-5 Content Engine
 durationMinutes: 8
 learningGoal: Configure an agency-safe workspace and turn one core client asset into a balanced
   60/30/10 weekly content calendar.
-heroImage: /images/module-01/lesson-05.svg
+heroImage: /images/module-01/lesson-05.png
 heroAlt: Overhead architectural flatlay of four matte slate and cobalt folders beside five fanned
   white ceramic tiles
 slides:
@@ -17,7 +17,7 @@ slides:
     lead: Professional accounts, strict privacy habits, and a 60/30/10 weekly funnel turn one client
       story into five publish-ready assets.
     image:
-      src: /images/module-01/lesson-05.svg
+      src: /images/module-01/lesson-05.png
       alt: Overhead architectural flatlay of four matte slate and cobalt folders beside five fanned white
         ceramic tiles
       caption: Standard 4-folder Drive structure + 5 non-negotiable privacy rules + 60/30/10 weekly mix.
@@ -118,6 +118,10 @@ slides:
         detail: Sub-10-word opening hook + 3 visual kitchen scenes + clear 3:00 PM order CTA.
       - title: 5. WhatsApp / Viber VIP Broadcast
         detail: Short batch-open alert for repeat customers with exact ₱380 / ₱720 pricing.
+    image:
+      src: /images/module-01/metaphor-60-30-10-funnel.png
+      alt: Jo-Ed guiding social content cards into a 60/30/10 Cold, Warm, and Hot marketing funnel
+      caption: Feed one verified truth into a balanced 60/30/10 weekly content funnel.
   - id: l5-s6
     kind: activity
     kicker: "Hands-on activity (Portfolio #1 & #2 prep)"

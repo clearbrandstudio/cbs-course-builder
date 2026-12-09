@@ -6,7 +6,7 @@ title: The 4-Pass Ruthless Audit & Zero-Slop Editing
 durationMinutes: 9
 learningGoal: Execute the 4-Pass mechanical inspection to strip AI clichés, eliminate factual
   hallucinations, and enforce Grade-8 clarity.
-heroImage: /images/module-01/lesson-04.svg
+heroImage: /images/module-01/lesson-04.png
 heroAlt: Sharpened crimson red editing pencil resting diagonally on blank cream cotton sheets beside
   brass clips and magnifier
 slides:
@@ -17,7 +17,7 @@ slides:
     lead: Smooth AI paragraphs hide corporate fluff and fatal pricing errors. Run every draft through
       four strict passes before handoff.
     image:
-      src: /images/module-01/lesson-04.svg
+      src: /images/module-01/lesson-04.png
       alt: Sharpened crimson red editing pencil resting diagonally on blank cream cotton sheets beside
         brass clips and magnifier
       caption: Pass 1 Lexical Sweep -> Pass 2 Fact-Lock -> Pass 3 Read-Aloud -> Pass 4 Incognito Gate.
@@ -41,7 +41,7 @@ slides:
         detail: Verify 1080x1350 / 1080x1920 specs, zero baked-in image text, and test all Drive links in
           Incognito.
     image:
-      src: /images/module-01/metaphor-four-pass-gate.svg
+      src: /images/module-01/metaphor-four-pass-gate.png
       alt: Four sequential quality inspection gates filtering clichés, hallucinations, long sentences, and
         broken links
       caption: Every deliverable passes all 4 gates before reaching the client.

@@ -6,7 +6,7 @@ title: Graduation Simulation, 100-Point QA & Upwork Launch
 durationMinutes: 8
 learningGoal: Pass a 60-minute timed production sprint at 80+ points and send concise 5-line Upwork
   proposals backed by live portfolio proof.
-heroImage: /images/module-01/lesson-07.svg
+heroImage: /images/module-01/lesson-07.png
 heroAlt: Minimalist sunlit desk with sleek brushed-steel analog timer without numerals beside a
   matte cobalt portfolio folder
 slides:
@@ -17,7 +17,7 @@ slides:
     lead: A 60-minute timed simulation, a 100-point peer QA audit, and a 5-line direct proposal turn
       your training into paid client work.
     image:
-      src: /images/module-01/lesson-07.svg
+      src: /images/module-01/lesson-07.png
       alt: Minimalist sunlit desk with sleek brushed-steel analog timer without numerals beside a matte
         cobalt portfolio folder
       caption: 80+ points passes graduation; one tested Incognito sample beats a 500-word cover letter.

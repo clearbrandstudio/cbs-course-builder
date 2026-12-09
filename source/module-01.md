@@ -687,6 +687,9 @@ lessons:
         kicker: "1-to-5 Repurposing Engine"
         headline: "Turn one 2-minute bakery video into 5 channel assets"
         lead: "Take Ate Mila's 2-minute explanation of 18-hour dough fermentation and run Gear 3 across five formats."
+        imageFile: "metaphor-60-30-10-funnel"
+        imageAlt: "Jo-Ed guiding social content cards into a 60/30/10 Cold, Warm, and Hot marketing funnel"
+        imageCaption: "Feed one verified truth into a balanced 60/30/10 weekly content funnel."
         steps:
           - title: "1. Instagram Portrait Carousel"
             detail: "5 clean slides, 15–25 words per slide explaining why 18-hour fermentation beats quick-rise dough."
