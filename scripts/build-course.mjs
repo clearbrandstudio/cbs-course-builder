@@ -92,6 +92,12 @@ function loadEnv() {
 }
 
 function findImage(moduleSlug, baseName) {
+  if (!baseName) return null;
+  // Support direct public paths like "/images/brand/jo-ed/joed-cover-alpha.png"
+  if (baseName.startsWith('/images/')) {
+    const abs = path.join(ROOT, 'public', baseName.replace(/^\/+/, ''));
+    return fs.existsSync(abs) ? baseName : null;
+  }
   const exts = ['.png', '.webp', '.jpg', '.jpeg', '.svg'];
   const srcFolder = path.join(SOURCE_IMAGES_DIR, moduleSlug);
   const pubFolder = path.join(PUBLIC_IMAGES_DIR, moduleSlug);
@@ -110,6 +116,15 @@ function findImage(moduleSlug, baseName) {
     const pubCandidate = path.join(pubFolder, `${baseName}${ext}`);
     if (fs.existsSync(pubCandidate)) {
       return `/images/${moduleSlug}/${baseName}${ext}`;
+    }
+  }
+
+  // Also check shared brand kit folder public/images/brand/jo-ed/
+  const brandFolder = path.join(PUBLIC_IMAGES_DIR, 'brand', 'jo-ed');
+  for (const ext of exts) {
+    const brandCandidate = path.join(brandFolder, `${baseName}${ext}`);
+    if (fs.existsSync(brandCandidate)) {
+      return `/images/brand/jo-ed/${baseName}${ext}`;
     }
   }
 
@@ -164,6 +179,7 @@ function parseStructuredModule(fileName, raw) {
         const slideObj = {
           id: slide.id || `slide-${sIdx + 1}`,
           kind: slide.kind || 'concept',
+          ...(slide.theme ? { theme: slide.theme } : {}),
           ...(slide.kicker ? { kicker: slide.kicker } : {}),
           headline: slide.headline,
           ...(slide.lead ? { lead: slide.lead } : {}),
@@ -206,7 +222,9 @@ function parseStructuredModule(fileName, raw) {
       };
     });
 
-    const coverImage = findImage(baseSlug, 'cover');
+    const coverImage = meta.coverImage
+      ? findImage(baseSlug, meta.coverImage) || findImage(baseSlug, 'cover')
+      : findImage(baseSlug, 'cover');
     const estimatedMinutes = lessons.reduce((acc, l) => acc + l.durationMinutes, 0);
 
     return {

@@ -2,22 +2,20 @@
 slug: module-01
 order: 1
 title: AI Growth Operator Training
-subtitle: From Beginner VA to High-Value Marketing & AI Specialist
-audience: Complete beginners, undergraduates, and aspiring VAs looking to land $15–$45+/hr marketing
-  jobs on Upwork — no prior marketing background required.
-summary: Eight visual, hands-on chapters that take you from zero marketing experience to building
-  fact-checked social calendars, conversion product copy, clean visuals, and Upwork-ready
-  portfolios.
+subtitle: Module 01 — Beginner Edition
+audience: Complete beginners, freelancers, and high-school graduates who want to earn $15+/hr
+  helping small businesses with clear writing and clean visuals — zero coding needed.
+summary: Go from total beginner to a paid digital helper who wins clients with clear writing, real
+  photos, and human-checked AI work.
 outcomes:
-  - Position yourself as a revenue-driving specialist and price above a $15/hr net floor.
-  - Run the 5-Gear Prompting Transmission and CRIT interview brake to stop AI hallucinations.
-  - Audit every draft through the 4-Pass Ruthless Protocol, 13-Point Checklist, and 100-Point Rubric.
-  - Build 60/30/10 social calendars, dual-format product copy, zero-text visuals, and bottled
-    reusable AI Skills.
-estimatedMinutes: 64
-lessonCount: 8
-coverImage: /images/module-01/cover.png
-coverAlt: Minimalist sunlit studio desk with matte laptop, linen notebook, cobalt pen, and ceramic coffee cup
+  - Price your work properly so you actually take home $15/hr after fees.
+  - Pick the right Gemini model, protect client privacy, and stop AI from guessing.
+  - Catch robotic AI hype and fake facts in under 2 minutes.
+  - Turn 1 short client video into 5 posts, clean 35mm visuals, and a real portfolio sample.
+estimatedMinutes: 60
+lessonCount: 5
+coverImage: /images/brand/jo-ed/joed-cover-alpha.png
+coverAlt: Jo-Ed working calmly at a clean laptop desk with headphones and coffee
 sourceFile: source/module-01.md
-updatedAt: 2026-12-08
+updatedAt: 2026-12-09
 ---

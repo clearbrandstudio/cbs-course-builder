@@ -1,10 +1,12 @@
 ---
 import Icon from './Icon.astro';
+import V2SlideVisuals from './V2SlideVisuals.astro';
 import { withBase } from '../utils/url';
 
 export interface Slide {
   id: string;
   kind: string;
+  theme?: 'light' | 'dark';
   kicker?: string;
   headline: string;
   lead?: string;
@@ -76,9 +78,10 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
       class="slide-card"
       data-slide-panel
       data-slide-index={idx}
+      data-theme={slide.theme || 'light'}
       aria-labelledby={`heading-${slide.id}`}
     >
-      {slide.image ? (
+      {slide.image && !['safe-zone', 'cheat-sheet'].includes(slide.kind) ? (
         <div class="slide-visual-grid">
           <div class="stack-sm">
             {slide.kicker && <span class="section-kicker">{slide.kicker}</span>}
@@ -88,9 +91,9 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
             {slide.lead && <p class="lead-text">{slide.lead}</p>}
           </div>
 
-          <figure class="slide-figure">
+          <figure class={slide.image.src.includes('-alpha.') ? 'visual-cutout' : 'slide-figure'}>
             <img src={withBase(slide.image.src)} alt={slide.image.alt} loading={idx === 0 ? 'eager' : 'lazy'} />
-            {slide.image.caption && <figcaption>{slide.image.caption}</figcaption>}
+            {!slide.image.src.includes('-alpha.') && slide.image.caption && <figcaption>{slide.image.caption}</figcaption>}
           </figure>
         </div>
       ) : (
@@ -104,6 +107,9 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
           {slide.lead && <p class="lead-text">{slide.lead}</p>}
         </div>
       )}
+
+      {/* V2 Visual Slide Layouts */}
+      <V2SlideVisuals kind={slide.kind} labConfig={slide.labConfig} image={slide.image} />
 
       {/* Bullets */}
       {slide.bullets && slide.bullets.length > 0 && (
@@ -208,47 +214,89 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
       {slide.kind === 'lab-xray' && slide.labConfig && (
         <div class="stack-sm" data-xray-lab>
           <div class="grid-2">
-            <div class="phone-mockup">
-              <div class="phone-head">
-                <div>
-                  <div class="phone-author">{slide.labConfig.brand} — Draft A</div>
-                  <div class="phone-meta">{slide.labConfig.metaA}</div>
+            <div class="v2-fb-phone">
+              <div class="v2-fb-status">
+                <span>9:41</span>
+                <span class="meta-pill">POST A</span>
+              </div>
+              <div class="v2-fb-header">
+                <div class="v2-fb-author-wrap">
+                  <span class="v2-fb-avatar" aria-hidden="true">M</span>
+                  <div>
+                    <div class="phone-author">{slide.labConfig.brand}</div>
+                    <div class="phone-meta">{slide.labConfig.metaA}</div>
+                  </div>
                 </div>
                 <button type="button" class="btn no-print" data-vote="a">
                   <span>Vote A</span>
                   <span class="meta-pill" data-vote-count="a">0</span>
                 </button>
               </div>
-              <p class="phone-copy">{slide.labConfig.postAPlain}</p>
-              <div class="xray-panel-fail" data-xray-reveal hidden>
-                <strong>X-Ray Audit — Fails Auto-Fail Red Line:</strong>
-                <ul class="xray-findings">
-                  {(slide.labConfig.findingsA || []).map((f: string) => (
-                    <li>{f}</li>
-                  ))}
-                </ul>
+              <div>
+                <p class="v2-fb-copy">{slide.labConfig.postAPlain}</p>
+                {slide.labConfig.photo && (
+                  <img
+                    class="v2-fb-photo"
+                    src={withBase(slide.labConfig.photo)}
+                    alt={slide.labConfig.photoAlt || slide.labConfig.brand}
+                    loading="lazy"
+                  />
+                )}
+                <div class="xray-panel-fail" style="margin: 0.55rem 0.75rem;" data-xray-reveal hidden>
+                  <strong>X-Ray Audit — Fails Quality Check:</strong>
+                  <ul class="xray-findings">
+                    {(slide.labConfig.findingsA || []).map((f: string) => (
+                      <li>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div class="v2-fb-footer">
+                <span>{slide.labConfig.likesA || '4 likes · 0 comments'}</span>
+                <span>Facebook Feed</span>
               </div>
             </div>
 
-            <div class="phone-mockup">
-              <div class="phone-head">
-                <div>
-                  <div class="phone-author">{slide.labConfig.brand} — Draft B</div>
-                  <div class="phone-meta">{slide.labConfig.metaB}</div>
+            <div class="v2-fb-phone">
+              <div class="v2-fb-status">
+                <span>9:41</span>
+                <span class="meta-pill meta-pill-accent">POST B</span>
+              </div>
+              <div class="v2-fb-header">
+                <div class="v2-fb-author-wrap">
+                  <span class="v2-fb-avatar" aria-hidden="true">M</span>
+                  <div>
+                    <div class="phone-author">{slide.labConfig.brand}</div>
+                    <div class="phone-meta">{slide.labConfig.metaB}</div>
+                  </div>
                 </div>
                 <button type="button" class="btn no-print" data-vote="b">
                   <span>Vote B</span>
                   <span class="meta-pill" data-vote-count="b">0</span>
                 </button>
               </div>
-              <p class="phone-copy">{slide.labConfig.postBPlain}</p>
-              <div class="xray-panel-pass" data-xray-reveal hidden>
-                <strong>X-Ray Audit — Passes 13-Point QA:</strong>
-                <ul class="xray-findings">
-                  {(slide.labConfig.findingsB || []).map((f: string) => (
-                    <li>{f}</li>
-                  ))}
-                </ul>
+              <div>
+                <p class="v2-fb-copy">{slide.labConfig.postBPlain}</p>
+                {slide.labConfig.photo && (
+                  <img
+                    class="v2-fb-photo"
+                    src={withBase(slide.labConfig.photo)}
+                    alt={slide.labConfig.photoAlt || slide.labConfig.brand}
+                    loading="lazy"
+                  />
+                )}
+                <div class="xray-panel-pass" style="margin: 0.55rem 0.75rem;" data-xray-reveal hidden>
+                  <strong>X-Ray Audit — Winner (Passes Check):</strong>
+                  <ul class="xray-findings">
+                    {(slide.labConfig.findingsB || []).map((f: string) => (
+                      <li>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+              <div class="v2-fb-footer">
+                <span>{slide.labConfig.likesB || '42 likes · 14 comments'}</span>
+                <span>Facebook Feed</span>
               </div>
             </div>
           </div>

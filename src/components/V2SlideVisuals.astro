@@ -1,0 +1,225 @@
+---
+import { withBase } from '../utils/url';
+
+export interface Props {
+  kind: string;
+  labConfig?: Record<string, any>;
+  image?: {
+    src: string;
+    alt: string;
+    caption?: string;
+    badge?: string;
+  };
+}
+
+const { kind, labConfig, image } = Astro.props;
+const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
+---
+
+{/* 1. Side-by-Side Compare Cards (Cost vs Profit, Bio, Privacy, Pushback) */}
+{kind === 'compare-cards' && labConfig && (
+  <div class="v2-compare-grid">
+    <div class="v2-compare-card" data-tone={labConfig.leftTone || 'danger'}>
+      <div class="v2-compare-head">
+        <div class="v2-compare-title">{labConfig.leftTitle}</div>
+        {labConfig.leftBadge && <span class="v2-compare-badge">{labConfig.leftBadge}</span>}
+      </div>
+      <ul class="v2-compare-list">
+        {(labConfig.leftItems || []).map((item: string) => (
+          <li data-reveal-item data-revealed="true">{item}</li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="v2-compare-card" data-tone={labConfig.rightTone || 'success'}>
+      <div class="v2-compare-head">
+        <div class="v2-compare-title">{labConfig.rightTitle}</div>
+        {labConfig.rightBadge && <span class="v2-compare-badge">{labConfig.rightBadge}</span>}
+      </div>
+      <ul class="v2-compare-list">
+        {(labConfig.rightItems || []).map((item: string) => (
+          <li data-reveal-item data-revealed="true">{item}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
+
+{/* 2. Horizontal Hourly Pay Bars */}
+{kind === 'visual-bars' && labConfig?.bars && (
+  <div class="v2-bars">
+    {labConfig.bars.map((bar: any) => (
+      <div class="v2-bar-card" data-tone={bar.tone || 'accent'} data-reveal-item data-revealed="true">
+        <div class="v2-bar-top">
+          <span class="v2-bar-label">{bar.label}</span>
+          <span class="v2-bar-rate">{bar.rate}</span>
+        </div>
+        <div class="v2-bar-track" aria-hidden="true">
+          <div class="v2-bar-fill" style={`inline-size: ${bar.pct || 50}%;`}></div>
+        </div>
+        {bar.detail && <div class="v2-bar-detail">{bar.detail}</div>}
+      </div>
+    ))}
+  </div>
+)}
+
+{/* 3. Chrome Browser + Gemini Model Switcher Walkthrough */}
+{kind === 'chrome-gemini' && labConfig && (
+  <div class="v2-chrome-grid">
+    <div class="v2-chrome-win" aria-label="Chrome Gemini model switcher illustration">
+      <div class="v2-chrome-bar">
+        <span class="meta-pill" style="padding: 0.15rem 0.5rem;">Chrome</span>
+        <div class="v2-chrome-url">{labConfig.url || 'https://gemini.google.com'}</div>
+      </div>
+      <div class="v2-chrome-body">
+        <div class="v2-gemini-head">
+          <span class="v2-gemini-brand">Gemini</span>
+          <span class="v2-gemini-pill">{labConfig.activePill || '2.5 Flash'} ▾</span>
+        </div>
+        <div class="v2-gemini-menu">
+          {(labConfig.models || []).map((m: any) => (
+            <div class="v2-gemini-opt" data-tone={m.tone || 'neutral'}>
+              <div class="v2-gemini-opt-head">
+                <span class="v2-gemini-opt-name">{m.name}</span>
+                {m.badge && <span class="meta-pill">{m.badge}</span>}
+              </div>
+              <div class="v2-gemini-opt-desc">{m.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <ol class="step-list">
+      {(labConfig.steps || []).map((st: any, sIdx: number) => (
+        <li class="step-item" style="background-color: var(--bg-surface);" data-reveal-item data-revealed="true">
+          <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
+          <div>
+            <div class="step-title">{st.title.replace(/^\d+\.\s*/, '')}</div>
+            <p class="step-detail">{st.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}
+
+{/* 4. Mobile Product Shop Listing Blueprint */}
+{kind === 'shop-card' && labConfig && (
+  <div class="v2-shop-grid">
+    <div class="v2-shop-card">
+      {labConfig.photo && (
+        <img
+          class="v2-shop-photo"
+          src={withBase(labConfig.photo)}
+          alt={labConfig.photoAlt || labConfig.productName}
+          loading="lazy"
+        />
+      )}
+      <div class="step-title">{labConfig.productName}</div>
+      <div class="v2-shop-price-row">
+        <span class="v2-shop-price">{labConfig.price}</span>
+        <span class="v2-shop-cta">{labConfig.cta}</span>
+      </div>
+      {labConfig.bullets && (
+        <div class="row-wrap" style="gap: 0.45rem;">
+          {labConfig.bullets.map((b: string) => (
+            <span class="meta-pill">{b}</span>
+          ))}
+        </div>
+      )}
+    </div>
+
+    <ol class="step-list">
+      {(labConfig.rules || []).map((r: any) => (
+        <li class="step-item" style="background-color: var(--bg-surface);" data-reveal-item data-revealed="true">
+          <span class="step-num" aria-hidden="true">{r.num}</span>
+          <div>
+            <div class="step-title">{r.title}</div>
+            <p class="step-detail">{r.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+)}
+
+{/* 5. Fake Glossy AI vs Natural 35mm Daylight Photo Comparison */}
+{kind === 'photo-compare' && labConfig && (
+  <div class="v2-photo-grid">
+    <figure class="v2-photo-card" data-tone="danger" style="margin: 0;">
+      <img src={withBase(labConfig.badPhoto)} alt={labConfig.badAlt} loading="lazy" />
+      <figcaption class="stack-xs" style="gap: 0.2rem;">
+        <span class="v2-photo-tag">✗ {labConfig.badTitle}</span>
+        <span class="step-detail" style="margin: 0;">{labConfig.badDesc}</span>
+      </figcaption>
+    </figure>
+
+    <figure class="v2-photo-card" data-tone="success" style="margin: 0;">
+      <img src={withBase(labConfig.goodPhoto)} alt={labConfig.goodAlt} loading="lazy" />
+      <figcaption class="stack-xs" style="gap: 0.2rem;">
+        <span class="v2-photo-tag">✓ {labConfig.goodTitle}</span>
+        <span class="step-detail" style="margin: 0;">{labConfig.goodDesc}</span>
+      </figcaption>
+    </figure>
+  </div>
+)}
+
+{/* 6. TikTok / Reels Safe Zone Phone Diagram + 3 Rules + Transparent Jo-Ed */}
+{kind === 'safe-zone' && labConfig && (
+  <div class="v2-safezone-grid">
+    <div class="v2-safe-phone" aria-label="TikTok and Reels vertical safe text zone diagram">
+      <div class="v2-safe-danger">Top UI (Keep clear)</div>
+      <div class="v2-safe-mid">
+        <div class="v2-safe-ok">
+          <span>SAFE TEXT ZONE</span>
+          <span style="font-weight: 500; font-size: 0.72rem;">Put bold headlines here</span>
+        </div>
+        <div class="v2-safe-rail">Like / Share UI</div>
+      </div>
+      <div class="v2-safe-danger">Bottom 20% (Caption)</div>
+    </div>
+
+    <ol class="step-list">
+      {(labConfig.rules || []).map((r: any, idx: number) => (
+        <li class="step-item" style="background-color: var(--bg-surface);" data-reveal-item data-revealed="true">
+          <span class="step-num" aria-hidden="true">{idx + 1}</span>
+          <div>
+            <div class="step-title">{r.title.replace(/^\d+\.\s*/, '')}</div>
+            <p class="step-detail">{r.detail}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+
+    {image && (
+      <figure class={isCutout ? 'visual-cutout' : 'deck-visual-frame'}>
+        <img src={withBase(image.src)} alt={image.alt} loading="lazy" />
+      </figure>
+    )}
+  </div>
+)}
+
+{/* 7. 1-Page Day-1 Cheat Sheet + Transparent Jo-Ed */}
+{kind === 'cheat-sheet' && labConfig?.quadrants && (
+  <div class="v2-cheat-wrap">
+    <div class="v2-cheat-grid">
+      {labConfig.quadrants.map((q: any) => (
+        <div class="v2-cheat-card" data-tone={q.tone || 'accent'} data-reveal-item data-revealed="true">
+          <div class="v2-cheat-title">{q.title}</div>
+          <ul class="v2-cheat-list">
+            {(q.items || []).map((it: string) => (
+              <li>{it}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    {image && (
+      <figure class={isCutout ? 'visual-cutout' : 'deck-visual-frame'}>
+        <img src={withBase(image.src)} alt={image.alt} loading="lazy" />
+      </figure>
+    )}
+  </div>
+)}

@@ -12,82 +12,82 @@ Bright natural daylight, 35mm documentary editorial photography, clean CBS Dayli
 Minimalist sunlit modern creative studio desk representing "AI Growth Operator Training", clean architectural composition, closed linen notebook with cobalt pen, bright matte desk surface, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 1. The Profit-Center Shift & Named Skill Positioning (`lesson-01.png`)
+## 1. Think & Price Like a Pro (`lesson-01.png`)
 ```text
-Candid daylight editorial still life illustrating "The Profit-Center Shift & Named Skill Positioning" (Position yourself as a revenue-driving specialist and calculate a gross hourly quote that protects a $15/hr net floor.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid daylight editorial still life illustrating "Think & Price Like a Pro" (Position yourself as a money-making helper, charge enough to take home $15/hr, and keep your 20% human touch.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Move from cost center to profit center (`metaphor-cost-vs-profit.png`)
+### Slide Visual: How to actually take home $15 an hour (`joed-profit-alpha.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Move from cost center to profit center" (Visual contrast between a draining cost-center paperwork stack and a rising profit-center revenue chart), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "How to actually take home $15 an hour" (Jo-Ed pointing up beside wooden growth steps), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 2. The AI Growth Operator Mindset & 80/20 Rule (`lesson-02.png`)
+### Slide Visual: Let AI do 80% — keep 20% human (`joed-chef-alpha.png`)
 ```text
-Candid daylight editorial still life illustrating "The AI Growth Operator Mindset & 80/20 Rule" (Separate what AI drafts (80% volume) from the human quality control that creates your agency moat (20% value).), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Let AI do 80% — keep 20% human" (Jo-Ed in a white chef apron tasting food carefully before serving), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Think like a Chef and a Highway Builder (`metaphor-highway-builder.png`)
+## 2. Master Gemini Without Guessing (`lesson-02.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Think like a Chef and a Highway Builder" (Paved multi-lane highway winding smoothly through bright morning hills representing repeatable marketing systems), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid daylight editorial still life illustrating "Master Gemini Without Guessing" (Switch Gemini models cleanly in Chrome, protect client privacy on Day 1, and stop AI from inventing fake facts.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 3. The 5-Gear Prompting Transmission & CRIT Brake (`lesson-03.png`)
+### Slide Visual: Shift AI gears like a motorbike (`joed-moto-alpha.png`)
 ```text
-Candid daylight editorial still life illustrating "The 5-Gear Prompting Transmission & CRIT Brake" (Match the right prompting gear to each production stage and stop AI hallucinations with CRIT before drafting starts.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Shift AI gears like a motorbike" (Jo-Ed riding a sport motorbike shifting gears uphill), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Force AI to interview you before writing a single line (`metaphor-crit-brake.png`)
+### Slide Visual: Tell AI: Ask 3 questions first (`joed-crit-alpha.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Force AI to interview you before writing a single line" (Locked client fact vault passing through an amber interview pause brake before green verified output), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Tell AI: Ask 3 questions first" (Jo-Ed holding a clipboard beside a glowing amber pause button), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 4. The 4-Pass Ruthless Audit & Zero-Slop Editing (`lesson-04.png`)
+## 3. Catch AI Slop Before Clients Do (`lesson-03.png`)
 ```text
-Candid daylight editorial still life illustrating "The 4-Pass Ruthless Audit & Zero-Slop Editing" (Execute the 4-Pass mechanical inspection to strip AI clichés, eliminate factual hallucinations, and enforce Grade-8 clarity.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid daylight editorial still life illustrating "Catch AI Slop Before Clients Do" (Spot robotic AI hype and fake facts in 30 seconds, swap banned buzzwords into plain English, and pass a 4-step check.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Run all four passes in order on every deliverable (`metaphor-four-pass-gate.png`)
+### Slide Visual: Check 4 things before you send (`joed-audit-alpha.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Run all four passes in order on every deliverable" (Four sequential quality inspection gates filtering clichés, hallucinations, long sentences, and broken links), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Check 4 things before you send" (Jo-Ed inspecting a client draft checklist with a magnifying glass and red pen), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 5. Workspace Setup, Safe Habits & The 1-to-5 Content Engine (`lesson-05.png`)
+## 4. Real Posts, Photos & Clients (`lesson-04.png`)
 ```text
-Candid daylight editorial still life illustrating "Workspace Setup, Safe Habits & The 1-to-5 Content Engine" (Configure an agency-safe workspace and turn one core client asset into a balanced 60/30/10 weekly content calendar.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid daylight editorial still life illustrating "Real Posts, Photos & Clients" (Plan a 60/30/10 weekly mix, write 3-second mobile product cards, stop posting plastic AI graphics, and hand off work like a pro.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Turn one 2-minute bakery video into 5 channel assets (`metaphor-60-30-10-funnel.png`)
+### Slide Visual: Don't scream "BUY NOW!" every day (`joed-funnel-alpha.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Turn one 2-minute bakery video into 5 channel assets" (Jo-Ed guiding social content cards into a 60/30/10 Cold, Warm, and Hot marketing funnel), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Don't scream "BUY NOW!" every day" (Jo-Ed sorting social post cards into a glowing 60/30/10 blue, amber, and green funnel), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 6. Conversion Product Copy, Anti-AI Visuals & Client Handoff (`lesson-06.png`)
+### Slide Visual: Turn 1 short client video into 5 posts (`joed-coffee-alpha.png`)
 ```text
-Candid daylight editorial still life illustrating "Conversion Product Copy, Anti-AI Visuals & Client Handoff" (Deliver fact-locked dual-format product listings, candid zero-text base photos, and an action-driving 3-Line Bridge client update.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Turn 1 short client video into 5 posts" (Jo-Ed holding a warm coffee mug and smartphone surrounded by clean content cards), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Never send 'Let me know what you think!' — use the 3-Line Bridge (`metaphor-3-line-bridge.png`)
+### Slide Visual: Keep your text inside the Safe Zone (`joed-camera-alpha.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Never send 'Let me know what you think!' — use the 3-Line Bridge" (Clean three-span bridge connecting a finished client document directly to a green approval check), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Keep your text inside the Safe Zone" (Jo-Ed taking a clean natural photo of a brioche bun with a camera), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 7. Graduation Simulation, 100-Point QA & Upwork Launch (`lesson-07.png`)
+## 5. Get Hired, Stay Safe & Launch (`lesson-05.png`)
 ```text
-Candid daylight editorial still life illustrating "Graduation Simulation, 100-Point QA & Upwork Launch" (Pass a 60-minute timed production sprint at 80+ points and send concise 5-line Upwork proposals backed by live portfolio proof.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid daylight editorial still life illustrating "Get Hired, Stay Safe & Launch" (Build your first portfolio sample in 60 minutes, win Upwork replies in 5 lines, block 4 beginner scams, and keep your Day-1 Cheat Sheet.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-## 8. High-Ticket Niches, Bottled AI Skills & Platform Specs (`lesson-08.png`)
+### Slide Visual: Your 60-minute practice sprint (`joed-sprint-alpha.png`)
 ```text
-Candid daylight editorial still life illustrating "High-Ticket Niches, Bottled AI Skills & Platform Specs" (Target high-LTV niches, bottle validated workflows into self-auditing reusable Skills, and engineer hooks that survive platform truncation.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Your 60-minute practice sprint" (Jo-Ed running forward cheerfully holding a stopwatch and clean sample pack), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Turn validated threads into reusable self-auditing Skills (`metaphor-bottled-skills.png`)
+### Slide Visual: Get paid safely — block 4 scams (`joed-scam-dark-alpha.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Turn validated threads into reusable self-auditing Skills" (Three glass apothecary bottles lined neatly on a sunlit shelf symbolizing bottled reusable AI workflows), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Get paid safely — block 4 scams" (Jo-Ed holding a protective red shield blocking a suspicious chat message), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Never copy-paste one caption block across Facebook, IG, and TikTok (`metaphor-platform-safe-zones.png`)
+### Slide Visual: Your 1-Page Day-1 Cheat Sheet (`joed-bottle-alpha.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Never copy-paste one caption block across Facebook, IG, and TikTok" (Portrait 4:5 and vertical 9:16 phone frames highlighting safe text center zones versus red UI button danger zones), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Your 1-Page Day-1 Cheat Sheet" (Jo-Ed happily sealing glowing workflow gears inside a glass jar), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```

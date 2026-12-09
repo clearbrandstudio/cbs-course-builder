@@ -21,9 +21,7 @@
     inline-size: 100%;
     max-inline-size: 100%;
     overflow: hidden;
-    background-image:
-      radial-gradient(circle at 12% 18%, var(--accent-soft) 0%, transparent 45%),
-      radial-gradient(circle at 88% 82%, var(--success-soft) 0%, transparent 42%);
+    background-color: var(--bg-subtle);
   }
 
   /* Row 1: 60px Top Bar */
@@ -191,12 +189,11 @@
   }
 
   .deck-slide {
-    background-color: var(--bg-surface);
+    background-color: var(--bg-canvas);
     border: 1px solid var(--border);
-    border-block-start: 4px solid var(--accent);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-pop);
-    padding: clamp(1rem, 2.2vw, 2.4rem);
+    padding: clamp(1.1rem, 2.3vw, 2.5rem);
     min-height: 0;
     min-width: 0;
     width: 100%;
@@ -282,32 +279,33 @@
   }
 
   .deck-cover-title {
-    font-size: clamp(1.85rem, 1.3rem + 2.4vw, 3.35rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.35rem + 2.3vw, 3.25rem);
     font-weight: 800;
     line-height: 1.08;
-    letter-spacing: -0.03em;
-  }
-
-  .deck-slide-title {
-    font-size: clamp(1.45rem, 1.1rem + 1.55vw, 2.45rem);
-    font-weight: 800;
-    line-height: 1.12;
     letter-spacing: -0.025em;
   }
 
+  .deck-slide-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 1.1rem + 1.5vw, 2.35rem);
+    font-weight: 800;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+  }
+
   .deck-slide-lead {
-    font-size: clamp(0.98rem, 0.92rem + 0.32vw, 1.22rem);
+    font-family: var(--font-body);
+    font-size: clamp(0.98rem, 0.92rem + 0.3vw, 1.18rem);
     color: var(--ink-secondary);
     max-inline-size: 62ch;
     line-height: 1.5;
   }
 
-  /* Chapter Opener Banner */
+  /* Chapter Opener Header (clean, zero heavy vertical bar clutter) */
   .deck-chapter-card {
-    border-inline-start: 5px solid var(--accent);
-    padding-inline-start: clamp(0.9rem, 1.8vw, 1.6rem);
     display: grid;
-    gap: 0.65rem;
+    gap: 0.45rem;
   }
 
   .deck-chapter-num {
@@ -707,6 +705,27 @@
   .deck-slide .data-table th,
   .deck-slide .data-table td {
     padding: 0.62rem 0.85rem;
+  }
+
+  /* Keep V2 visual mockups 100% above the fold on 1280x800 & 1440x900 projector screens */
+  .deck-slide .v2-fb-copy {
+    font-size: 0.85rem;
+    line-height: 1.4;
+    padding: 0.25rem 0.75rem 0.45rem;
+  }
+
+  .deck-slide .v2-fb-photo {
+    max-block-size: 9.5rem;
+  }
+
+  .deck-slide .v2-photo-card img {
+    aspect-ratio: 16 / 10;
+    max-block-size: 18.5rem;
+  }
+
+  .deck-slide .v2-shop-photo {
+    aspect-ratio: 16 / 10;
+    max-block-size: 14rem;
   }
 
   /* Row 3: 56px Bottom Bar */

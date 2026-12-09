@@ -4,6 +4,7 @@ import '../../styles/tokens.css';
 import '../../styles/global.css';
 import '../../styles/deck.css';
 import Icon from '../../components/Icon.astro';
+import V2SlideVisuals from '../../components/V2SlideVisuals.astro';
 import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
@@ -25,6 +26,7 @@ interface DeckSlide {
   chapterLabel: string;
   coachCue: string;
   kind: string;
+  theme?: 'light' | 'dark';
   kicker?: string;
   headline: string;
   lead?: string;
@@ -112,6 +114,7 @@ for (const entry of lessons) {
       chapterLabel,
       coachCue: defaultCue,
       kind: s.kind,
+      theme: s.theme,
       kicker: s.kind === 'goal' ? `Chapter ${lesson.order} of ${lessons.length} — ${lesson.title}` : s.kicker,
       headline: s.headline,
       lead: s.lead,
@@ -161,7 +164,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -241,6 +244,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
             <article
               class="deck-slide"
               data-deck-slide={idx}
+              data-theme={slide.theme || 'light'}
               data-chapter={slide.chapterLabel}
               data-chapter-idx={slide.chapterIndex}
               data-coach-cue={slide.coachCue}
@@ -279,9 +283,11 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                     </div>
 
                     {slide.image && (
-                      <figure class="deck-visual-frame">
+                      <figure class={slide.image.src.includes('-alpha.') ? 'visual-cutout' : 'deck-visual-frame'}>
                         <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
-                        {slide.image.caption && <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>}
+                        {!slide.image.src.includes('-alpha.') && slide.image.caption && (
+                          <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>
+                        )}
                       </figure>
                     )}
                   </div>
@@ -321,7 +327,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                 ) : (
                   /* STANDARD & INTERACTIVE LAB SLIDES */
                   <>
-                    {slide.image && !slide.table && !slide.codeBlock ? (
+                    {slide.image && !slide.table && !slide.codeBlock && !['safe-zone', 'cheat-sheet', 'lab-moto', 'lab-funnel', 'lab-ratecalc'].includes(slide.kind) ? (
                       <div class="deck-cover-grid">
                         <div class="stack-sm" style="min-width: 0;">
                           <div class="deck-chapter-card">
@@ -347,7 +353,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                           {slide.steps && slide.steps.length > 0 && (
                             <ol class="deck-step-grid" data-cols="1">
                               {slide.steps.map((step, sIdx) => (
-                                <li class="step-item" data-reveal-item data-revealed="true">
+                                <li class="step-item" style="background-color: var(--bg-surface);" data-reveal-item data-revealed="true">
                                   <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
                                   <div>
                                     <div class="step-title">{step.title}</div>
@@ -366,9 +372,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                           )}
                         </div>
 
-                        <figure class="deck-visual-frame" style="max-block-size: 27rem;">
+                        <figure class={slide.image.src.includes('-alpha.') ? 'visual-cutout' : 'deck-visual-frame'} style={slide.image.src.includes('-alpha.') ? undefined : 'max-block-size: 27rem;'}>
                           <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
-                          {slide.image.caption && (
+                          {!slide.image.src.includes('-alpha.') && slide.image.caption && (
                             <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>
                           )}
                         </figure>
@@ -425,9 +431,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                           )}
                         </div>
 
-                        <figure class="deck-visual-frame" style="max-block-size: 25rem;">
+                        <figure class={slide.image.src.includes('-alpha.') ? 'visual-cutout' : 'deck-visual-frame'} style={slide.image.src.includes('-alpha.') ? undefined : 'max-block-size: 25rem;'}>
                           <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
-                          {slide.image.caption && (
+                          {!slide.image.src.includes('-alpha.') && slide.image.caption && (
                             <figcaption class="deck-visual-caption">{slide.image.caption}</figcaption>
                           )}
                         </figure>
@@ -454,7 +460,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                         {slide.steps && slide.steps.length > 0 && (
                           <ol class="deck-step-grid" data-cols={slide.steps.length >= 4 ? '2' : '1'}>
                             {slide.steps.map((step, sIdx) => (
-                              <li class="step-item" data-reveal-item data-revealed="true">
+                              <li class="step-item" style="background-color: var(--bg-surface);" data-reveal-item data-revealed="true">
                                 <span class="step-num" aria-hidden="true">{sIdx + 1}</span>
                                 <div>
                                   <div class="step-title">{step.title}</div>
@@ -466,6 +472,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                         )}
                       </>
                     )}
+
+                    {/* V2 Visual Slide Layouts (Compare, Bars, Chrome, Shop Card, Photo Compare, Safe Zone, Cheat Sheet) */}
+                    <V2SlideVisuals kind={slide.kind} labConfig={slide.labConfig} image={slide.image} />
 
                     {slide.table && !slide.image && (
                       <div class="table-scroll">
@@ -693,47 +702,56 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
 
                     {/* NEW LAB A: Interactive Rate Calculator ($15/hr Net Floor) */}
                     {slide.kind === 'lab-ratecalc' && slide.labConfig && (
-                      <div
-                        class="rate-lab-card"
-                        data-ratecalc-lab
-                        data-hours={slide.labConfig.hoursPerWeek || 20}
-                      >
-                        <div class="row-wrap" style="justify-content: space-between;">
-                          <label for={`net-slider-${idx}`} style="font-weight: 700; font-size: var(--text-sm);">
-                            Target Net Take-Home Rate: <span data-net-out style="color: var(--accent); font-family: var(--font-mono);">${slide.labConfig.defaultNet || 15}/hr</span>
-                          </label>
-                          <div class="row-wrap">
-                            <span style="font-size: var(--text-xs); color: var(--ink-secondary); font-weight: 600;">Fee buffer:</span>
-                            <button type="button" class="deck-icon-btn" data-buf="10" aria-pressed="false">10% Upwork</button>
-                            <button type="button" class="deck-icon-btn" data-buf="15" aria-pressed="true">15% Full Buffer</button>
+                      <div class={slide.image ? 'deck-cover-grid deck-media-split' : undefined}>
+                        <div
+                          class="rate-lab-card"
+                          style="background-color: var(--bg-surface);"
+                          data-ratecalc-lab
+                          data-hours={slide.labConfig.hoursPerWeek || 20}
+                        >
+                          <div class="row-wrap" style="justify-content: space-between;">
+                            <label for={`net-slider-${idx}`} style="font-weight: 700; font-size: var(--text-sm);">
+                              Target Net Take-Home Rate: <span data-net-out style="color: var(--accent); font-family: var(--font-mono);">${slide.labConfig.defaultNet || 15}/hr</span>
+                            </label>
+                            <div class="row-wrap">
+                              <span style="font-size: var(--text-xs); color: var(--ink-secondary); font-weight: 600;">Fee buffer:</span>
+                              <button type="button" class="deck-icon-btn" data-buf="10" aria-pressed="false">10% Upwork</button>
+                              <button type="button" class="deck-icon-btn" data-buf="15" aria-pressed="true">15% Full Buffer</button>
+                            </div>
+                          </div>
+
+                          <input
+                            id={`net-slider-${idx}`}
+                            type="range"
+                            min={slide.labConfig.minNet || 10}
+                            max={slide.labConfig.maxNet || 50}
+                            step="1"
+                            value={slide.labConfig.defaultNet || 15}
+                            data-net-slider
+                            style="width: 100%; accent-color: var(--accent);"
+                          />
+
+                          <div class="rate-metrics">
+                            <div class="rate-stat rate-stat-highlight">
+                              <span class="rate-stat-label">Required Gross Quote</span>
+                              <span class="rate-stat-val" data-gross-out>$17.65 / hr</span>
+                            </div>
+                            <div class="rate-stat">
+                              <span class="rate-stat-label">Fee &amp; Transfer Cut</span>
+                              <span class="rate-stat-val" data-fee-out>$2.65 / hr</span>
+                            </div>
+                            <div class="rate-stat">
+                              <span class="rate-stat-label">Monthly Net (20 hrs/wk)</span>
+                              <span class="rate-stat-val" data-month-out>$1,200 / mo</span>
+                            </div>
                           </div>
                         </div>
 
-                        <input
-                          id={`net-slider-${idx}`}
-                          type="range"
-                          min={slide.labConfig.minNet || 10}
-                          max={slide.labConfig.maxNet || 50}
-                          step="1"
-                          value={slide.labConfig.defaultNet || 15}
-                          data-net-slider
-                          style="width: 100%; accent-color: var(--accent);"
-                        />
-
-                        <div class="rate-metrics">
-                          <div class="rate-stat rate-stat-highlight">
-                            <span class="rate-stat-label">Required Gross Quote</span>
-                            <span class="rate-stat-val" data-gross-out>$17.65 / hr</span>
-                          </div>
-                          <div class="rate-stat">
-                            <span class="rate-stat-label">Fee &amp; Transfer Cut</span>
-                            <span class="rate-stat-val" data-fee-out>$2.65 / hr</span>
-                          </div>
-                          <div class="rate-stat">
-                            <span class="rate-stat-label">Monthly Net (20 hrs/wk)</span>
-                            <span class="rate-stat-val" data-month-out>$1,200 / mo</span>
-                          </div>
-                        </div>
+                        {slide.image && (
+                          <figure class={slide.image.src.includes('-alpha.') ? 'visual-cutout' : 'deck-visual-frame'}>
+                            <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
+                          </figure>
+                        )}
                       </div>
                     )}
 
@@ -804,51 +822,93 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       </div>
                     )}
 
-                    {/* CBS Lab 2: Live Classroom X-Ray Audit + Poll */}
+                    {/* CBS Lab 2: Live Classroom X-Ray Audit + Poll (Realistic V2 iPhone Facebook Post UI) */}
                     {slide.kind === 'lab-xray' && slide.labConfig && (
                       <div class="stack-xs" data-xray-lab>
                         <div class="deck-two-col">
-                          <div class="phone-mockup">
-                            <div class="phone-head">
-                              <div>
-                                <div class="phone-author">{slide.labConfig.brand} — Draft A</div>
-                                <div class="phone-meta">{slide.labConfig.metaA}</div>
+                          <div class="v2-fb-phone">
+                            <div class="v2-fb-status">
+                              <span>9:41</span>
+                              <span class="meta-pill">POST A</span>
+                            </div>
+                            <div class="v2-fb-header">
+                              <div class="v2-fb-author-wrap">
+                                <span class="v2-fb-avatar" aria-hidden="true">M</span>
+                                <div>
+                                  <div class="phone-author">{slide.labConfig.brand}</div>
+                                  <div class="phone-meta">{slide.labConfig.metaA}</div>
+                                </div>
                               </div>
                               <button type="button" class="deck-icon-btn" data-vote="a">
                                 <span>+1 Vote A</span>
                                 <span class="meta-pill" data-vote-count="a">0</span>
                               </button>
                             </div>
-                            <p class="phone-copy">{slide.labConfig.postAPlain}</p>
-                            <div class="xray-panel-fail" data-xray-reveal hidden>
-                              <strong>X-Ray Audit — Fails Auto-Fail Red Line:</strong>
-                              <ul class="xray-findings">
-                                {(slide.labConfig.findingsA || []).map((f: string) => (
-                                  <li>{f}</li>
-                                ))}
-                              </ul>
+                            <div>
+                              <p class="v2-fb-copy">{slide.labConfig.postAPlain}</p>
+                              {slide.labConfig.photo && (
+                                <img
+                                  class="v2-fb-photo"
+                                  src={withBase(slide.labConfig.photo)}
+                                  alt={slide.labConfig.photoAlt || slide.labConfig.brand}
+                                  loading="eager"
+                                />
+                              )}
+                              <div class="xray-panel-fail" style="margin: 0.55rem 0.75rem;" data-xray-reveal hidden>
+                                <strong>X-Ray Audit — Fails Quality Check:</strong>
+                                <ul class="xray-findings">
+                                  {(slide.labConfig.findingsA || []).map((f: string) => (
+                                    <li>{f}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                            <div class="v2-fb-footer">
+                              <span>{slide.labConfig.likesA || '4 likes · 0 comments'}</span>
+                              <span>Facebook Feed</span>
                             </div>
                           </div>
 
-                          <div class="phone-mockup">
-                            <div class="phone-head">
-                              <div>
-                                <div class="phone-author">{slide.labConfig.brand} — Draft B</div>
-                                <div class="phone-meta">{slide.labConfig.metaB}</div>
+                          <div class="v2-fb-phone">
+                            <div class="v2-fb-status">
+                              <span>9:41</span>
+                              <span class="meta-pill meta-pill-accent">POST B</span>
+                            </div>
+                            <div class="v2-fb-header">
+                              <div class="v2-fb-author-wrap">
+                                <span class="v2-fb-avatar" aria-hidden="true">M</span>
+                                <div>
+                                  <div class="phone-author">{slide.labConfig.brand}</div>
+                                  <div class="phone-meta">{slide.labConfig.metaB}</div>
+                                </div>
                               </div>
                               <button type="button" class="deck-icon-btn" data-vote="b">
                                 <span>+1 Vote B</span>
                                 <span class="meta-pill" data-vote-count="b">0</span>
                               </button>
                             </div>
-                            <p class="phone-copy">{slide.labConfig.postBPlain}</p>
-                            <div class="xray-panel-pass" data-xray-reveal hidden>
-                              <strong>X-Ray Audit — Passes 13-Point QA:</strong>
-                              <ul class="xray-findings">
-                                {(slide.labConfig.findingsB || []).map((f: string) => (
-                                  <li>{f}</li>
-                                ))}
-                              </ul>
+                            <div>
+                              <p class="v2-fb-copy">{slide.labConfig.postBPlain}</p>
+                              {slide.labConfig.photo && (
+                                <img
+                                  class="v2-fb-photo"
+                                  src={withBase(slide.labConfig.photo)}
+                                  alt={slide.labConfig.photoAlt || slide.labConfig.brand}
+                                  loading="eager"
+                                />
+                              )}
+                              <div class="xray-panel-pass" style="margin: 0.55rem 0.75rem;" data-xray-reveal hidden>
+                                <strong>X-Ray Audit — Winner (Passes Check):</strong>
+                                <ul class="xray-findings">
+                                  {(slide.labConfig.findingsB || []).map((f: string) => (
+                                    <li>{f}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            </div>
+                            <div class="v2-fb-footer">
+                              <span>{slide.labConfig.likesB || '42 likes · 14 comments'}</span>
+                              <span>Facebook Feed</span>
                             </div>
                           </div>
                         </div>
@@ -937,7 +997,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       </div>
                     )}
 
-                    {slide.callout && !(slide.image && !slide.table && !slide.codeBlock) && (
+                    {slide.callout && !(slide.image && !slide.table && !slide.codeBlock && !['safe-zone', 'cheat-sheet', 'lab-moto', 'lab-funnel', 'lab-ratecalc'].includes(slide.kind)) && (
                       <aside class="callout" data-tone={slide.callout.tone} aria-label={slide.callout.title}>
                         <div class="callout-title">{slide.callout.title}</div>
                         <p style="font-size: var(--text-sm);">{slide.callout.body}</p>

@@ -29,21 +29,27 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
 >
   <div class="container stack-md">
     <!-- Hero (headline, one sentence, primary action visible at 1280x800) -->
-    <section class="hero-grid" aria-labelledby="course-title">
+    <section class="hero-grid hero-grid-clean" aria-labelledby="course-title">
       <div class="hero-copy">
-        <span class="section-kicker">Clear Brand Studio training program</span>
-        <h1 id="course-title">AI Growth Operator Agency Course</h1>
+        <span class="meta-pill meta-pill-accent" style="width: fit-content;">Module 01 — Beginner Edition</span>
+        <h1 id="course-title">AI Growth Operator Training</h1>
         <p class="lead-text">
-          Turn messy client notes into fact-checked social calendars, conversion product copy, and repeatable AI workflows without guru hype.
+          Go from total beginner to a paid digital helper who wins clients with clear writing, real photos, and human-checked AI work.
         </p>
 
-        <div class="row-wrap">
-          <span class="meta-pill meta-pill-accent">{modules.length} module{modules.length === 1 ? '' : 's'}</span>
-          <span class="meta-pill">{lessons.length} interactive lessons</span>
-          <span class="meta-pill">
-            <Icon name="clock" size={14} />
-            <span>{totalMinutes} min total</span>
-          </span>
+        <div class="v2-stat-row">
+          <div class="v2-stat-card">
+            <span class="v2-stat-num" style="color: var(--accent);">5</span>
+            <span class="v2-stat-lbl">Simple parts</span>
+          </div>
+          <div class="v2-stat-card">
+            <span class="v2-stat-num">$15/hr</span>
+            <span class="v2-stat-lbl">Target pay</span>
+          </div>
+          <div class="v2-stat-card">
+            <span class="v2-stat-num" style="color: var(--success);">Zero</span>
+            <span class="v2-stat-lbl">Coding needed</span>
+          </div>
         </div>
 
         <div class="hero-actions">
@@ -53,21 +59,18 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
           </a>
           <a href={startUrl} class="btn" data-resume-cta>
             <Icon name="play" size={16} />
-            <span data-resume-text>Trainee Exam &amp; Quizzes</span>
+            <span data-resume-text>Lessons &amp; Quizzes</span>
           </a>
         </div>
       </div>
 
       {primaryModule?.data.coverImage && (
-        <div class="hero-media">
+        <div class={primaryModule.data.coverImage.includes('-alpha.') ? 'hero-media-cutout' : 'hero-media'}>
           <img
             src={withBase(primaryModule.data.coverImage)}
-            alt={primaryModule.data.coverAlt || 'Clear Brand Studio training desk'}
+            alt={primaryModule.data.coverAlt || 'Jo-Ed working calmly at his laptop desk'}
             loading="eager"
           />
-          <div class="hero-media-caption">
-            Grounded Mentor Edition — Human-Checked AI Execution
-          </div>
         </div>
       )}
     </section>
@@ -81,20 +84,20 @@ const totalMinutes = modules.reduce((acc, m) => acc + m.data.estimatedMinutes, 0
     <section class="grid-2" aria-label="Course overview">
       <article class="surface-card stack-sm">
         <span class="section-kicker">Who this is for</span>
-        <h2>Built for operators ready to earn specialist rates</h2>
+        <h2>Built for beginners ready to earn $15+/hr</h2>
         <p>{primaryModule?.data.audience}</p>
         <ul class="check-list">
           <li>
             <span class="check-icon"><Icon name="check-circle" size={18} /></span>
-            <span>Freelancers moving off $5–$10/hr admin tasks onto $15–$45+/hr growth retainers.</span>
+            <span>Beginners moving off $3–$5/hr admin work onto $15–$25/hr social &amp; AI packs.</span>
           </li>
           <li>
             <span class="check-icon"><Icon name="check-circle" size={18} /></span>
-            <span>Trainees who want clear QA checklists, live drills, and verified portfolio samples.</span>
+            <span>Students who want plain Grade-6 checklists, real phone mockups, and a ready portfolio sample.</span>
           </li>
           <li>
             <span class="check-icon"><Icon name="check-circle" size={18} /></span>
-            <span>Coaches running live 90-minute Google Meet sprints with built-in 16:9 Presenter Mode.</span>
+            <span>Instructors running live 16:9 classes with interactive polls, timers, and quizzes.</span>
           </li>
         </ul>
       </article>

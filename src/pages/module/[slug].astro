@@ -39,7 +39,7 @@ const firstLessonUrl = withBase(
       </a>
     </nav>
 
-    <section class="hero-grid" aria-labelledby="module-heading">
+    <section class="hero-grid hero-grid-clean" aria-labelledby="module-heading">
       <div class="hero-copy">
         <span class="section-kicker">Module {String(mod.data.order).padStart(2, '0')} overview</span>
         <h1 id="module-heading">{mod.data.title}</h1>
@@ -68,7 +68,7 @@ const firstLessonUrl = withBase(
       </div>
 
       {mod.data.coverImage && (
-        <div class="hero-media">
+        <div class={mod.data.coverImage.includes('-alpha.') ? 'hero-media-cutout' : 'hero-media'}>
           <img src={withBase(mod.data.coverImage)} alt={mod.data.coverAlt || mod.data.title} />
         </div>
       )}
