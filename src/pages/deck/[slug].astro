@@ -3,8 +3,10 @@ import { getCollection } from 'astro:content';
 import '../../styles/tokens.css';
 import '../../styles/global.css';
 import '../../styles/deck.css';
+import '../../styles/react-labs.css';
 import Icon from '../../components/Icon.astro';
 import V2SlideVisuals from '../../components/V2SlideVisuals.astro';
+import Module03DeckIsland from '../../components/react/Module03DeckIsland';
 import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
@@ -161,6 +163,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Live Slide Deck — {mod.data.title} | Clear Brand Studio</title>
     <meta name="description" content={`Interactive 16:9 live presentation deck for ${mod.data.title}.`} />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563EB'/%3E%3Cpath d='M10 10h12v4H14v8h-4V10z' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -281,7 +284,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                       </div>
                     </div>
 
-                    {slide.image && (
+                    {mod.data.slug === 'module-03' ? (
+                      <Module03DeckIsland client:load kind="react-hero-parallax" baseUrl={import.meta.env.BASE_URL} />
+                    ) : slide.image && (
                       <figure class={slide.image.src.includes('-alpha.') ? 'visual-cutout' : 'deck-visual-frame'}>
                         <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
                         {!slide.image.src.includes('-alpha.') && slide.image.caption && (
@@ -325,7 +330,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                 ) : (
                   /* STANDARD & INTERACTIVE LAB SLIDES */
                   <>
-                    {slide.image && !slide.table && !slide.codeBlock && !['safe-zone', 'cheat-sheet', 'lab-moto', 'lab-funnel', 'lab-ratecalc'].includes(slide.kind) ? (
+                    {slide.image && !slide.table && !slide.codeBlock && !['safe-zone', 'cheat-sheet', 'lab-moto', 'lab-funnel', 'lab-ratecalc'].includes(slide.kind) && !slide.kind.startsWith('react-') ? (
                       <div class="deck-cover-grid">
                         <div class="stack-sm" style="min-width: 0;">
                           <div class="deck-chapter-card">

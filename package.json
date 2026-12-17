@@ -13,8 +13,13 @@
     "export-offline": "node scripts/export-offline.mjs"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.0",
     "astro": "^5.7.0",
+    "lucide-react": "^1.93.0",
     "marked": "^15.0.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "yaml": "^2.7.0"
   }
 }

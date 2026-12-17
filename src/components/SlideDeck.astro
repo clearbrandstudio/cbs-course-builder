@@ -81,7 +81,7 @@ const { lessonTitle, moduleTitle, lessonOrder, durationMinutes, slides } = Astro
       data-theme={slide.theme || 'light'}
       aria-labelledby={`heading-${slide.id}`}
     >
-      {slide.image && !['safe-zone', 'cheat-sheet'].includes(slide.kind) ? (
+      {slide.image && !['safe-zone', 'cheat-sheet'].includes(slide.kind) && !slide.kind.startsWith('react-') ? (
         <div class="slide-visual-grid">
           <div class="stack-sm">
             <h1 id={`heading-${slide.id}`} style={idx > 0 ? 'font-size: var(--text-h2);' : undefined}>

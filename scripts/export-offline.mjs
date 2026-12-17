@@ -5,7 +5,9 @@
  * Converts every built `/deck/<module>/index.html` inside `dist/` into ONE completely
  * self-contained, double-clickable `.html` file inside `exports/` with:
  *   - All local CSS inlined directly into `<style>`
- *   - All slide photos & SVGs inlined as base64 data URIs (works with ZERO Wi-Fi)
+ *   - All slide photos & SVGs inlined as base64 data URIs (both HTML <img> and React island assets)
+ *   - All Astro React island JS chunks bundled via <script type="importmap"> (handles cycles cleanly)
+ *   - Downloadable Cheat Sheet (.md) embedded as a data: URI
  *   - Exam Portal / Home / PDF links pointed cleanly to your live GitHub Pages URL
  */
 
@@ -16,6 +18,7 @@ import { execSync } from 'node:child_process';
 const ROOT = process.cwd();
 const DIST_DIR = path.join(ROOT, 'dist');
 const DECKS_DIR = path.join(DIST_DIR, 'deck');
+const ASTRO_ASSETS_DIR = path.join(DIST_DIR, '_astro');
 const EXPORTS_DIR = path.join(ROOT, 'exports');
 const LIVE_BASE_URL =
   process.env.LIVE_SITE_URL || 'https://clearbrandstudio.github.io/cbs-course-builder';
@@ -27,6 +30,7 @@ const MIME_TYPES = {
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
   '.gif': 'image/gif',
+  '.md': 'text/markdown;charset=utf-8',
 };
 
 function toDataUri(filePath) {
@@ -36,7 +40,35 @@ function toDataUri(filePath) {
   return `data:${mime};base64,${buf.toString('base64')}`;
 }
 
-function bundleDeck(moduleSlug) {
+function buildImportMapAndAssets() {
+  const imports = {};
+  const assetMap = {};
+  let chunkCount = 0;
+
+  if (fs.existsSync(ASTRO_ASSETS_DIR)) {
+    const jsFiles = fs.readdirSync(ASTRO_ASSETS_DIR).filter((f) => f.endsWith('.js'));
+    for (const file of jsFiles) {
+      const raw = fs.readFileSync(path.join(ASTRO_ASSETS_DIR, file), 'utf8');
+      const matches = raw.match(/\/(?:images|downloads)\/[A-Za-z0-9._\/-]+/g) || [];
+      for (const assetPath of matches) {
+        const diskPath = path.join(DIST_DIR, assetPath.replace(/^\/+/, ''));
+        if (fs.existsSync(diskPath) && fs.statSync(diskPath).isFile()) {
+          assetMap[assetPath] = toDataUri(diskPath);
+        }
+      }
+      // Rewrite relative chunk imports ("./chunk.js") to bare "@_astro/chunk.js" for importmap
+      const rewritten = raw.replace(/(['"])\.\/([^'"]+\.js)\1/g, '$1@_astro/$2$1');
+      const dataUri = `data:text/javascript;base64,${Buffer.from(rewritten, 'utf8').toString('base64')}`;
+      imports[`@_astro/${file}`] = dataUri;
+      imports[`/_astro/${file}`] = dataUri;
+      chunkCount++;
+    }
+  }
+
+  return { imports, assetMap, chunkCount };
+}
+
+function bundleDeck(moduleSlug, shared) {
   const htmlPath = path.join(DECKS_DIR, moduleSlug, 'index.html');
   if (!fs.existsSync(htmlPath)) {
     throw new Error(`Missing built deck at ${htmlPath}`);
@@ -64,14 +96,45 @@ function bundleDeck(moduleSlug) {
     return `src="${toDataUri(imgFile)}"`;
   });
 
-  // 3. Rewrite internal site navigation links (Home / Exam Portal / Print PDF) to live GitHub Pages URLs
+  // 3. For decks using React islands, inject importmap + offline asset map + rewrite island URLs
+  let reactAssetsInlined = 0;
+  let jsChunksInlined = 0;
+  if (html.includes('<astro-island')) {
+    const localAssetMap = { ...shared.assetMap };
+    const htmlDownloads = html.match(/\/downloads\/[A-Za-z0-9._\/-]+/g) || [];
+    for (const dl of htmlDownloads) {
+      const diskPath = path.join(DIST_DIR, dl.replace(/^\/+/, ''));
+      if (fs.existsSync(diskPath)) {
+        localAssetMap[dl] = toDataUri(diskPath);
+      }
+    }
+
+    const importMapTag = `<script type="importmap">${JSON.stringify({ imports: shared.imports })}</script>`;
+    const assetScriptTag = `<script>window.__CBS_OFFLINE_IMAGES = ${JSON.stringify(localAssetMap)};</script>`;
+    html = html.replace('<head>', `<head>\n${importMapTag}\n${assetScriptTag}`);
+
+    html = html.replace(/(component-url|renderer-url)="(\/_astro\/[^"]+\.js)"/gi, (match, attr, urlPath) => {
+      const mapped = shared.imports[urlPath];
+      return mapped ? `${attr}="${mapped}"` : match;
+    });
+
+    html = html.replace(/href="(\/downloads\/[^"]+)"/gi, (match, dlPath) => {
+      const uri = localAssetMap[dlPath];
+      return uri ? `href="${uri}"` : match;
+    });
+
+    reactAssetsInlined = Object.keys(localAssetMap).length;
+    jsChunksInlined = shared.chunkCount;
+  }
+
+  // 4. Rewrite internal site navigation links (Home / Exam Portal / Print PDF) to live GitHub Pages URLs
   html = html.replace(/href="(\/(?:module\/[^"]*|certificate\/|)?)"/gi, (_match, href) => {
     const clean = href === '/' ? '/' : href;
     const liveUrl = `${LIVE_BASE_URL.replace(/\/+$/, '')}${clean}`;
     return `href="${liveUrl}" target="_blank" rel="noopener"`;
   });
 
-  // 4. Add a helpful comment header at top of the standalone file
+  // 5. Add a helpful comment header at top of the standalone file
   const banner = `<!-- Clear Brand Studio Offline Slide Deck (${moduleSlug}) — Generated ${new Date().toISOString().slice(0, 10)}. Double-click to open in any browser with zero Wi-Fi. -->\n`;
   html = banner + html;
 
@@ -80,12 +143,13 @@ function bundleDeck(moduleSlug) {
   fs.writeFileSync(outFile, html, 'utf8');
 
   const sizeMb = (fs.statSync(outFile).size / (1024 * 1024)).toFixed(2);
-  console.log(`✓ Exported exports/${moduleSlug}-offline-deck.html (${sizeMb} MB, ${inlinedImages} images embedded)`);
+  console.log(
+    `✓ Exported exports/${moduleSlug}-offline-deck.html (${sizeMb} MB, ${inlinedImages} HTML imgs, ${jsChunksInlined} JS chunks, ${reactAssetsInlined} React assets)`
+  );
   return outFile;
 }
 
 function main() {
-  // Always ensure dist/ is built with root base "/" so local paths resolve cleanly
   console.log('Building fresh course decks for offline bundling...');
   execSync('npm run build-course', {
     stdio: 'inherit',
@@ -98,6 +162,7 @@ function main() {
     process.exit(1);
   }
 
+  const shared = buildImportMapAndAssets();
   const modules = fs
     .readdirSync(DECKS_DIR, { withFileTypes: true })
     .filter((d) => d.isDirectory())
@@ -106,7 +171,7 @@ function main() {
 
   console.log('\nBundling self-contained offline HTML decks...');
   for (const mod of modules) {
-    bundleDeck(mod);
+    bundleDeck(mod, shared);
   }
   console.log('\nDone! Double-click any file inside /exports to present offline with zero Wi-Fi.');
 }

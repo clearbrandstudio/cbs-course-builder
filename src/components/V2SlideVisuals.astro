@@ -1,5 +1,6 @@
 ---
 import { withBase } from '../utils/url';
+import Module03DeckIsland from './react/Module03DeckIsland';
 
 export interface Props {
   kind: string;
@@ -14,7 +15,12 @@ export interface Props {
 
 const { kind, labConfig, image } = Astro.props;
 const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
+const isReactKind = kind.startsWith('react-');
 ---
+
+{isReactKind && (
+  <Module03DeckIsland client:load kind={kind} baseUrl={import.meta.env.BASE_URL} labConfig={labConfig} />
+)}
 
 {/* 1. Side-by-Side Compare Cards (Cost vs Profit, Bio, Privacy with optional Jo-Ed poses, Pushback) */}
 {kind === 'compare-cards' && labConfig && (
@@ -212,7 +218,7 @@ const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
 
     {image && (
       <figure class={isCutout ? 'visual-cutout' : 'deck-visual-frame'}>
-        <img src={withBase(image.src)} alt={image.alt} loading="lazy" />
+        <img src={withBase(image.src)} alt={image.alt} loading="eager" />
       </figure>
     )}
   </div>
@@ -274,7 +280,7 @@ const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
 
     {image && (
       <figure class={isCutout ? 'visual-cutout' : 'deck-visual-frame'}>
-        <img src={withBase(image.src)} alt={image.alt} loading="lazy" />
+        <img src={withBase(image.src)} alt={image.alt} loading="eager" />
       </figure>
     )}
   </div>
