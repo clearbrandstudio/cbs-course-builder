@@ -49,8 +49,9 @@ slides:
             - Keep a 1-click Human Approval Gate
             - Start with 1 repeatable weekly workflow
     image:
-      src: /images/brand/jo-ed/joed-sprint-alpha.png
-      alt: Jo-Ed listening attentively for Q&A
+      src: /images/module-03/comic-takehome-checklist.jpg
+      alt: Confident small-business owner holding a glowing golden checklist while a helper robot gives a
+        thumbs-up
 quiz:
   - question: What is the single best 15-minute action to do right after this workshop?
     options:

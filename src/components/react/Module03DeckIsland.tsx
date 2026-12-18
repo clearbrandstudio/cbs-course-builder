@@ -110,8 +110,8 @@ function HeroParallax({ baseUrl }: { baseUrl: string }) {
       </motion.div>
 
       <motion.img
-        src={joinBase(baseUrl, '/images/brand/jo-ed/joed-wave-coffee-alpha.png')}
-        alt="Jo-Ed waving with a coffee mug to welcome workshop attendees"
+        src={joinBase(baseUrl, '/images/module-03/comic-cover-owner-robot.jpg')}
+        alt="Calm small-business owner sipping coffee while an eager little robot offers a chaotic pile of megaphone flyers"
         className="rl-hero-avatar"
         initial={{ opacity: 0, y: 14, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1, x: tilt.x * 0.35 }}
@@ -289,8 +289,8 @@ function SlopMeter({ baseUrl }: { baseUrl: string }) {
 
       <div className="rl-media-box">
         <motion.img
-          src={joinBase(baseUrl, '/images/module-03/comedic-slop-burger.jpg')}
-          alt="Luxury silver restaurant cloche lifted over a shiny fake plastic toy cheeseburger"
+          src={joinBase(baseUrl, '/images/module-03/comic-slop-burger.jpg')}
+          alt="Robot waiter in a tuxedo proudly lifting a cloche over a glowing neon-plastic burger while a diner looks horrified"
           animate={{ scale: care < 40 ? 1.03 : 1 }}
           transition={{ duration: 0.3 }}
         />
@@ -530,8 +530,8 @@ function HumanGate8020({ baseUrl }: { baseUrl: string }) {
 
       <div className="rl-cutout-stage">
         <motion.img
-          src={joinBase(baseUrl, '/images/brand/jo-ed/joed-audit-alpha.png')}
-          alt="Jo-Ed inspecting a checklist carefully before publishing"
+          src={joinBase(baseUrl, '/images/module-03/comic-human-check-poster.jpg')}
+          alt="Proud robot holding a crooked poster while a calm shop owner raises a stop hand with a clipboard"
           animate={{ scale: humanChecked ? 1.04 : 0.97 }}
           transition={{ duration: 0.25 }}
         />
@@ -665,8 +665,8 @@ function SlopWipe({ baseUrl }: { baseUrl: string }) {
         <span className="rl-badge" data-tone="accent">Side-by-Side Comparison</span>
         <div className="rl-media-box" style={{ aspectRatio: '16 / 9' }}>
           <img
-            src={joinBase(baseUrl, '/images/module-03/comedic-plastic-vs-35mm.jpg')}
-            alt="Neon plastic cup and shiny wax croissant beside warm 35mm ceramic mug and flaky croissant"
+            src={joinBase(baseUrl, '/images/module-03/comic-images-done-right.jpg')}
+            alt="Show-off robot blasting neon lasers at a plastic croissant beside a calm human photographing a real croissant by a sunny window"
           />
         </div>
         <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
@@ -1058,8 +1058,8 @@ function AgentShift({ baseUrl }: { baseUrl: string }) {
             className="rl-media-box"
           >
             <img
-              src={joinBase(baseUrl, '/images/module-03/comedic-tab-juggler.jpg')}
-              alt="Exhausted marketer juggling spinning plates and 10 browser tabs while coffee spills"
+              src={joinBase(baseUrl, '/images/module-03/comic-tab-juggler.jpg')}
+              alt="Overwhelmed marketer at midnight trapped in a tornado of browser windows and empty coffee mugs"
             />
           </motion.div>
         ) : (
@@ -1071,8 +1071,8 @@ function AgentShift({ baseUrl }: { baseUrl: string }) {
             className="rl-cutout-stage"
           >
             <img
-              src={joinBase(baseUrl, '/images/brand/jo-ed/joed-agent-chill-alpha.png')}
-              alt="Jo-Ed calmly sipping coffee while three helpful mini-bots organize folders and messages"
+              src={joinBase(baseUrl, '/images/module-03/comic-calm-agent.jpg')}
+              alt="Relaxed owner sipping coffee while tidy helper robots line up folders at a green checkmark approval gate"
             />
           </motion.div>
         )}

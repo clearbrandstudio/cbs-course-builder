@@ -26,6 +26,10 @@ slides:
       brand: Mila's Bakeshop
       photo: /images/brand/jo-ed/ensaymada-feed.jpg
       photoAlt: Fresh warm ensaymada on a ceramic plate
+      photoA: /images/module-03/comic-slop-pastry-post-a.jpg
+      photoAltA: Absurd glowing neon-plastic pastry with exaggerated sparkles
+      photoB: /images/brand/jo-ed/ensaymada-feed.jpg
+      photoAltB: Fresh warm ensaymada on a ceramic plate
       metaA: Sponsored · 2h
       postAPlain: Elevate your culinary synergy with our revolutionary artisan pastries crafted to unlock
         unforgettable morning excellence today!

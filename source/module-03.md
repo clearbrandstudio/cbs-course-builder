@@ -74,6 +74,10 @@ lessons:
           brand: "Mila's Bakeshop"
           photo: "/images/brand/jo-ed/ensaymada-feed.jpg"
           photoAlt: "Fresh warm ensaymada on a ceramic plate"
+          photoA: "/images/module-03/comic-slop-pastry-post-a.jpg"
+          photoAltA: "Absurd glowing neon-plastic pastry with exaggerated sparkles"
+          photoB: "/images/brand/jo-ed/ensaymada-feed.jpg"
+          photoAltB: "Fresh warm ensaymada on a ceramic plate"
           metaA: "Sponsored · 2h"
           postAPlain: "Elevate your culinary synergy with our revolutionary artisan pastries crafted to unlock unforgettable morning excellence today!"
           findingsA:
@@ -311,7 +315,8 @@ lessons:
         kicker: "18 — 1-page recap"
         headline: "Your AI for Marketing cheat sheet at a glance"
         lead: "Save this page or run the 15-minute Fact-Sheet exercise tonight."
-        imageFile: "joed-sprint-alpha"
+        imageFile: "comic-takehome-checklist"
+        imageAlt: "Confident small-business owner holding a glowing golden checklist while a helper robot gives a thumbs-up"
         labConfig:
           quadrants:
             - title: "1. Kill AI Slop"

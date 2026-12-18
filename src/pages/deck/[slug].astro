@@ -808,11 +808,11 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                             </div>
                             <div>
                               <p class="v2-fb-copy">{slide.labConfig.postAPlain}</p>
-                              {slide.labConfig.photo && (
+                              {(slide.labConfig.photoA || slide.labConfig.photo) && (
                                 <img
                                   class="v2-fb-photo"
-                                  src={withBase(slide.labConfig.photo)}
-                                  alt={slide.labConfig.photoAlt || slide.labConfig.brand}
+                                  src={withBase(slide.labConfig.photoA || slide.labConfig.photo)}
+                                  alt={slide.labConfig.photoAltA || slide.labConfig.photoAlt || slide.labConfig.brand}
                                   loading="eager"
                                 />
                               )}
@@ -851,11 +851,11 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                             </div>
                             <div>
                               <p class="v2-fb-copy">{slide.labConfig.postBPlain}</p>
-                              {slide.labConfig.photo && (
+                              {(slide.labConfig.photoB || slide.labConfig.photo) && (
                                 <img
                                   class="v2-fb-photo"
-                                  src={withBase(slide.labConfig.photo)}
-                                  alt={slide.labConfig.photoAlt || slide.labConfig.brand}
+                                  src={withBase(slide.labConfig.photoB || slide.labConfig.photo)}
+                                  alt={slide.labConfig.photoAltB || slide.labConfig.photoAlt || slide.labConfig.brand}
                                   loading="eager"
                                 />
                               )}

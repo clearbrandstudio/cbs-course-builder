@@ -42,7 +42,7 @@ Candid daylight editorial still life illustrating "Agentic Innovation for Everyo
 Candid daylight editorial still life illustrating "Value Q&A & Free Cheat Sheet" (Walk away with sharp self-audit questions, copy-ready prompts, and 3 free reusable AI marketing skills.), clean visual metaphor with real tactile props, Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
 
-### Slide Visual: Your AI for Marketing cheat sheet at a glance (`joed-sprint-alpha.png`)
+### Slide Visual: Your AI for Marketing cheat sheet at a glance (`comic-takehome-checklist.png`)
 ```text
-Candid 35mm daylight storytelling photograph illustrating "Your AI for Marketing cheat sheet at a glance" (Jo-Ed listening attentively for Q&A), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
+Candid 35mm daylight storytelling photograph illustrating "Your AI for Marketing cheat sheet at a glance" (Confident small-business owner holding a glowing golden checklist while a helper robot gives a thumbs-up), Bright natural daylight, 35mm documentary editorial photography, clean CBS Daylight palette (cool-pearl off-white, soft slate, subtle cobalt accents), generous uncluttered negative space on the left third for HTML overlay, shallow depth of field, authentic textures. STRICTLY ZERO TEXT, ZERO LETTERS, ZERO NUMBERS, ZERO LOGOS, ZERO WATERMARKS. --ar 16:9
 ```
