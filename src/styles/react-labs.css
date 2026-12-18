@@ -261,6 +261,11 @@
     overflow: hidden;
     border: 1px solid var(--border);
     aspect-ratio: 16 / 9;
+    /* Keep the wipe inside its grid column: a stretched row height must not
+       inflate the width via aspect-ratio and overlap the neighbouring card. */
+    inline-size: 100%;
+    min-inline-size: 0;
+    max-inline-size: 100%;
     user-select: none;
     background-color: var(--bg-obsidian);
   }
@@ -462,3 +467,4 @@
     }
   }
 }
+
