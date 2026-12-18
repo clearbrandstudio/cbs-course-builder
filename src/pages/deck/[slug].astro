@@ -4,9 +4,11 @@ import '../../styles/tokens.css';
 import '../../styles/global.css';
 import '../../styles/deck.css';
 import '../../styles/react-labs.css';
+import '../../styles/module04-labs.css';
 import Icon from '../../components/Icon.astro';
 import V2SlideVisuals from '../../components/V2SlideVisuals.astro';
 import Module03DeckIsland from '../../components/react/Module03DeckIsland';
+import Module04DeckIsland from '../../components/react/Module04DeckIsland';
 import { withBase } from '../../utils/url';
 
 export async function getStaticPaths() {
@@ -255,6 +257,21 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
               hidden={idx !== 0}
               aria-labelledby={`deck-h-${idx}`}
             >
+              {mod.data.slug === 'module-04' && (
+                <div class="m4-slide-backdrop" aria-hidden="true">
+                  <div class="m4-glow-orb m4-glow-orb--tr"></div>
+                  <div class="m4-glow-orb m4-glow-orb--bl"></div>
+                  <svg class="m4-bg-svg" viewBox="0 0 1200 680" preserveAspectRatio="none">
+                    <defs>
+                      <pattern id={`m4-dots-${idx}`} width="32" height="32" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.15" fill="currentColor" opacity="0.14" />
+                      </pattern>
+                    </defs>
+                    <rect width="1200" height="680" fill={`url(#m4-dots-${idx})`} />
+                    <path d="M-40 610 Q 320 500 640 580 T 1240 470" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.08" />
+                  </svg>
+                </div>
+              )}
               {mod.data.slug === 'module-03' && (
                 <div class="m3-slide-backdrop" aria-hidden="true">
                   <div class="m3-glow-orb m3-glow-orb--tr"></div>
@@ -301,6 +318,8 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
 
                     {mod.data.slug === 'module-03' ? (
                       <Module03DeckIsland client:load kind="react-hero-parallax" baseUrl={import.meta.env.BASE_URL} />
+                    ) : mod.data.slug === 'module-04' ? (
+                      <Module04DeckIsland client:load kind="m4-cover-parallax" baseUrl={import.meta.env.BASE_URL} />
                     ) : slide.image && (
                       <figure class={slide.image.src.includes('-alpha.') ? 'visual-cutout' : 'deck-visual-frame'}>
                         <img src={withBase(slide.image.src)} alt={slide.image.alt} loading="eager" />
@@ -312,7 +331,9 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                   </div>
                 ) : slide.isClosing ? (
                   /* CLOSING EXAM HANDOFF SLIDE */
-                  mod.data.slug === 'module-03' ? (
+                  mod.data.slug === 'module-04' ? (
+                    <Module04DeckIsland client:load kind="m4-cheatsheet-finale" baseUrl={import.meta.env.BASE_URL} labConfig={{ examPortalUrl, printUrl }} />
+                  ) : mod.data.slug === 'module-03' ? (
                     <div class="m3-closing-grid">
                       <div class="stack-md" style="min-width: 0;">
                         <div class="deck-chapter-card">

@@ -1,6 +1,8 @@
 ---
 import { withBase } from '../utils/url';
 import Module03DeckIsland from './react/Module03DeckIsland';
+import Module04DeckIsland from './react/Module04DeckIsland';
+import '../styles/module04-labs.css';
 
 export interface Props {
   kind: string;
@@ -17,10 +19,15 @@ export interface Props {
 const { kind, isModule03 = false, labConfig, image } = Astro.props;
 const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
 const isReactKind = kind.startsWith('react-');
+const isM4Kind = kind.startsWith('m4-');
 ---
 
 {isReactKind && (
   <Module03DeckIsland client:load kind={kind} baseUrl={import.meta.env.BASE_URL} labConfig={labConfig} />
+)}
+
+{isM4Kind && (
+  <Module04DeckIsland client:load kind={kind} baseUrl={import.meta.env.BASE_URL} labConfig={labConfig} />
 )}
 
 {/* 1. Side-by-Side Compare Cards (Cost vs Profit, Bio, Privacy with optional Jo-Ed poses, Pushback) */}

@@ -1,0 +1,1218 @@
+/* ==========================================================================
+ * Module 04 — AI Fundamentals for Work, Career & Marketing
+ * Strictly scoped to [data-module="module-04"] and .m4-*
+ * Modules 01, 02, and 03 remain 100% untouched.
+ * ========================================================================== */
+
+[data-module="module-04"] .deck-slide {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-module="module-04"] .deck-slide-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(0.65rem, 1.3vh, 1.05rem);
+  padding-block: clamp(1rem, 2.2vh, 1.75rem);
+  padding-inline: clamp(1.35rem, 2.6vw, 2.5rem);
+}
+
+[data-module="module-04"] .deck-slide-head {
+  margin-block-end: 0;
+}
+
+[data-module="module-04"] .deck-slide-title {
+  font-size: clamp(1.38rem, 2.35vw, 1.95rem);
+  line-height: 1.15;
+}
+
+[data-module="module-04"] .deck-slide-lead {
+  font-size: clamp(0.88rem, 1.15vw, 1.02rem);
+  line-height: 1.4;
+}
+
+/* Layer 1: Atmospheric Backdrop */
+.m4-slide-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.m4-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(52px);
+  opacity: 0.48;
+}
+
+.m4-glow-orb--tr {
+  width: 24rem;
+  height: 24rem;
+  top: -8rem;
+  right: -6rem;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(56, 189, 248, 0.08) 55%, transparent 75%);
+}
+
+.m4-glow-orb--bl {
+  width: 22rem;
+  height: 22rem;
+  bottom: -9rem;
+  left: -6rem;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.18) 0%, rgba(37, 99, 235, 0.05) 55%, transparent 75%);
+}
+
+.m4-bg-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.44;
+  color: #1E293B;
+}
+
+/* Shared Split Layout: Main Interactive Column + Break-out Avatar Column */
+.m4-split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11.5rem, 16.5rem);
+  gap: clamp(0.85rem, 1.8vw, 1.65rem);
+  align-items: center;
+  min-height: 0;
+}
+
+.m4-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.55rem, 1.1vh, 0.85rem);
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Layer 2: Elevated Frosted Glass Card */
+.m4-glass-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 0.9rem;
+  padding: clamp(0.65rem, 1.25vh, 0.95rem) clamp(0.75rem, 1.3vw, 1.05rem);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.14), 0 1px 2px rgba(15, 23, 42, 0.05);
+  text-align: left;
+  color: var(--ink-primary);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.m4-card-title {
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 1.1vw, 1.02rem);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.25;
+}
+
+.m4-card-desc {
+  margin: 0.22rem 0 0;
+  font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+/* Layer 3 & 4: Break-out Transparent Chibi Avatar Stage */
+.m4-avatar-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-block-size: clamp(13rem, 32vh, 20rem);
+  overflow: visible;
+}
+
+.m4-avatar-stage--sm {
+  min-block-size: clamp(11.5rem, 28vh, 17.5rem);
+}
+
+.m4-avatar-stage--lg {
+  min-block-size: clamp(14.5rem, 36vh, 22rem);
+}
+
+.m4-avatar-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.m4-floor-shadow {
+  position: absolute;
+  bottom: 0.35rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62%;
+  height: 1rem;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.26) 0%, rgba(15, 23, 42, 0.08) 55%, transparent 75%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.m4-avatar-img {
+  position: relative;
+  z-index: 2;
+  max-block-size: clamp(11.5rem, 30vh, 18.5rem);
+  max-inline-size: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 14px 20px rgba(15, 23, 42, 0.16));
+  pointer-events: none;
+}
+
+.m4-avatar-stage--sm .m4-avatar-img {
+  max-block-size: clamp(10.5rem, 26vh, 16rem);
+}
+
+.m4-avatar-stage--lg .m4-avatar-img {
+  max-block-size: clamp(13.5rem, 34vh, 20.5rem);
+}
+
+.m4-glass-pill {
+  position: absolute;
+  top: -0.55rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1D4ED8;
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.18);
+}
+
+.m4-glass-pill[data-tone="success"] {
+  border-color: rgba(22, 163, 74, 0.28);
+  color: #15803D;
+}
+
+.m4-glass-pill[data-tone="warning"] {
+  border-color: rgba(217, 119, 6, 0.3);
+  color: #B45309;
+}
+
+.m4-glass-pill[data-tone="danger"] {
+  border-color: rgba(220, 38, 38, 0.28);
+  color: #B91C1C;
+}
+
+/* ==========================================================================
+ * SLIDE 01 — Cover Parallax Stage
+ * ========================================================================== */
+.m4-cover-stage {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-block-size: clamp(16rem, 42vh, 25rem);
+  overflow: visible;
+}
+
+.m4-cover-rays {
+  position: absolute;
+  inset: -6% -4%;
+  width: 108%;
+  height: 112%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.m4-floor-shadow--cover {
+  width: 58%;
+  height: 1.25rem;
+  bottom: 0.2rem;
+}
+
+.m4-cover-avatar {
+  position: relative;
+  z-index: 2;
+  max-block-size: clamp(14.5rem, 39vh, 23rem);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 24px rgba(15, 23, 42, 0.18));
+}
+
+.m4-cover-pill {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1E3A8A;
+  box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.2);
+}
+
+.m4-cover-pill--top {
+  top: 0.1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.m4-cover-pill--bl {
+  bottom: 1.15rem;
+  left: 0.2rem;
+  color: #15803D;
+  border-color: rgba(22, 163, 74, 0.28);
+}
+
+.m4-cover-pill--br {
+  bottom: 1.15rem;
+  right: 0.2rem;
+  color: #B45309;
+  border-color: rgba(217, 119, 6, 0.28);
+}
+
+/* ==========================================================================
+ * Tabs, Callouts & Shared Grids
+ * ========================================================================== */
+.m4-tab-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.m4-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.82);
+  color: var(--ink-secondary);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.m4-tab-btn:hover {
+  border-color: var(--accent);
+  color: var(--ink-primary);
+}
+
+.m4-tab-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+  box-shadow: 0 6px 14px -6px rgba(37, 99, 235, 0.55);
+}
+
+.m4-banner-note {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #1E3A8A;
+  background: rgba(239, 246, 255, 0.9);
+  border-left: 3px solid var(--accent);
+  padding: 0.45rem 0.8rem;
+  border-radius: 0.45rem;
+}
+
+.m4-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.m4-win-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.m4-win-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.m4-num-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.55rem;
+  background: #EFF6FF;
+  color: #2563EB;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.m4-three-col {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.55rem, 1vw, 0.85rem);
+}
+
+.m4-callout-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 0.7rem;
+  font-size: 0.82rem;
+  line-height: 1.38;
+  background: rgba(239, 246, 255, 0.92);
+  border: 1px solid rgba(37, 99, 235, 0.22);
+  color: #1E3A8A;
+}
+
+.m4-callout-bar[data-tone="warning"] {
+  background: rgba(255, 251, 235, 0.94);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #92400E;
+}
+
+/* ==========================================================================
+ * SLIDE 03 — Tool Picker
+ * ========================================================================== */
+.m4-tool-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.m4-tool-card.is-selected {
+  border-color: var(--m4-accent, #2563EB);
+  box-shadow: 0 10px 24px -12px rgba(37, 99, 235, 0.32), 0 0 0 1.5px var(--m4-accent, #2563EB);
+  transform: translateY(-2px);
+}
+
+.m4-tool-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.m4-tool-svg {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+}
+
+.m4-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #F1F5F9;
+  color: #334155;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+ * SLIDE 04 — Limitations Click-to-Expose
+ * ========================================================================== */
+.m4-limit-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  cursor: pointer;
+}
+
+.m4-limit-card.is-exposed {
+  border-color: rgba(220, 38, 38, 0.35);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.m4-limit-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.m4-limit-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 0.5rem;
+  background: #FEF2F2;
+  color: #DC2626;
+}
+
+.m4-limit-state {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #64748B;
+}
+
+.m4-limit-card.is-exposed .m4-limit-state {
+  color: #DC2626;
+}
+
+.m4-limit-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.m4-limit-reveal {
+  margin-top: 0.25rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.m4-fail-quote {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: #991B1B;
+  background: #FEF2F2;
+  padding: 0.38rem 0.5rem;
+  border-radius: 0.45rem;
+}
+
+.m4-fix-line {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #15803D;
+}
+
+.m4-limit-locked {
+  margin-top: 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #2563EB;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.45rem;
+  background: #EFF6FF;
+}
+
+/* ==========================================================================
+ * SLIDE 05 — 80/20 Human Intervention Gate
+ * ========================================================================== */
+.m4-split-bar-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.m4-bar-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+}
+
+.m4-bar-human-lbl {
+  color: #15803D;
+}
+
+.m4-bar-track {
+  display: flex;
+  height: 1.7rem;
+  border-radius: 0.55rem;
+  overflow: hidden;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.m4-bar-ai {
+  flex: 4;
+  display: flex;
+  align-items: center;
+  padding-inline: 0.7rem;
+  background: #DBEAFE;
+  color: #1E40AF;
+}
+
+.m4-bar-human {
+  flex: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FEF3C7;
+  color: #92400E;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.m4-bar-human.is-ready {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+.m4-check-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.m4-check-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  cursor: pointer;
+}
+
+.m4-check-btn.is-checked {
+  border-color: rgba(22, 163, 74, 0.45);
+  background: rgba(240, 253, 244, 0.92);
+}
+
+.m4-check-box {
+  flex: none;
+  color: #16A34A;
+  margin-top: 0.08rem;
+}
+
+.m4-check-empty {
+  display: inline-block;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 2px solid #94A3B8;
+}
+
+.m4-ship-seal {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.58rem 0.9rem;
+  border-radius: 0.7rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  color: #475569;
+  transition: all 0.22s ease;
+}
+
+.m4-ship-seal.is-unlocked {
+  background: #16A34A;
+  border-color: #15803D;
+  color: #FFFFFF;
+  box-shadow: 0 10px 22px -10px rgba(22, 163, 74, 0.65);
+}
+
+/* ==========================================================================
+ * SLIDE 06 — CRIT Method Builder
+ * ========================================================================== */
+.m4-crit-row {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.m4-crit-pill {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.55rem 0.4rem;
+  border-radius: 0.85rem;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.m4-crit-pill.is-secret {
+  border-color: rgba(217, 119, 6, 0.45);
+}
+
+.m4-crit-pill.is-active {
+  background: #2563EB;
+  border-color: #2563EB;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px -10px rgba(37, 99, 235, 0.6);
+}
+
+.m4-crit-letter {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.m4-crit-word {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.m4-crit-short {
+  font-size: 0.68rem;
+  opacity: 0.82;
+}
+
+.m4-crit-arrow {
+  flex: none;
+  color: #94A3B8;
+}
+
+.m4-crit-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.m4-crit-detail-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.m4-crit-badge {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #1D4ED8;
+}
+
+.m4-secret-tag {
+  padding: 0.15rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.m4-crit-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-primary);
+  line-height: 1.42;
+}
+
+.m4-crit-sample {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #1E3A8A;
+  background: #EFF6FF;
+  padding: 0.5rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(37, 99, 235, 0.18);
+}
+
+.m4-works-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.m4-works-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+ * SLIDE 07 — Bad Prompt vs CRIT Prompt
+ * ========================================================================== */
+.m4-vs-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) auto minmax(0, 1.14fr);
+  gap: 0.6rem;
+  align-items: stretch;
+}
+
+.m4-vs-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.m4-vs-card--bad {
+  border-color: rgba(220, 38, 38, 0.28);
+}
+
+.m4-vs-card--good {
+  border-color: rgba(22, 163, 74, 0.32);
+}
+
+.m4-vs-head {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.m4-vs-card--bad .m4-vs-head {
+  color: #DC2626;
+}
+
+.m4-vs-card--good .m4-vs-head {
+  color: #15803D;
+}
+
+.m4-prompt-box--bad {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.55rem;
+  background: #FEF2F2;
+  color: #991B1B;
+}
+
+.m4-vs-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.m4-vs-badge {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  background: #0F172A;
+  color: #FFFFFF;
+  font-family: var(--font-heading);
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.35);
+}
+
+.m4-crit-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+  font-size: 0.77rem;
+  line-height: 1.38;
+  color: var(--ink-primary);
+}
+
+.m4-crit-list strong {
+  color: #15803D;
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+ * SLIDE 08 — Interactive SVG Funnel
+ * ========================================================================== */
+.m4-funnel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.m4-funnel-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m4-funnel-svg {
+  width: 100%;
+  max-width: 21rem;
+  height: auto;
+  overflow: visible;
+}
+
+.m4-funnel-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  border-color: var(--m4-accent, #2563EB);
+}
+
+.m4-funnel-stage-pill {
+  align-self: flex-start;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.m4-funnel-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.m4-mini-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748B;
+}
+
+.m4-mindset-quote {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+ * SLIDE 09 — Everyday Proof
+ * ========================================================================== */
+.m4-timeline-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748B;
+}
+
+.m4-timeline-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(37, 99, 235, 0.25), rgba(217, 119, 6, 0.35), rgba(220, 38, 38, 0.35));
+  border-radius: 999px;
+}
+
+.m4-day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.m4-day-card.is-revealed {
+  border-color: var(--m4-accent, #2563EB);
+}
+
+.m4-day-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.m4-day-reveal {
+  margin-top: 0.2rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed rgba(15, 23, 42, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.m4-stage-chip {
+  align-self: flex-start;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.m4-day-why {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.36;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+ * SLIDE 10 — Live Interactive Demo
+ * ========================================================================== */
+.m4-demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.m4-stage-pills {
+  display: inline-flex;
+  gap: 0.3rem;
+}
+
+.m4-stage-btn {
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  background: #F1F5F9;
+  color: #475569;
+  transition: all 0.15s ease;
+}
+
+.m4-stage-btn--cold.is-active {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.m4-stage-btn--warm.is-active {
+  background: #D97706;
+  color: #FFFFFF;
+}
+
+.m4-stage-btn--hot.is-active {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.m4-demo-goal {
+  font-size: 0.82rem;
+  color: #1E3A8A;
+  background: rgba(239, 246, 255, 0.9);
+  padding: 0.36rem 0.7rem;
+  border-radius: 0.5rem;
+}
+
+.m4-demo-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.m4-demo-box {
+  padding: 0.55rem 0.8rem;
+}
+
+.m4-demo-box--draft {
+  border-left: 3px solid #2563EB;
+}
+
+.m4-demo-box--human {
+  border-left: 3px solid #16A34A;
+  background: rgba(240, 253, 244, 0.9);
+}
+
+.m4-draft-text {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+ * SLIDE 11 — Open Q&A
+ * ========================================================================== */
+.m4-qa-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.m4-qa-card {
+  cursor: pointer;
+  padding: 0.65rem 0.9rem;
+}
+
+.m4-qa-card.is-open {
+  border-color: #2563EB;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.m4-qa-q {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.m4-qa-card.is-open .m4-qa-q {
+  color: #1D4ED8;
+}
+
+.m4-qa-a {
+  margin: 0.35rem 0 0 1.45rem;
+  font-size: 0.82rem;
+  line-height: 1.42;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+ * SLIDE 12 — Take-Home Cheat Sheet & Finale
+ * ========================================================================== */
+.m4-finale-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(13rem, 18rem);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
+}
+
+.m4-finale-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.m4-finale-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.14;
+  color: var(--ink-primary);
+}
+
+.m4-finale-lead {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.1vw, 0.98rem);
+  color: var(--ink-secondary);
+}
+
+.m4-copy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.m4-copy-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.m4-copy-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.m4-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 99, 235, 0.28);
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.m4-copy-btn:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+ * Short-Screen Safety (1280x720 and 1366x768) — Guarantee overflowY: 0
+ * ========================================================================== */
+@media (max-height: 780px) {
+  [data-module="module-04"] .deck-slide-inner {
+    gap: 0.55rem;
+    padding-block: 0.85rem;
+  }
+
+  [data-module="module-04"] .deck-slide-title {
+    font-size: clamp(1.25rem, 2.05vw, 1.65rem);
+  }
+
+  [data-module="module-04"] .deck-cover-title {
+    font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+  }
+
+  .m4-glass-card {
+    padding: 0.55rem 0.75rem;
+  }
+
+  .m4-avatar-stage {
+    min-block-size: 11.5rem;
+  }
+
+  .m4-avatar-img {
+    max-block-size: 11rem;
+  }
+
+  .m4-cover-stage {
+    min-block-size: 15.5rem;
+  }
+
+  .m4-cover-avatar {
+    max-block-size: 14.5rem;
+  }
+}
+
+@media (max-height: 730px) {
+  [data-module="module-04"] .deck-slide-inner {
+    gap: 0.45rem;
+    padding-block: 0.7rem;
+  }
+
+  .m4-card-desc {
+    font-size: 0.76rem;
+    line-height: 1.35;
+  }
+
+  .m4-demo-box {
+    padding: 0.45rem 0.7rem;
+  }
+
+  .m4-qa-card {
+    padding: 0.5rem 0.75rem;
+  }
+}
