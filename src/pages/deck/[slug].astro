@@ -172,7 +172,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
     />
   </head>
   <body class="deck-body">
-    <div class="deck-app" data-live-deck data-total={totalSlides}>
+    <div class="deck-app" data-live-deck data-module={mod.data.slug} data-total={totalSlides}>
       <!-- Row 1: 60px Top Presenter Chrome -->
       <header class="deck-topbar">
         <div class="deck-top-left">
@@ -255,6 +255,21 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
               hidden={idx !== 0}
               aria-labelledby={`deck-h-${idx}`}
             >
+              {mod.data.slug === 'module-03' && (
+                <div class="m3-slide-backdrop" aria-hidden="true">
+                  <div class="m3-glow-orb m3-glow-orb--tr"></div>
+                  <div class="m3-glow-orb m3-glow-orb--bl"></div>
+                  <svg class="m3-bg-svg" viewBox="0 0 1200 680" preserveAspectRatio="none">
+                    <defs>
+                      <pattern id={`m3-dots-${idx}`} width="32" height="32" patternUnits="userSpaceOnUse">
+                        <circle cx="2" cy="2" r="1.15" fill="currentColor" opacity="0.16" />
+                      </pattern>
+                    </defs>
+                    <rect width="1200" height="680" fill={`url(#m3-dots-${idx})`} />
+                    <path d="M-40 620 Q 320 510 640 590 T 1240 480" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.09" />
+                  </svg>
+                </div>
+              )}
               <div class="deck-slide-inner">
                 {/* COVER SLIDE */}
                 {slide.isCover ? (
@@ -297,36 +312,95 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                   </div>
                 ) : slide.isClosing ? (
                   /* CLOSING EXAM HANDOFF SLIDE */
-                  <div class="stack-md" style="max-inline-size: 56rem;">
-                    <div class="deck-chapter-card">
-                      <h1 id={`deck-h-${idx}`} class="deck-cover-title">{slide.headline}</h1>
-                      {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                  mod.data.slug === 'module-03' ? (
+                    <div class="m3-closing-grid">
+                      <div class="stack-md" style="min-width: 0;">
+                        <div class="deck-chapter-card">
+                          <h1 id={`deck-h-${idx}`} class="deck-cover-title">{slide.headline}</h1>
+                          {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                        </div>
+                        {slide.bullets && (
+                          <ul class="check-list">
+                            {slide.bullets.map((b) => (
+                              <li data-reveal-item data-revealed="true">
+                                <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                                <span>{b}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        <div class="row-wrap">
+                          <a href={examPortalUrl} class="btn btn-primary">
+                            <Icon name="award" size={16} />
+                            <span>Open Trainee Exam &amp; Quizzes Portal</span>
+                          </a>
+                          <a href={printUrl} class="btn">
+                            <Icon name="printer" size={16} />
+                            <span>Export PDF Study Handbook</span>
+                          </a>
+                          <button type="button" class="btn btn-ghost" data-jump-to="0">
+                            <Icon name="rotate-ccw" size={16} />
+                            <span>Restart Deck</span>
+                          </button>
+                        </div>
+                      </div>
+
+                      <div class="m3-avatar-depth" style="min-block-size: clamp(16rem, 38vh, 24rem);">
+                        <div class="m3-avatar-backdrop" data-tone="success" aria-hidden="true">
+                          <svg viewBox="0 0 380 320" style="width: 100%; height: 100%; opacity: 0.65;">
+                            <circle cx="190" cy="160" r="126" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="7 7" opacity="0.4" />
+                            <circle cx="190" cy="160" r="92" fill="none" stroke="#16A34A" stroke-width="1.6" opacity="0.35" />
+                            <path d="M52 64 L58 76 L70 82 L58 88 L52 100 L46 88 L34 82 L46 76 Z" fill="#F59E0B" opacity="0.7" />
+                            <path d="M324 218 L328 226 L336 230 L328 234 L324 242 L320 234 L312 230 L320 226 Z" fill="#2563EB" opacity="0.65" />
+                            <circle cx="316" cy="64" r="7" fill="#16A34A" opacity="0.55" />
+                            <circle cx="64" cy="242" r="5" fill="#2563EB" opacity="0.5" />
+                          </svg>
+                        </div>
+                        <div class="m3-floor-shadow" aria-hidden="true"></div>
+                        <img
+                          src={withBase('/images/brand/jo-ed/joed-launch-alpha.png')}
+                          alt="Jo-Ed celebrating with peace sign, laptop, and launch rocket"
+                          class="m3-avatar-img"
+                          style="max-block-size: clamp(14.5rem, 36vh, 22.5rem);"
+                          loading="eager"
+                        />
+                        <div class="m3-glass-pill" data-tone="success" style="inset-block-start: 0.65rem; inset-inline-start: 0.5rem;">
+                          <span>Certificate &amp; Free Pack Ready</span>
+                        </div>
+                      </div>
                     </div>
-                    {slide.bullets && (
-                      <ul class="check-list">
-                        {slide.bullets.map((b) => (
-                          <li data-reveal-item data-revealed="true">
-                            <span class="check-icon"><Icon name="check-circle" size={18} /></span>
-                            <span>{b}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                    <div class="row-wrap">
-                      <a href={examPortalUrl} class="btn btn-primary">
-                        <Icon name="award" size={16} />
-                        <span>Open Trainee Exam &amp; Quizzes Portal</span>
-                      </a>
-                      <a href={printUrl} class="btn">
-                        <Icon name="printer" size={16} />
-                        <span>Export PDF Study Handbook</span>
-                      </a>
-                      <button type="button" class="btn btn-ghost" data-jump-to="0">
-                        <Icon name="rotate-ccw" size={16} />
-                        <span>Restart Deck</span>
-                      </button>
+                  ) : (
+                    <div class="stack-md" style="max-inline-size: 56rem;">
+                      <div class="deck-chapter-card">
+                        <h1 id={`deck-h-${idx}`} class="deck-cover-title">{slide.headline}</h1>
+                        {slide.lead && <p class="deck-slide-lead">{slide.lead}</p>}
+                      </div>
+                      {slide.bullets && (
+                        <ul class="check-list">
+                          {slide.bullets.map((b) => (
+                            <li data-reveal-item data-revealed="true">
+                              <span class="check-icon"><Icon name="check-circle" size={18} /></span>
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      <div class="row-wrap">
+                        <a href={examPortalUrl} class="btn btn-primary">
+                          <Icon name="award" size={16} />
+                          <span>Open Trainee Exam &amp; Quizzes Portal</span>
+                        </a>
+                        <a href={printUrl} class="btn">
+                          <Icon name="printer" size={16} />
+                          <span>Export PDF Study Handbook</span>
+                        </a>
+                        <button type="button" class="btn btn-ghost" data-jump-to="0">
+                          <Icon name="rotate-ccw" size={16} />
+                          <span>Restart Deck</span>
+                        </button>
+                      </div>
                     </div>
-                  </div>
+                  )
                 ) : (
                   /* STANDARD & INTERACTIVE LAB SLIDES */
                   <>
@@ -475,7 +549,7 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                     )}
 
                     {/* V2 Visual Slide Layouts (Compare, Bars, Chrome, Shop Card, Photo Compare, Safe Zone, Cheat Sheet) */}
-                    <V2SlideVisuals kind={slide.kind} labConfig={slide.labConfig} image={slide.image} />
+                    <V2SlideVisuals kind={slide.kind} isModule03={mod.data.slug === 'module-03'} labConfig={slide.labConfig} image={slide.image} />
 
                     {slide.table && !slide.image && (
                       <div class="table-scroll">
@@ -733,8 +807,30 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                               data-tip={item.tip}
                               data-title={item.title}
                             >
-                              <span class="inspector-tab-title">{item.title}</span>
-                              <span class="inspector-tab-sub">{item.sub}</span>
+                              {mod.data.slug === 'module-03' ? (
+                                <div class="m3-insp-tab-head">
+                                  <span class="m3-insp-icon" aria-hidden="true">
+                                    {iIdx === 0 && (
+                                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" x2="6" y1="2" y2="4"/><line x1="10" x2="10" y1="2" y2="4"/><line x1="14" x2="14" y1="2" y2="4"/></svg>
+                                    )}
+                                    {iIdx === 1 && (
+                                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                    )}
+                                    {iIdx >= 2 && (
+                                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+                                    )}
+                                  </span>
+                                  <div>
+                                    <span class="inspector-tab-title" style="display:block;">{item.title}</span>
+                                    <span class="inspector-tab-sub">{item.sub}</span>
+                                  </div>
+                                </div>
+                              ) : (
+                                <>
+                                  <span class="inspector-tab-title">{item.title}</span>
+                                  <span class="inspector-tab-sub">{item.sub}</span>
+                                </>
+                              )}
                             </button>
                           ))}
                         </div>
@@ -760,33 +856,94 @@ const printUrl = withBase(`/module/${mod.data.slug}/print/`);
                             <div class="callout-title">When to use this hook</div>
                             <p style="font-size: var(--text-sm);" data-insp-tip>{slide.labConfig.items[0].tip}</p>
                           </aside>
+                          {mod.data.slug === 'module-03' && (
+                            <img
+                              src={withBase('/images/brand/jo-ed/joed-sprint-alpha.png')}
+                              alt="Jo-Ed sprinting with a laptop and stopwatch for fast everyday agent workflows"
+                              class="m3-insp-avatar"
+                              loading="eager"
+                            />
+                          )}
                         </div>
                       </div>
                     )}
 
                     {/* CBS Lab 1: Word-Swap Flip-Cards */}
                     {slide.kind === 'lab-flipcards' && slide.labConfig?.cards && (
-                      <div class="flip-grid" data-flip-lab>
-                        {slide.labConfig.cards.slice(0, 9).map((card: any) => (
-                          <button
-                            type="button"
-                            class="flip-chip"
-                            aria-pressed="false"
-                            data-front={card.front}
-                            data-why={card.why}
-                            data-back={card.back}
-                          >
-                            <span class="flip-label" data-flip-status>Banned cliché — click to swap</span>
-                            <span class="flip-main" data-flip-main>{card.front}</span>
-                            <span class="flip-sub" data-flip-sub>{card.why}</span>
-                          </button>
-                        ))}
-                      </div>
+                      mod.data.slug === 'module-03' ? (
+                        <div class="m3-flip-layout">
+                          <div class="flip-grid" data-flip-lab>
+                            {slide.labConfig.cards.slice(0, 9).map((card: any) => (
+                              <button
+                                type="button"
+                                class="flip-chip"
+                                aria-pressed="false"
+                                data-front={card.front}
+                                data-why={card.why}
+                                data-back={card.back}
+                              >
+                                <span class="flip-label" data-flip-status>Banned cliché — click to swap</span>
+                                <span class="flip-main" data-flip-main>{card.front}</span>
+                                <span class="flip-sub" data-flip-sub>{card.why}</span>
+                              </button>
+                            ))}
+                          </div>
+
+                          <div class="m3-avatar-depth" style="min-block-size: clamp(13rem, 30vh, 19rem);">
+                            <div class="m3-avatar-backdrop" data-tone="danger" aria-hidden="true">
+                              <svg viewBox="0 0 260 280" style="width: 100%; height: 100%; opacity: 0.6;">
+                                <circle cx="130" cy="140" r="96" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="6 6" opacity="0.45" />
+                                <path d="M46 66 L54 74 M54 66 L46 74" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" />
+                                <path d="M210 210 L216 216 L226 204" fill="none" stroke="#16A34A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                              </svg>
+                            </div>
+                            <div class="m3-floor-shadow" aria-hidden="true"></div>
+                            <img
+                              src={withBase('/images/brand/jo-ed/joed-crit-alpha.png')}
+                              alt="Jo-Ed pausing with a red-flag audit clipboard to swap robot clichés"
+                              class="m3-avatar-img"
+                              style="max-block-size: clamp(11.5rem, 28vh, 17.5rem);"
+                              loading="eager"
+                            />
+                            <div class="m3-glass-pill" data-tone="danger" style="inset-block-start: 0.35rem; inset-inline-end: 0.35rem;">
+                              <span>Click Cards to Swap</span>
+                            </div>
+                          </div>
+                        </div>
+                      ) : (
+                        <div class="flip-grid" data-flip-lab>
+                          {slide.labConfig.cards.slice(0, 9).map((card: any) => (
+                            <button
+                              type="button"
+                              class="flip-chip"
+                              aria-pressed="false"
+                              data-front={card.front}
+                              data-why={card.why}
+                              data-back={card.back}
+                            >
+                              <span class="flip-label" data-flip-status>Banned cliché — click to swap</span>
+                              <span class="flip-main" data-flip-main>{card.front}</span>
+                              <span class="flip-sub" data-flip-sub>{card.why}</span>
+                            </button>
+                          ))}
+                        </div>
+                      )
                     )}
 
                     {/* CBS Lab 2: Live Classroom X-Ray Audit + Poll (Realistic V2 iPhone Facebook Post UI) */}
                     {slide.kind === 'lab-xray' && slide.labConfig && (
-                      <div class="stack-xs" data-xray-lab>
+                      <div class={mod.data.slug === 'module-03' ? 'stack-xs m3-xray-wrap' : 'stack-xs'} data-xray-lab>
+                        {mod.data.slug === 'module-03' && (
+                          <>
+                            <div class="m3-xray-vs" aria-hidden="true">VS</div>
+                            <img
+                              src={withBase('/images/brand/jo-ed/joed-audit-alpha.png')}
+                              alt="Jo-Ed auditing Post A vs Post B with a magnifying glass"
+                              class="m3-xray-avatar"
+                              loading="eager"
+                            />
+                          </>
+                        )}
                         <div class="deck-two-col">
                           <div class="v2-fb-phone">
                             <div class="v2-fb-status">

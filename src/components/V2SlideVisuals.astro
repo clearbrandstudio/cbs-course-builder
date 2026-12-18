@@ -4,6 +4,7 @@ import Module03DeckIsland from './react/Module03DeckIsland';
 
 export interface Props {
   kind: string;
+  isModule03?: boolean;
   labConfig?: Record<string, any>;
   image?: {
     src: string;
@@ -13,7 +14,7 @@ export interface Props {
   };
 }
 
-const { kind, labConfig, image } = Astro.props;
+const { kind, isModule03 = false, labConfig, image } = Astro.props;
 const isCutout = Boolean(image?.src && image.src.includes('-alpha.'));
 const isReactKind = kind.startsWith('react-');
 ---
@@ -264,24 +265,67 @@ const isReactKind = kind.startsWith('react-');
   </div>
 )}
 {kind === 'cheat-sheet' && labConfig?.quadrants && (
-  <div class="v2-cheat-wrap">
-    <div class="v2-cheat-grid">
-      {labConfig.quadrants.map((q: any) => (
-        <div class="v2-cheat-card" data-tone={q.tone || 'accent'} data-reveal-item data-revealed="true">
-          <div class="v2-cheat-title">{q.title}</div>
-          <ul class="v2-cheat-list">
-            {(q.items || []).map((it: string) => (
-              <li>{it}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
+  isModule03 ? (
+    <div class="m3-cheat-layout">
+      <div class="v2-cheat-grid">
+        {labConfig.quadrants.map((q: any) => (
+          <div class="v2-cheat-card" data-tone={q.tone || 'accent'} data-reveal-item data-revealed="true">
+            <div class="v2-cheat-title">{q.title}</div>
+            <ul class="v2-cheat-list">
+              {(q.items || []).map((it: string) => (
+                <li>{it}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
-    {image && (
-      <figure class={isCutout ? 'visual-cutout' : 'deck-visual-frame'}>
-        <img src={withBase(image.src)} alt={image.alt} loading="eager" />
-      </figure>
-    )}
-  </div>
+      <div class="m3-comic-depth" style="min-block-size: clamp(13rem, 30vh, 20rem);">
+        <div class="m3-comic-offset-plate" data-tone="accent" aria-hidden="true"></div>
+        <svg viewBox="0 0 320 240" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; opacity: 0.45;">
+          <defs>
+            <pattern id="m3-s19-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.3" fill="#2563EB" />
+            </pattern>
+          </defs>
+          <rect width="320" height="240" fill="url(#m3-s19-grid)" />
+        </svg>
+        {image && (
+          <div class="m3-comic-plate m3-comic-plate--right" style="width: 92%;">
+            <img src={withBase(image.src)} alt={image.alt} loading="eager" />
+          </div>
+        )}
+        <img
+          src={withBase('/images/brand/jo-ed/joed-coffee-alpha.png')}
+          alt="Jo-Ed holding coffee with floating marketing cards"
+          class="m3-breakout-avatar"
+          loading="eager"
+        />
+        <div class="m3-glass-pill" data-tone="accent" style="inset-block-start: 0.25rem; inset-inline-start: 0.35rem;">
+          <span>1-Page Mastery Recap</span>
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="v2-cheat-wrap">
+      <div class="v2-cheat-grid">
+        {labConfig.quadrants.map((q: any) => (
+          <div class="v2-cheat-card" data-tone={q.tone || 'accent'} data-reveal-item data-revealed="true">
+            <div class="v2-cheat-title">{q.title}</div>
+            <ul class="v2-cheat-list">
+              {(q.items || []).map((it: string) => (
+                <li>{it}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      {image && (
+        <figure class={isCutout ? 'visual-cutout' : 'deck-visual-frame'}>
+          <img src={withBase(image.src)} alt={image.alt} loading="eager" />
+        </figure>
+      )}
+    </div>
+  )
 )}

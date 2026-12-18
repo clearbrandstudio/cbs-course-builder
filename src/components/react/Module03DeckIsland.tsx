@@ -3,6 +3,7 @@ import { MotionConfig, motion, AnimatePresence } from 'motion/react';
 import {
   AlertTriangle,
   Bot,
+  Camera,
   Check,
   CheckCircle2,
   Copy,
@@ -60,7 +61,137 @@ function CopyButton({ text, label = 'Copy prompt' }: { text: string; label?: str
 }
 
 /* -------------------------------------------------------------------------- */
-/* S01: 3-Layer Hero Parallax with New Joed Wave + Coffee Pose                */
+/* Reusable 4-Layer Depth Primitives (No amateur flat framed rectangles!)     */
+/* -------------------------------------------------------------------------- */
+function DepthComicComposition({
+  baseUrl,
+  comicSrc,
+  comicAlt,
+  avatarSrc,
+  avatarAlt,
+  tone = 'accent',
+  tiltDir = 'left',
+  avatarSide = 'right',
+  pillText,
+  pillTone = 'accent',
+  svgDecor,
+  children,
+}: {
+  baseUrl: string;
+  comicSrc: string;
+  comicAlt: string;
+  avatarSrc: string;
+  avatarAlt: string;
+  tone?: 'accent' | 'danger' | 'success' | 'warning';
+  tiltDir?: 'left' | 'right';
+  avatarSide?: 'left' | 'right';
+  pillText?: string;
+  pillTone?: 'accent' | 'danger' | 'success' | 'warning';
+  svgDecor?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="m3-comic-depth">
+      {/* Layer 1: Soft colored offset depth plate + crisp SVG decor */}
+      <div className="m3-comic-offset-plate" data-tone={tone} aria-hidden="true" />
+      {svgDecor}
+
+      {/* Layer 2: Elevated borderless tilted comic plate */}
+      <motion.div
+        className={tiltDir === 'right' ? 'm3-comic-plate m3-comic-plate--right' : 'm3-comic-plate'}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <img src={joinBase(baseUrl, comicSrc)} alt={comicAlt} />
+        {children}
+      </motion.div>
+
+      {/* Layer 3: Break-out transparent Jo-Ed avatar cutout overlapping foreground */}
+      <motion.img
+        src={joinBase(baseUrl, avatarSrc)}
+        alt={avatarAlt}
+        className={avatarSide === 'left' ? 'm3-breakout-avatar m3-breakout-avatar--left' : 'm3-breakout-avatar'}
+        initial={{ opacity: 0, y: 12, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.4, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+      />
+
+      {/* Layer 4: Crisp floating glass callout pill */}
+      {pillText && (
+        <div
+          className="m3-glass-pill"
+          data-tone={pillTone}
+          style={{
+            insetBlockStart: '0.35rem',
+            ...(avatarSide === 'right' ? { insetInlineStart: '0.5rem' } : { insetInlineEnd: '0.5rem' }),
+          }}
+        >
+          <Sparkles size={13} />
+          <span>{pillText}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function DepthAvatarStage({
+  baseUrl,
+  avatarSrc,
+  avatarAlt,
+  avatarKey,
+  tone = 'accent',
+  pillText,
+  pillTone = 'accent',
+  svgDecor,
+}: {
+  baseUrl: string;
+  avatarSrc: string;
+  avatarAlt: string;
+  avatarKey?: string | number;
+  tone?: 'accent' | 'danger' | 'success' | 'warning';
+  pillText?: string;
+  pillTone?: 'accent' | 'danger' | 'success' | 'warning';
+  svgDecor?: React.ReactNode;
+}) {
+  return (
+    <div className="m3-avatar-depth">
+      {/* Layer 1: Atmospheric radial aura + SVG decor */}
+      <div className="m3-avatar-backdrop" data-tone={tone} aria-hidden="true">
+        {svgDecor}
+      </div>
+
+      {/* Layer 2: Grounded ambient floor shadow */}
+      <div className="m3-floor-shadow" aria-hidden="true" />
+
+      {/* Layer 3: Full-height break-out transparent PNG avatar */}
+      <motion.img
+        key={avatarKey ?? avatarSrc}
+        src={joinBase(baseUrl, avatarSrc)}
+        alt={avatarAlt}
+        className="m3-avatar-img"
+        initial={{ opacity: 0, y: 12, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      />
+
+      {/* Layer 4: Floating glass pill */}
+      {pillText && (
+        <div
+          className="m3-glass-pill"
+          data-tone={pillTone}
+          style={{ insetBlockStart: '0.55rem', insetInlineEnd: '0.65rem' }}
+        >
+          <Sparkles size={13} />
+          <span>{pillText}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+/* S01: True 3-Layer Hero Parallax (Cafe Plate + SVG + Mini Comic + Jo-Ed)    */
 /* -------------------------------------------------------------------------- */
 function HeroParallax({ baseUrl }: { baseUrl: string }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -69,7 +200,7 @@ function HeroParallax({ baseUrl }: { baseUrl: string }) {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: nx * 18, y: ny * 14 });
+    setTilt({ x: nx * 16, y: ny * 12 });
   };
 
   return (
@@ -79,9 +210,51 @@ function HeroParallax({ baseUrl }: { baseUrl: string }) {
       onPointerLeave={() => setTilt({ x: 0, y: 0 })}
       aria-label="Interactive 3-layer host showcase"
     >
+      {/* Layer 1: Soft cafe atmosphere plate + geometric SVG rays */}
+      <div className="m3-hero-bg-plate" aria-hidden="true">
+        <img src={joinBase(baseUrl, '/images/module-03/layer-cafe-bg.jpg')} alt="" />
+        <div className="m3-hero-bg-wash" />
+        <svg viewBox="0 0 480 340" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.45 }}>
+          <defs>
+            <pattern id="m3-hero-dots" width="22" height="22" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.4" fill="#2563EB" opacity="0.35" />
+            </pattern>
+          </defs>
+          <rect width="480" height="340" fill="url(#m3-hero-dots)" />
+          <circle cx="210" cy="185" r="128" fill="none" stroke="#2563EB" strokeWidth="1.5" strokeDasharray="6 8" opacity="0.35" />
+          <path d="M24 300 Q170 230 330 278 T468 210" fill="none" stroke="#F59E0B" strokeWidth="2.5" opacity="0.4" />
+        </svg>
+      </div>
+
+      {/* Layer 2: Floating tilted comic preview card */}
+      <motion.div
+        className="m3-hero-mini-comic"
+        animate={{ x: tilt.x * 0.9, y: tilt.y * -0.7 }}
+        transition={{ type: 'spring', stiffness: 160, damping: 20 }}
+      >
+        <img
+          src={joinBase(baseUrl, '/images/module-03/comic-cover-owner-robot.jpg')}
+          alt="Calm owner sipping coffee while an eager helper robot carries marketing flyers"
+        />
+      </motion.div>
+
+      {/* Layer 2b: Ambient floor shadow under Jo-Ed */}
+      <div className="m3-floor-shadow" style={{ left: '42%', width: '44%', bottom: '0.55rem' }} aria-hidden="true" />
+
+      {/* Layer 3: Full-height break-out transparent Jo-Ed waving with coffee */}
+      <motion.img
+        src={joinBase(baseUrl, '/images/brand/jo-ed/joed-wave-coffee-alpha.png')}
+        alt="Jo-Ed waving warmly while holding a coffee mug"
+        className="rl-hero-avatar"
+        initial={{ opacity: 0, y: 16, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1, x: tilt.x * 0.4 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      />
+
+      {/* Layer 4: Floating glass parallax status pills */}
       <motion.div
         className="rl-hero-float"
-        style={{ insetBlockStart: '1rem', insetInlineStart: '1rem', zIndex: 3 }}
+        style={{ insetBlockStart: '0.85rem', insetInlineStart: '0.55rem', zIndex: 5 }}
         animate={{ x: tilt.x * -0.8, y: tilt.y * -0.8 }}
         transition={{ type: 'spring', stiffness: 160, damping: 20 }}
       >
@@ -91,7 +264,7 @@ function HeroParallax({ baseUrl }: { baseUrl: string }) {
 
       <motion.div
         className="rl-hero-float"
-        style={{ insetBlockEnd: '1rem', insetInlineStart: '1rem', zIndex: 3 }}
+        style={{ insetBlockEnd: '1.1rem', insetInlineStart: '0.65rem', zIndex: 5 }}
         animate={{ x: tilt.x * 0.6, y: tilt.y * 0.6 }}
         transition={{ type: 'spring', stiffness: 160, damping: 20 }}
       >
@@ -101,22 +274,13 @@ function HeroParallax({ baseUrl }: { baseUrl: string }) {
 
       <motion.div
         className="rl-hero-float"
-        style={{ insetBlockStart: '1.4rem', insetInlineEnd: '1rem', zIndex: 3 }}
-        animate={{ x: tilt.x * 1.1, y: tilt.y * -0.6 }}
+        style={{ insetBlockEnd: '1.4rem', insetInlineEnd: '0.75rem', zIndex: 5 }}
+        animate={{ x: tilt.x * 1.1, y: tilt.y * 0.5 }}
         transition={{ type: 'spring', stiffness: 160, damping: 20 }}
       >
         <Bot size={15} color="var(--accent)" />
         <span>Safe Agent Workflows</span>
       </motion.div>
-
-      <motion.img
-        src={joinBase(baseUrl, '/images/module-03/comic-cover-owner-robot.jpg')}
-        alt="Calm small-business owner sipping coffee while an eager little robot offers a chaotic pile of megaphone flyers"
-        className="rl-hero-avatar"
-        initial={{ opacity: 0, y: 14, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1, x: tilt.x * 0.35 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      />
     </div>
   );
 }
@@ -132,7 +296,8 @@ function TimelineScrubber({ baseUrl }: { baseUrl: string }) {
       title: 'Curious marketer, Day 1 tester',
       body: 'I started testing prompts the week ChatGPT launched. Fast drafts felt magical—until generic clichés sounded like a robot wrote them.',
       lesson: 'Lesson 1: Speed without your own brand facts just makes faster noise.',
-      tone: 'accent',
+      tone: 'accent' as const,
+      avatar: '/images/brand/jo-ed/joed-lesson1-alpha.png',
     },
     {
       era: 'Mar 21, 2023',
@@ -140,7 +305,8 @@ function TimelineScrubber({ baseUrl }: { baseUrl: string }) {
       title: 'Comparing tools in real campaigns',
       body: 'When Google Bard opened to the public, I tested live search and campaign angles side-by-side in my daily digital marketing work.',
       lesson: 'Lesson 2: Tools change every month; clear briefs and fact-checking never expire.',
-      tone: 'accent',
+      tone: 'accent' as const,
+      avatar: '/images/brand/jo-ed/joed-cover-alpha.png',
     },
     {
       era: '2024 – 2025',
@@ -148,7 +314,8 @@ function TimelineScrubber({ baseUrl }: { baseUrl: string }) {
       title: 'Feeds filled with plastic ads',
       body: 'Everyone pushed 1-click AI captions and glossy plastic photos. Customers learned to spot fake AI in half a second—and stopped trusting it.',
       lesson: 'Lesson 3: Looking cheap with AI hurts more than posting less.',
-      tone: 'danger',
+      tone: 'danger' as const,
+      avatar: '/images/brand/jo-ed/joed-scam-alpha.png',
     },
     {
       era: '2026 & Beyond',
@@ -156,7 +323,8 @@ function TimelineScrubber({ baseUrl }: { baseUrl: string }) {
       title: 'Taste + repeatable workflows',
       body: 'Today I build lightweight workflows and AI agents for businesses—where AI prepares the 80% draft and a human still clicks Approve.',
       lesson: 'Lesson 4: You do not need to be a coder—you need a repeatable system.',
-      tone: 'success',
+      tone: 'success' as const,
+      avatar: '/images/brand/jo-ed/joed-agent-chill-alpha.png',
     },
   ];
 
@@ -206,22 +374,37 @@ function TimelineScrubber({ baseUrl }: { baseUrl: string }) {
         </AnimatePresence>
       </div>
 
-      <div className="rl-cutout-stage">
-        <motion.img
-          key={active}
-          src={joinBase(baseUrl, '/images/brand/jo-ed/joed-cover-alpha.png')}
-          alt="Jo-Ed working calmly at his desk with laptop and coffee"
-          initial={{ opacity: 0.7, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.25 }}
-        />
-      </div>
+      <DepthAvatarStage
+        baseUrl={baseUrl}
+        avatarSrc={item.avatar}
+        avatarAlt={`Jo-Ed illustrating ${item.tag}`}
+        avatarKey={active}
+        tone={item.tone}
+        pillText={item.era}
+        pillTone={item.tone}
+        svgDecor={
+          <svg viewBox="0 0 400 320" style={{ width: '100%', height: '100%', opacity: 0.6 }}>
+            <path d="M24 270 C110 250, 175 180, 245 135 S340 70, 380 42" fill="none" stroke="#2563EB" strokeWidth="3" strokeDasharray="6 6" opacity="0.45" />
+            {[
+              { cx: 52, cy: 262 },
+              { cx: 155, cy: 196 },
+              { cx: 260, cy: 126 },
+              { cx: 356, cy: 56 },
+            ].map((pt, i) => (
+              <g key={pt.cx}>
+                <circle cx={pt.cx} cy={pt.cy} r={active === i ? 10 : 6} fill={active === i ? '#2563EB' : '#94A3B8'} opacity={active === i ? 0.9 : 0.45} />
+                {active === i && <circle cx={pt.cx} cy={pt.cy} r="17" fill="none" stroke="#2563EB" strokeWidth="2" opacity="0.35" />}
+              </g>
+            ))}
+          </svg>
+        }
+      />
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S03: Slop-O-Meter Slider + Comedic Plastic Burger Cloche                   */
+/* S03: Slop-O-Meter Slider + Layered Comedic Burger + Reacting Jo-Ed         */
 /* -------------------------------------------------------------------------- */
 function SlopMeter({ baseUrl }: { baseUrl: string }) {
   const [care, setCare] = useState(15);
@@ -230,22 +413,25 @@ function SlopMeter({ baseUrl }: { baseUrl: string }) {
     care < 40
       ? {
           badge: '1-Click AI Slop',
-          tone: 'danger',
+          tone: 'danger' as const,
           copy: '"Elevate your culinary journey today! Indulge in revolutionary burger synergy crafted to unlock next-level flavor excellence."',
           verdict: 'Fancy wrapper, plastic insides. Customers scroll away in 0.8 seconds.',
+          avatar: '/images/brand/jo-ed/joed-scam-alpha.png',
         }
       : care < 75
         ? {
             badge: 'Half-Edited Draft',
-            tone: 'warning',
+            tone: 'warning' as const,
             copy: '"Try our tasty cheeseburger combo! Freshly grilled daily with melted cheddar and crisp greens. Visit us today!"',
             verdict: 'Readable, but still missing real prices, hours, and local proof.',
+            avatar: '/images/brand/jo-ed/joed-audit-alpha.png',
           }
         : {
             badge: 'Human-Crafted Trust',
-            tone: 'success',
+            tone: 'success' as const,
             copy: '"Smashed double beef burger off the grill from 11 AM — $6.50 with fries. Walk in on Street 240 or tap to pre-order."',
             verdict: 'Real price, real time, zero buzzwords. Feels honest before the first bite.',
+            avatar: '/images/brand/jo-ed/joed-chef-alpha.png',
           };
 
   return (
@@ -287,22 +473,32 @@ function SlopMeter({ baseUrl }: { baseUrl: string }) {
         </p>
       </div>
 
-      <div className="rl-media-box">
-        <motion.img
-          src={joinBase(baseUrl, '/images/module-03/comic-slop-burger.jpg')}
-          alt="Robot waiter in a tuxedo proudly lifting a cloche over a glowing neon-plastic burger while a diner looks horrified"
-          animate={{ scale: care < 40 ? 1.03 : 1 }}
-          transition={{ duration: 0.3 }}
-        />
-      </div>
+      <DepthComicComposition
+        baseUrl={baseUrl}
+        comicSrc="/images/module-03/comic-slop-burger.jpg"
+        comicAlt="Robot waiter in a tuxedo lifting a cloche over a glowing neon-plastic burger"
+        avatarSrc={stage.avatar}
+        avatarAlt="Jo-Ed reacting to AI slop quality level"
+        tone={stage.tone}
+        tiltDir="left"
+        avatarSide="right"
+        pillText={`Human Care: ${care}%`}
+        pillTone={stage.tone}
+        svgDecor={
+          <svg viewBox="0 0 380 260" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}>
+            <circle cx="342" cy="42" r="24" fill="none" stroke="#DC2626" strokeWidth="2" strokeDasharray="4 5" opacity="0.45" />
+            <path d="M22 228 L52 228 M37 213 L37 243" stroke="#F59E0B" strokeWidth="2.5" strokeLinecap="round" opacity="0.55" />
+          </svg>
+        }
+      />
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S04: 6-Finger Storefront Reputation Lens (Interactive SVG + Thought Pins)  */
+/* S04: 6-Finger Storefront Reputation Lens + Break-Out Auditing Avatar       */
 /* -------------------------------------------------------------------------- */
-function ReputationLens() {
+function ReputationLens({ baseUrl }: { baseUrl: string }) {
   const hotspots = [
     {
       id: 0,
@@ -335,56 +531,52 @@ function ReputationLens() {
 
   return (
     <div className="rl-grid-2">
-      <div className="rl-media-box" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-        <svg viewBox="0 0 640 400" style={{ width: '100%', height: '100%', display: 'block' }} role="img" aria-label="Storefront display window showing a 6-fingered mannequin holding an upside-down mug">
-          {/* Sky & sidewalk */}
-          <rect width="640" height="310" fill="#EEF2F8" />
-          <rect y="310" width="640" height="90" fill="#E2E8F0" />
-          {/* Boutique facade */}
-          <rect x="60" y="34" width="380" height="276" rx="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="4" />
-          <rect x="86" y="64" width="328" height="218" rx="6" fill="#EFF6FF" stroke="#93C5FD" strokeWidth="3" />
-          {/* Blank sign bar (zero text) */}
-          <rect x="130" y="42" width="240" height="14" rx="7" fill="#0F172A" opacity="0.16" />
-          {/* Mannequin bust */}
-          <ellipse cx="220" cy="242" rx="44" ry="48" fill="#0F172A" opacity="0.86" />
-          <circle cx="220" cy="158" r="28" fill="#CBD5E1" />
-          {/* 6-fingered awkward hand */}
-          <path d="M250 220 C272 210, 286 196, 294 180" stroke="#0F172A" strokeWidth="10" strokeLinecap="round" fill="none" />
-          <g fill="#FDE68A" stroke="#0F172A" strokeWidth="2.5">
-            <rect x="282" y="160" width="7" height="22" rx="3" transform="rotate(-24 282 160)" />
-            <rect x="291" y="154" width="7" height="24" rx="3" transform="rotate(-12 291 154)" />
-            <rect x="300" y="152" width="7" height="25" rx="3" />
-            <rect x="309" y="154" width="7" height="24" rx="3" transform="rotate(10 309 154)" />
-            <rect x="318" y="159" width="7" height="22" rx="3" transform="rotate(20 318 159)" />
-            <rect x="326" y="167" width="7" height="19" rx="3" transform="rotate(32 326 167)" />
-          </g>
-          {/* Upside down mug dripping */}
-          <rect x="294" y="114" width="34" height="36" rx="5" fill="#DC2626" />
-          <path d="M328 124 C340 124, 340 140, 328 140" stroke="#DC2626" strokeWidth="4" fill="none" />
-          <circle cx="310" cy="156" r="3" fill="#78350F" />
-          <circle cx="314" cy="168" r="2.5" fill="#78350F" />
-          {/* Passerby walking away */}
-          <circle cx="520" cy="175" r="20" fill="#475569" />
-          <path d="M495 202 C495 196, 545 196, 545 202 L552 295 L488 295 Z" fill="#2563EB" />
-          <path d="M506 295 L498 348 M534 295 L548 348" stroke="#0F172A" strokeWidth="9" strokeLinecap="round" />
-        </svg>
+      <div className="m3-comic-depth m3-s04-stage">
+        <div className="m3-comic-offset-plate" data-tone="danger" aria-hidden="true" />
+        <div className="m3-comic-plate m3-s04-plate">
+          <svg viewBox="0 0 640 400" style={{ width: '100%', height: '100%', display: 'block' }} role="img" aria-label="Storefront display window showing a 6-fingered mannequin holding an upside-down mug">
+            <rect width="640" height="310" fill="#EEF2F8" />
+            <rect y="310" width="640" height="90" fill="#E2E8F0" />
+            <rect x="60" y="34" width="380" height="276" rx="10" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="4" />
+            <rect x="86" y="64" width="328" height="218" rx="6" fill="#EFF6FF" stroke="#93C5FD" strokeWidth="3" />
+            <rect x="130" y="42" width="240" height="14" rx="7" fill="#0F172A" opacity="0.16" />
+            <ellipse cx="220" cy="242" rx="44" ry="48" fill="#0F172A" opacity="0.86" />
+            <circle cx="220" cy="158" r="28" fill="#CBD5E1" />
+            <path d="M250 220 C272 210, 286 196, 294 180" stroke="#0F172A" strokeWidth="10" strokeLinecap="round" fill="none" />
+            <g fill="#FDE68A" stroke="#0F172A" strokeWidth="2.5">
+              <rect x="282" y="160" width="7" height="22" rx="3" transform="rotate(-24 282 160)" />
+              <rect x="291" y="154" width="7" height="24" rx="3" transform="rotate(-12 291 154)" />
+              <rect x="300" y="152" width="7" height="25" rx="3" />
+              <rect x="309" y="154" width="7" height="24" rx="3" transform="rotate(10 309 154)" />
+              <rect x="318" y="159" width="7" height="22" rx="3" transform="rotate(20 318 159)" />
+              <rect x="326" y="167" width="7" height="19" rx="3" transform="rotate(32 326 167)" />
+            </g>
+            <rect x="294" y="114" width="34" height="36" rx="5" fill="#DC2626" />
+            <path d="M328 124 C340 124, 340 140, 328 140" stroke="#DC2626" strokeWidth="4" fill="none" />
+            <circle cx="310" cy="156" r="3" fill="#78350F" />
+            <circle cx="314" cy="168" r="2.5" fill="#78350F" />
+            <circle cx="520" cy="175" r="20" fill="#475569" />
+            <path d="M495 202 C495 196, 545 196, 545 202 L552 295 L488 295 Z" fill="#2563EB" />
+            <path d="M506 295 L498 348 M534 295 L548 348" stroke="#0F172A" strokeWidth="9" strokeLinecap="round" />
+          </svg>
 
-        {hotspots.map((h) => (
-          <button
-            key={h.id}
-            type="button"
-            className="rl-hotspot-btn"
-            style={{ top: h.top, left: h.left }}
-            aria-pressed={selected === h.id}
-            aria-label={`Inspect ${h.label}`}
-            onClick={() => setSelected(h.id)}
-          >
-            {h.id + 1}
-          </button>
-        ))}
+          {hotspots.map((h) => (
+            <button
+              key={h.id}
+              type="button"
+              className="rl-hotspot-btn"
+              style={{ top: h.top, left: h.left }}
+              aria-pressed={selected === h.id}
+              aria-label={`Inspect ${h.label}`}
+              onClick={() => setSelected(h.id)}
+            >
+              {h.id + 1}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="rl-card">
+      <div className="rl-card m3-card-with-peek">
         <span className="rl-badge" data-tone="danger">
           <Eye size={13} />
           <span>Click pins 1, 2, 3 on the storefront</span>
@@ -396,7 +588,7 @@ function ReputationLens() {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -6 }}
             transition={{ duration: 0.2 }}
-            style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}
+            style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}
           >
             <h3 style={{ margin: 0, fontSize: 'var(--text-h3)', fontFamily: 'var(--font-display)' }}>
               {current.label}
@@ -409,13 +601,19 @@ function ReputationLens() {
             </p>
           </motion.div>
         </AnimatePresence>
+
+        <img
+          src={joinBase(baseUrl, '/images/brand/jo-ed/joed-audit-alpha.png')}
+          alt="Jo-Ed inspecting storefront details with a magnifying glass"
+          className="m3-peek-avatar"
+        />
       </div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S06: Is AI Bad? Toggle (Raw AI Bot Chaos vs Calm Chef + AI)                */
+/* S06: Is AI Bad? Toggle (Dynamic Avatar Swap + Layered SVG Aura)            */
 /* -------------------------------------------------------------------------- */
 function ChefToggle({ baseUrl }: { baseUrl: string }) {
   const [chefMode, setChefMode] = useState(false);
@@ -470,20 +668,28 @@ function ChefToggle({ baseUrl }: { baseUrl: string }) {
         </AnimatePresence>
       </div>
 
-      <div className="rl-cutout-stage">
-        <motion.img
-          src={joinBase(baseUrl, '/images/brand/jo-ed/joed-chef-bot-alpha.png')}
-          alt="Jo-Ed calmly garnishing a sandwich while a cheerful little robot sprays ketchup bottles"
-          animate={{ scale: chefMode ? 1.03 : 0.98 }}
-          transition={{ type: 'spring', stiffness: 200, damping: 20 }}
-        />
-      </div>
+      <DepthAvatarStage
+        baseUrl={baseUrl}
+        avatarSrc={chefMode ? '/images/brand/jo-ed/joed-chef-alpha.png' : '/images/brand/jo-ed/joed-chef-bot-alpha.png'}
+        avatarAlt={chefMode ? 'Jo-Ed as a calm chef plating a clean dish' : 'Jo-Ed trying to garnish while a cheerful robot sprays ketchup'}
+        avatarKey={String(chefMode)}
+        tone={chefMode ? 'success' : 'danger'}
+        pillText={chefMode ? 'Human Plates Final Dish' : 'Unchecked Bot Chaos'}
+        pillTone={chefMode ? 'success' : 'danger'}
+        svgDecor={
+          <svg viewBox="0 0 380 300" style={{ width: '100%', height: '100%', opacity: 0.55 }}>
+            <circle cx="190" cy="150" r="108" fill="none" stroke={chefMode ? '#16A34A' : '#DC2626'} strokeWidth="2" strokeDasharray="8 8" opacity="0.45" />
+            <circle cx="190" cy="150" r="76" fill="none" stroke={chefMode ? '#2563EB' : '#F59E0B'} strokeWidth="1.5" opacity="0.35" />
+            <path d="M52 72 L64 84 M64 72 L52 84" stroke={chefMode ? '#16A34A' : '#DC2626'} strokeWidth="2.5" strokeLinecap="round" opacity="0.55" />
+          </svg>
+        }
+      />
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S07: 80/20 Human-Checking Gate Simulator                                   */
+/* S07: 80/20 Human-Checking Gate Simulator (Layered Depth + Crit Avatar)     */
 /* -------------------------------------------------------------------------- */
 function HumanGate8020({ baseUrl }: { baseUrl: string }) {
   const [humanChecked, setHumanChecked] = useState(false);
@@ -528,22 +734,32 @@ function HumanGate8020({ baseUrl }: { baseUrl: string }) {
         </button>
       </div>
 
-      <div className="rl-cutout-stage">
-        <motion.img
-          src={joinBase(baseUrl, '/images/module-03/comic-human-check-poster.jpg')}
-          alt="Proud robot holding a crooked poster while a calm shop owner raises a stop hand with a clipboard"
-          animate={{ scale: humanChecked ? 1.04 : 0.97 }}
-          transition={{ duration: 0.25 }}
-        />
-      </div>
+      <DepthComicComposition
+        baseUrl={baseUrl}
+        comicSrc="/images/module-03/comic-human-check-poster.jpg"
+        comicAlt="Proud robot holding a crooked poster while a calm shop owner raises a stop hand with a clipboard"
+        avatarSrc="/images/brand/jo-ed/joed-crit-alpha.png"
+        avatarAlt="Jo-Ed pausing with a clipboard at the Human Check gate"
+        tone={humanChecked ? 'success' : 'warning'}
+        tiltDir="right"
+        avatarSide="right"
+        pillText={humanChecked ? '100% Human Approved' : 'Paused at 80% Gate'}
+        pillTone={humanChecked ? 'success' : 'warning'}
+        svgDecor={
+          <svg viewBox="0 0 380 260" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}>
+            <circle cx="48" cy="212" r="28" fill="none" stroke={humanChecked ? '#16A34A' : '#D97706'} strokeWidth="2.5" strokeDasharray="5 5" opacity="0.55" />
+            <path d="M38 212 L45 219 L59 204" fill="none" stroke={humanChecked ? '#16A34A' : '#D97706'} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.65" />
+          </svg>
+        }
+      />
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S08: Safe Delegation Matrix (Where to Use AI vs Human Must Lead)           */
+/* S08: Safe Delegation Matrix + Switch-Off Control Avatar                    */
 /* -------------------------------------------------------------------------- */
-function DelegationMatrix() {
+function DelegationMatrix({ baseUrl }: { baseUrl: string }) {
   const tracks = [
     {
       name: 'Social Copy',
@@ -571,7 +787,7 @@ function DelegationMatrix() {
   const current = tracks[tab];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
       <div className="rl-pill-row" role="tablist" aria-label="Marketing workflows">
         {tracks.map((t, i) => (
           <button
@@ -608,7 +824,7 @@ function DelegationMatrix() {
             </ul>
           </div>
 
-          <div className="rl-card" style={{ borderColor: 'var(--success-border)' }}>
+          <div className="rl-card m3-card-with-peek" style={{ borderColor: 'var(--success-border)' }}>
             <span className="rl-badge" data-tone="success">
               <UserCheck size={13} />
               <span>Human Must Own (20%)</span>
@@ -618,6 +834,11 @@ function DelegationMatrix() {
                 <li key={x}>{x}</li>
               ))}
             </ul>
+            <img
+              src={joinBase(baseUrl, '/images/brand/jo-ed/joed-switch-off-alpha.png')}
+              alt="Jo-Ed keeping a hand on the human override switch"
+              className="m3-peek-avatar"
+            />
           </div>
         </motion.div>
       </AnimatePresence>
@@ -626,70 +847,101 @@ function DelegationMatrix() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* S10: Split Wipe Comparison (Plastic AI Gloss vs 35mm Daylight)             */
+/* S10: Split Wipe Comparison — Short-Screen Safe + Viewfinder + Camera Pose  */
 /* -------------------------------------------------------------------------- */
 function SlopWipe({ baseUrl }: { baseUrl: string }) {
   const [split, setSplit] = useState(50);
 
   return (
-    <div className="rl-grid-2">
-      <div className="rl-wipe-wrap">
-        <img
-          src={joinBase(baseUrl, '/images/brand/jo-ed/ensaymada-35mm.jpg')}
-          alt="Warm natural 35mm window-light bakery photograph"
-          className="rl-wipe-img"
-        />
-        <img
-          src={joinBase(baseUrl, '/images/brand/jo-ed/bad-ai-slop.jpg')}
-          alt="Over-saturated shiny plastic AI render"
-          className="rl-wipe-img"
-          style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
-        />
-        <div className="rl-wipe-divider" style={{ left: `${split}%` }}>
-          <div className="rl-wipe-handle">
-            <SlidersHorizontal size={15} />
-          </div>
-        </div>
-        <input
-          type="range"
-          min={5}
-          max={95}
-          value={split}
-          aria-label="Drag to compare AI slop gloss vs natural 35mm photo"
-          onChange={(e) => setSplit(Number(e.target.value))}
-          className="rl-wipe-range"
-        />
-      </div>
+    <div className="m3-s10-grid">
+      <div className="m3-wipe-stage">
+        {/* SVG Viewfinder brackets behind the wipe stage */}
+        <svg viewBox="0 0 420 260" preserveAspectRatio="none" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 5 }}>
+          <path d="M4 26 L4 4 L26 4" fill="none" stroke="#2563EB" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+          <path d="M394 4 L416 4 L416 26" fill="none" stroke="#2563EB" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+          <path d="M4 234 L4 256 L26 256" fill="none" stroke="#2563EB" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+          <path d="M394 256 L416 256 L416 234" fill="none" stroke="#2563EB" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+        </svg>
 
-      <div className="rl-card">
-        <span className="rl-badge" data-tone="accent">Side-by-Side Comparison</span>
-        <div className="rl-media-box" style={{ aspectRatio: '16 / 9' }}>
+        <div className="rl-wipe-wrap">
           <img
-            src={joinBase(baseUrl, '/images/module-03/comic-images-done-right.jpg')}
-            alt="Show-off robot blasting neon lasers at a plastic croissant beside a calm human photographing a real croissant by a sunny window"
+            src={joinBase(baseUrl, '/images/brand/jo-ed/ensaymada-35mm.jpg')}
+            alt="Warm natural 35mm window-light bakery photograph"
+            className="rl-wipe-img"
+          />
+          <img
+            src={joinBase(baseUrl, '/images/brand/jo-ed/bad-ai-slop.jpg')}
+            alt="Over-saturated shiny plastic AI render"
+            className="rl-wipe-img"
+            style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}
+          />
+          <div className="rl-wipe-divider" style={{ left: `${split}%` }}>
+            <div className="rl-wipe-handle">
+              <SlidersHorizontal size={15} />
+            </div>
+          </div>
+          <input
+            type="range"
+            min={5}
+            max={95}
+            value={split}
+            aria-label="Drag to compare AI slop gloss vs natural 35mm photo"
+            onChange={(e) => setSplit(Number(e.target.value))}
+            className="rl-wipe-range"
           />
         </div>
-        <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
-          Drag the wipe slider on the left: <strong>neon gloss + wax symmetry</strong> screams fake AI, while <strong>soft window light + real crumbs</strong> builds appetite and trust.
-        </p>
+      </div>
+
+      <div className="m3-s10-right">
+        <div className="m3-s10-comic-wrap">
+          <div className="m3-comic-offset-plate" data-tone="accent" style={{ inset: '0.5rem 1.2rem 0.15rem 0.1rem' }} aria-hidden="true" />
+          <div className="m3-s10-comic-plate">
+            <img
+              src={joinBase(baseUrl, '/images/module-03/comic-images-done-right.jpg')}
+              alt="Show-off robot blasting neon lasers at a plastic croissant beside a calm human photographing a real croissant"
+            />
+          </div>
+          <img
+            src={joinBase(baseUrl, '/images/brand/jo-ed/joed-camera-alpha.png')}
+            alt="Jo-Ed shooting a real pastry with a 35mm camera"
+            className="m3-s10-camera-avatar"
+          />
+          <div className="m3-glass-pill" data-tone="accent" style={{ insetBlockStart: '0.1rem', insetInlineStart: '0.2rem' }}>
+            <Camera size={13} />
+            <span>35mm Window Light Wins</span>
+          </div>
+        </div>
+
+        <div className="rl-card" style={{ padding: '0.7rem 0.9rem', gap: '0.35rem' }}>
+          <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)', lineHeight: 1.45 }}>
+            Drag the wipe slider on the left: <strong>neon gloss + wax symmetry</strong> screams fake AI, while <strong>soft window light + real crumbs</strong> builds appetite and trust.
+          </p>
+        </div>
       </div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S11: Never Bake Text Into AI Images (Cake Squiggles vs Clean Layer)        */
+/* S11: Never Bake Text Into AI Images (Layered Depth + Never-Paste Avatar)   */
 /* -------------------------------------------------------------------------- */
 function TypoGlitch({ baseUrl }: { baseUrl: string }) {
   const [cleanLayer, setCleanLayer] = useState(false);
 
   return (
     <div className="rl-grid-2">
-      <div className="rl-media-box">
-        <img
-          src={joinBase(baseUrl, '/images/module-03/comedic-cake-squiggles.jpg')}
-          alt="Proud baker holding a celebration cake covered in colorful garbled frosting squiggles"
-        />
+      <DepthComicComposition
+        baseUrl={baseUrl}
+        comicSrc="/images/module-03/comedic-cake-squiggles.jpg"
+        comicAlt="Proud baker holding a celebration cake covered in garbled frosting squiggles"
+        avatarSrc="/images/brand/jo-ed/joed-never-paste-alpha.png"
+        avatarAlt="Jo-Ed crossing arms to say no to baked-in AI text"
+        tone={cleanLayer ? 'success' : 'danger'}
+        tiltDir="left"
+        avatarSide="right"
+        pillText={cleanLayer ? 'Crisp Editable UI Layer' : 'Garbled Pixel Text'}
+        pillTone={cleanLayer ? 'success' : 'danger'}
+      >
         <AnimatePresence>
           {cleanLayer && (
             <motion.div
@@ -698,25 +950,26 @@ function TypoGlitch({ baseUrl }: { baseUrl: string }) {
               exit={{ opacity: 0, y: 6 }}
               style={{
                 position: 'absolute',
-                insetInlineStart: '1rem',
-                insetBlockEnd: '1rem',
-                backgroundColor: 'var(--bg-surface)',
+                insetInlineStart: '0.85rem',
+                insetBlockEnd: '0.85rem',
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-md)',
-                padding: '0.6rem 0.9rem',
-                boxShadow: 'var(--shadow-pop)',
+                padding: '0.5rem 0.78rem',
+                boxShadow: '0 14px 28px -8px rgba(15, 23, 42, 0.25)',
+                maxWidth: '72%',
               }}
             >
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'var(--text-sm)', color: 'var(--ink-primary)' }}>
+              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800, fontSize: 'var(--text-xs)', color: 'var(--ink-primary)' }}>
                 Weekend Custom Cakes — Order 24h Ahead
               </div>
-              <div style={{ fontSize: 'var(--text-xs)', color: 'var(--accent)', fontWeight: 600 }}>
+              <div style={{ fontSize: '0.72rem', color: 'var(--accent)', fontWeight: 700 }}>
                 Crisp HTML / Canva Text Layer (Zero Typos)
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </DepthComicComposition>
 
       <div className="rl-card">
         <div className="rl-pill-row">
@@ -754,17 +1007,17 @@ function TypoGlitch({ baseUrl }: { baseUrl: string }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* S12: Interactive 4-Layer Visual Stack Peeler                               */
+/* S12: Interactive 4-Layer Visual Stack Peeler (Upgraded with Camera Pose)   */
 /* -------------------------------------------------------------------------- */
 function LayerPeeler({ baseUrl }: { baseUrl: string }) {
   const [exploded, setExploded] = useState(true);
   const [visible, setVisible] = useState([true, true, true, true]);
 
   const layers = [
-    { name: 'Layer 1 — 35mm Scene Plate', desc: 'Sunlit cafe table with warm bokeh & open space' },
-    { name: 'Layer 2 — Real Product / Hero', desc: 'Honest 35mm product shot (zero plastic AI gloss)' },
-    { name: 'Layer 3 — Host / Brand Cutout', desc: 'Transparent Jo-Ed PNG cutout for human warmth' },
-    { name: 'Layer 4 — Crisp UI Offer & CTA', desc: 'Editable price badge & headline (zero typos)' },
+    { code: 'L1', name: 'Layer 1 — 35mm Scene Plate', desc: 'Sunlit cafe table with warm bokeh & open space' },
+    { code: 'L2', name: 'Layer 2 — Real Product / Hero', desc: 'Honest 35mm product shot (zero plastic AI gloss)' },
+    { code: 'L3', name: 'Layer 3 — Host / Brand Cutout', desc: 'Transparent Jo-Ed PNG cutout for human warmth' },
+    { code: 'L4', name: 'Layer 4 — Crisp UI Offer & CTA', desc: 'Editable price badge & headline (zero typos)' },
   ];
 
   const toggleLayer = (idx: number) => {
@@ -774,6 +1027,16 @@ function LayerPeeler({ baseUrl }: { baseUrl: string }) {
   return (
     <div className="rl-grid-2">
       <div className="rl-peeler-stage">
+        {/* Layer 0: Subtle SVG depth grid */}
+        <svg viewBox="0 0 420 280" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.35, pointerEvents: 'none' }}>
+          <defs>
+            <pattern id="m3-peel-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r="1.2" fill="#2563EB" />
+            </pattern>
+          </defs>
+          <rect width="420" height="280" fill="url(#m3-peel-grid)" />
+        </svg>
+
         <div className="rl-peeler-canvas">
           {visible[0] && (
             <motion.div
@@ -794,8 +1057,8 @@ function LayerPeeler({ baseUrl }: { baseUrl: string }) {
             <motion.div
               className="rl-layer-plane"
               animate={{
-                x: exploded ? 0 : 0,
-                y: exploded ? 0 : 0,
+                x: exploded ? -4 : 0,
+                y: exploded ? 4 : 0,
                 scale: exploded ? 0.56 : 0.48,
               }}
               transition={{ type: 'spring', stiffness: 180, damping: 22 }}
@@ -814,23 +1077,23 @@ function LayerPeeler({ baseUrl }: { baseUrl: string }) {
           {visible[2] && (
             <motion.div
               animate={{
-                x: exploded ? 14 : 0,
-                y: exploded ? 4 : 0,
+                x: exploded ? 16 : 0,
+                y: exploded ? 6 : 0,
               }}
               transition={{ type: 'spring', stiffness: 180, damping: 22 }}
               style={{
                 position: 'absolute',
                 zIndex: 3,
-                insetInlineEnd: '4%',
-                insetBlockEnd: '4%',
-                height: '76%',
+                insetInlineEnd: '-2%',
+                insetBlockEnd: '-2%',
+                height: '82%',
                 pointerEvents: 'none',
               }}
             >
               <img
-                src={joinBase(baseUrl, '/images/brand/jo-ed/joed-cover-alpha.png')}
-                alt="Layer 3: Jo-Ed transparent avatar cutout"
-                style={{ height: '100%', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(var(--shadow-cutout))' }}
+                src={joinBase(baseUrl, '/images/brand/jo-ed/joed-camera-alpha.png')}
+                alt="Layer 3: Jo-Ed transparent avatar cutout with 35mm camera"
+                style={{ height: '100%', width: 'auto', objectFit: 'contain', filter: 'drop-shadow(0 18px 24px rgba(15, 23, 42, 0.28))' }}
               />
             </motion.div>
           )}
@@ -839,7 +1102,7 @@ function LayerPeeler({ baseUrl }: { baseUrl: string }) {
             <motion.div
               animate={{
                 x: exploded ? 24 : 0,
-                y: exploded ? 20 : 0,
+                y: exploded ? 18 : 0,
               }}
               transition={{ type: 'spring', stiffness: 180, damping: 22 }}
               style={{
@@ -847,11 +1110,11 @@ function LayerPeeler({ baseUrl }: { baseUrl: string }) {
                 zIndex: 4,
                 insetInlineStart: '6%',
                 insetBlockStart: '8%',
-                backgroundColor: 'var(--bg-surface)',
+                backgroundColor: 'rgba(255, 255, 255, 0.95)',
                 border: '1px solid var(--border)',
                 borderRadius: 'var(--radius-md)',
                 padding: '0.55rem 0.8rem',
-                boxShadow: 'var(--shadow-pop)',
+                boxShadow: '0 14px 28px -8px rgba(15, 23, 42, 0.24)',
                 maxWidth: '58%',
               }}
             >
@@ -890,9 +1153,14 @@ function LayerPeeler({ baseUrl }: { baseUrl: string }) {
               aria-pressed={visible[idx]}
               onClick={() => toggleLayer(idx)}
             >
-              <div>
-                <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700 }}>{l.name}</div>
-                <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>{l.desc}</div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
+                <span className="rl-badge" data-tone={visible[idx] ? 'accent' : 'neutral'} style={{ padding: '0.15rem 0.45rem' }}>
+                  {l.code}
+                </span>
+                <div>
+                  <div style={{ fontSize: 'var(--text-xs)', fontWeight: 700 }}>{l.name}</div>
+                  <div style={{ fontSize: '0.74rem', color: 'var(--ink-muted)' }}>{l.desc}</div>
+                </div>
               </div>
               <span className="rl-badge" data-tone={visible[idx] ? 'success' : 'neutral'}>
                 {visible[idx] ? 'ON' : 'OFF'}
@@ -906,9 +1174,9 @@ function LayerPeeler({ baseUrl }: { baseUrl: string }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* S13: Interactive 5-Part Real-Photo Prompt Builder                          */
+/* S13: Interactive 5-Part Real-Photo Prompt Builder + Camera Viewfinder      */
 /* -------------------------------------------------------------------------- */
-function PromptBuilder() {
+function PromptBuilder({ baseUrl }: { baseUrl: string }) {
   const subjects = [
     'artisan iced coffee on light oak cafe table',
     'fresh baked pastry on matte ceramic plate',
@@ -931,7 +1199,7 @@ function PromptBuilder() {
 
   return (
     <div className="rl-grid-2">
-      <div className="rl-card">
+      <div className="rl-card m3-card-with-peek">
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
           <strong style={{ fontSize: 'var(--text-xs)' }}>1. Real Subject</strong>
           <div className="rl-pill-row">
@@ -982,11 +1250,20 @@ function PromptBuilder() {
             ))}
           </div>
         </div>
+
+        <img
+          src={joinBase(baseUrl, '/images/brand/jo-ed/joed-camera-alpha.png')}
+          alt="Jo-Ed holding a 35mm camera framing a natural light photo"
+          className="m3-peek-avatar"
+        />
       </div>
 
       <div className="rl-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-          <span className="rl-badge" data-tone="success">Live 5-Part Recipe</span>
+          <span className="rl-badge" data-tone="success">
+            <Camera size={13} />
+            <span>Live 5-Part Recipe</span>
+          </span>
           <CopyButton text={builtPrompt} />
         </div>
         <pre className="rl-code-box">{builtPrompt}</pre>
@@ -999,7 +1276,7 @@ function PromptBuilder() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* S14: Chatting vs Agentic Innovation (Tab Juggler vs Joed Agent Chill)      */
+/* S14: Chatting vs Agentic Innovation (Layered Depth Toggle + Break-Out)     */
 /* -------------------------------------------------------------------------- */
 function AgentShift({ baseUrl }: { baseUrl: string }) {
   const [agentic, setAgentic] = useState(false);
@@ -1050,29 +1327,43 @@ function AgentShift({ baseUrl }: { baseUrl: string }) {
 
       <AnimatePresence mode="wait">
         {!agentic ? (
-          <motion.div
-            key="juggler"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="rl-media-box"
-          >
-            <img
-              src={joinBase(baseUrl, '/images/module-03/comic-tab-juggler.jpg')}
-              alt="Overwhelmed marketer at midnight trapped in a tornado of browser windows and empty coffee mugs"
+          <motion.div key="juggler" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <DepthComicComposition
+              baseUrl={baseUrl}
+              comicSrc="/images/module-03/comic-tab-juggler.jpg"
+              comicAlt="Overwhelmed marketer at midnight trapped in a tornado of browser windows"
+              avatarSrc="/images/brand/jo-ed/joed-cost-alpha.png"
+              avatarAlt="Jo-Ed looking stressed beside a tall stack of manual tasks"
+              tone="danger"
+              tiltDir="left"
+              avatarSide="right"
+              pillText="10 Tabs • Manual Copy-Paste"
+              pillTone="danger"
+              svgDecor={
+                <svg viewBox="0 0 380 260" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}>
+                  <path d="M24 62 Q78 24 132 58" fill="none" stroke="#DC2626" strokeWidth="2.5" strokeDasharray="5 5" opacity="0.5" />
+                </svg>
+              }
             />
           </motion.div>
         ) : (
-          <motion.div
-            key="chill"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="rl-cutout-stage"
-          >
-            <img
-              src={joinBase(baseUrl, '/images/module-03/comic-calm-agent.jpg')}
-              alt="Relaxed owner sipping coffee while tidy helper robots line up folders at a green checkmark approval gate"
+          <motion.div key="chill" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
+            <DepthComicComposition
+              baseUrl={baseUrl}
+              comicSrc="/images/module-03/comic-calm-agent.jpg"
+              comicAlt="Relaxed owner sipping coffee while tidy helper robots line up folders at an approval gate"
+              avatarSrc="/images/brand/jo-ed/joed-agent-chill-alpha.png"
+              avatarAlt="Jo-Ed relaxing with coffee while tiny helper bots queue drafts"
+              tone="success"
+              tiltDir="right"
+              avatarSide="right"
+              pillText="1-Click Human Sign-Off"
+              pillTone="success"
+              svgDecor={
+                <svg viewBox="0 0 380 260" aria-hidden="true" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 1 }}>
+                  <circle cx="48" cy="210" r="24" fill="none" stroke="#16A34A" strokeWidth="2.5" strokeDasharray="4 4" opacity="0.5" />
+                </svg>
+              }
             />
           </motion.div>
         )}
@@ -1082,9 +1373,9 @@ function AgentShift({ baseUrl }: { baseUrl: string }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* S15: Live Marketing Agent Pipeline Simulator (With Human Approval Gate)    */
+/* S15: Live Marketing Agent Pipeline Simulator + Funnel & Chill Avatars      */
 /* -------------------------------------------------------------------------- */
-function AgentPipeline() {
+function AgentPipeline({ baseUrl }: { baseUrl: string }) {
   const [step, setStep] = useState(0); // 0=idle, 1=trigger, 2=facts, 3=draft, 4=gate, 5=approved
 
   const runSimulation = () => {
@@ -1102,7 +1393,7 @@ function AgentPipeline() {
   ];
 
   return (
-    <div className="rl-card">
+    <div className="rl-card" style={{ overflow: 'visible' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
         <span className="rl-badge" data-tone={step === 5 ? 'success' : step === 4 ? 'warning' : 'accent'}>
           {step === 0 && 'Click Run Agent Demo to watch'}
@@ -1131,61 +1422,87 @@ function AgentPipeline() {
         </div>
       </div>
 
-      <div className="rl-pipeline-row">
-        {nodes.map((n) => {
-          const state =
-            step === 0
-              ? 'idle'
-              : n.id < step || step === 5
-                ? 'done'
-                : n.id === 4 && step === 4
-                  ? 'gate'
-                  : n.id === step
-                    ? 'active'
-                    : 'idle';
+      {/* SVG flow track behind pipeline nodes */}
+      <div style={{ position: 'relative' }}>
+        <svg viewBox="0 0 800 32" aria-hidden="true" style={{ position: 'absolute', top: '50%', left: 0, width: '100%', height: '2rem', transform: 'translateY(-50%)', pointerEvents: 'none', zIndex: 1, opacity: 0.45 }}>
+          <line x1="60" y1="16" x2="740" y2="16" stroke="#2563EB" strokeWidth="3" strokeDasharray="8 6" />
+        </svg>
 
-          return (
-            <motion.div
-              key={n.id}
-              className="rl-pipe-node"
-              data-state={state}
-              animate={{ scale: state === 'active' || state === 'gate' ? 1.02 : 1 }}
-              transition={{ duration: 0.2 }}
-            >
-              <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--text-sm)' }}>
-                {n.title}
-              </div>
-              <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
-                {n.desc}
-              </p>
-            </motion.div>
-          );
-        })}
+        <div className="rl-pipeline-row">
+          {nodes.map((n) => {
+            const state =
+              step === 0
+                ? 'idle'
+                : n.id < step || step === 5
+                  ? 'done'
+                  : n.id === 4 && step === 4
+                    ? 'gate'
+                    : n.id === step
+                      ? 'active'
+                      : 'idle';
+
+            return (
+              <motion.div
+                key={n.id}
+                className="rl-pipe-node"
+                data-state={state}
+                animate={{ scale: state === 'active' || state === 'gate' ? 1.02 : 1 }}
+                transition={{ duration: 0.2 }}
+              >
+                <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 'var(--text-sm)' }}>
+                  {n.title}
+                </div>
+                <p style={{ margin: 0, fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)' }}>
+                  {n.desc}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Grounded Layered Visual Footer: Funnel Input -> Human Gate Guard */}
+      <div className="m3-pipeline-footer">
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <img
+            src={joinBase(baseUrl, '/images/brand/jo-ed/joed-funnel-alpha.png')}
+            alt="Jo-Ed feeding structured docs into a marketing funnel"
+            className="m3-pipeline-avatar"
+          />
+          <div style={{ fontSize: 'var(--text-xs)', color: 'var(--ink-secondary)', lineHeight: 1.4 }}>
+            <strong style={{ color: 'var(--ink-primary)' }}>Why this never hallucinates:</strong> Every draft pulls from your verified 1-page Fact Sheet, then stops at the Human Gate before anything touches a customer.
+          </div>
+        </div>
+        <img
+          src={joinBase(baseUrl, '/images/brand/jo-ed/joed-agent-chill-alpha.png')}
+          alt="Jo-Ed calmly reviewing queued agent drafts"
+          className="m3-pipeline-avatar"
+        />
       </div>
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S17: Value-Added Q&A Deck with New Joed Listening Pose                     */
+/* S17: Value-Added Q&A Deck with Layered Listening Stage                     */
 /* -------------------------------------------------------------------------- */
 function QADeck({ baseUrl }: { baseUrl: string }) {
   const items = [
     {
       q: '"If a stranger sees my last 3 posts for 2 seconds, do they know a real human runs my business?"',
-      a: 'Use real shop moments, exact prices, and your actual team or face—even once a week beats 7 plastic stock posts.',
+      a: 'Use the 2-second test every Friday: if your last 3 posts have real photos, verified prices, and plain language, you beat 90% of AI-slop competitors.',
     },
     {
-      q: '"Will Google or Facebook penalize AI content?"',
-      a: 'Platforms penalize low-value spam and fake claims—not helpful content. Fact-checked, original answers perform well regardless of how you drafted them.',
+      q: '"What is the ONE marketing task I hate doing every week that I can safely draft with AI?"',
+      a: 'Start small: pick just ONE repeat chore (weekly caption drafts or FAQ replies). Give AI your 1-page Fact Sheet, and keep final sign-off.',
     },
     {
-      q: '"Do I need expensive tools or coding to start using AI agents?"',
-      a: 'No. Start with saved system instructions (Skills) + a 1-page Fact Sheet inside ChatGPT, Gemini, or Claude before paying for automation.',
+      q: '"Do I need expensive paid AI subscriptions to start doing this properly?"',
+      a: 'No. Free Gemini or ChatGPT plus a clean 1-page Fact Sheet and our CRIT prompt already produces 10x better output than a paid plan with sloppy prompts.',
     },
     {
-      q: '"What is the #1 thing to fix in my marketing tonight?"',
-      a: 'Write your 1-page Business Fact Sheet first. Every good prompt, image brief, and future agent depends on it.',
+      q: '"How do I stop my team from accidentally posting AI typos or fake claims?"',
+      a: 'Make the 80/20 Gate a team rule: nobody publishes raw AI output, and never bake text inside AI images—always add text in Canva or HTML.',
     },
   ];
 
@@ -1225,18 +1542,30 @@ function QADeck({ baseUrl }: { baseUrl: string }) {
         })}
       </div>
 
-      <div className="rl-cutout-stage">
-        <img
-          src={joinBase(baseUrl, '/images/brand/jo-ed/joed-qa-listen-alpha.png')}
-          alt="Jo-Ed leaning in warmly with headphones tilted to listen to questions"
-        />
-      </div>
+      <DepthAvatarStage
+        baseUrl={baseUrl}
+        avatarSrc="/images/brand/jo-ed/joed-qa-listen-alpha.png"
+        avatarAlt="Jo-Ed leaning in warmly with headphones tilted to listen to questions"
+        tone="accent"
+        pillText="Open Mic • Ask Anything"
+        pillTone="accent"
+        svgDecor={
+          <svg viewBox="0 0 380 300" style={{ width: '100%', height: '100%', opacity: 0.55 }}>
+            <rect x="28" y="36" width="110" height="54" rx="16" fill="#EFF6FF" stroke="#2563EB" strokeWidth="2" opacity="0.7" />
+            <text x="83" y="71" textAnchor="middle" fill="#2563EB" fontSize="24" fontWeight="800" fontFamily="sans-serif" opacity="0.65">?</text>
+            <rect x="250" y="180" width="96" height="46" rx="14" fill="#FEF3C7" stroke="#D97706" strokeWidth="2" opacity="0.7" />
+            <circle cx="280" cy="203" r="4" fill="#D97706" opacity="0.65" />
+            <circle cx="298" cy="203" r="4" fill="#D97706" opacity="0.65" />
+            <circle cx="316" cy="203" r="4" fill="#D97706" opacity="0.65" />
+          </svg>
+        }
+      />
     </div>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* S18: Free Take-Home Cheat Sheet, Prompts & Skills Pack                     */
+/* S18: Free Take-Home Cheat Sheet, Prompts & Skills Pack + Bottle Avatar     */
 /* -------------------------------------------------------------------------- */
 function CheatSheetPack({ baseUrl }: { baseUrl: string }) {
   const tabs = [
@@ -1266,42 +1595,63 @@ function CheatSheetPack({ baseUrl }: { baseUrl: string }) {
   const current = tabs[tab];
 
   return (
-    <div className="rl-card">
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
-        <div className="rl-pill-row" role="tablist" aria-label="Free prompt and skill tabs">
-          {tabs.map((t, idx) => (
-            <button
-              key={t.label}
-              type="button"
-              role="tab"
-              className="rl-pill-btn"
-              aria-selected={tab === idx}
-              onClick={() => setTab(idx)}
+    <div className="m3-pack-grid">
+      <div className="rl-card">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
+          <div className="rl-pill-row" role="tablist" aria-label="Free prompt and skill tabs">
+            {tabs.map((t, idx) => (
+              <button
+                key={t.label}
+                type="button"
+                role="tab"
+                className="rl-pill-btn"
+                aria-selected={tab === idx}
+                onClick={() => setTab(idx)}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="rl-pill-row">
+            <CopyButton text={current.code} label="Copy This Skill" />
+            <a
+              href={joinBase(baseUrl, '/downloads/CBS-AI-Marketing-Starter-Pack.md')}
+              download
+              className="rl-btn rl-btn-success"
             >
-              {t.label}
-            </button>
-          ))}
+              <Download size={14} />
+              <span>Download Pack (.md)</span>
+            </a>
+          </div>
         </div>
 
-        <div className="rl-pill-row">
-          <CopyButton text={current.code} label="Copy This Skill" />
-          <a
-            href={joinBase(baseUrl, '/downloads/CBS-AI-Marketing-Starter-Pack.md')}
-            download
-            className="rl-btn rl-btn-success"
-          >
-            <Download size={14} />
-            <span>Download Full Cheat Sheet (.md)</span>
-          </a>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: 'var(--text-xs)', fontWeight: 700 }}>
+          <FileText size={14} color="var(--accent)" />
+          <span>{current.title}</span>
         </div>
+
+        <pre className="rl-code-box">{current.code}</pre>
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontSize: 'var(--text-xs)', fontWeight: 700 }}>
-        <FileText size={14} color="var(--accent)" />
-        <span>{current.title}</span>
-      </div>
-
-      <pre className="rl-code-box">{current.code}</pre>
+      <DepthAvatarStage
+        baseUrl={baseUrl}
+        avatarSrc="/images/brand/jo-ed/joed-bottle-alpha.png"
+        avatarAlt="Jo-Ed uncorking a glowing jar of ready-to-use AI marketing skills"
+        tone="success"
+        pillText="Free Take-Home Pack"
+        pillTone="success"
+        svgDecor={
+          <svg viewBox="0 0 260 280" style={{ width: '100%', height: '100%', opacity: 0.5 }}>
+            <defs>
+              <pattern id="m3-pack-bp" width="22" height="22" patternUnits="userSpaceOnUse">
+                <path d="M 22 0 L 0 0 0 22" fill="none" stroke="#16A34A" strokeWidth="0.8" opacity="0.35" />
+              </pattern>
+            </defs>
+            <rect width="260" height="280" fill="url(#m3-pack-bp)" />
+          </svg>
+        }
+      />
     </div>
   );
 }
@@ -1315,16 +1665,16 @@ export default function Module03DeckIsland({ kind, baseUrl, labConfig }: IslandP
       {kind === 'react-hero-parallax' && <HeroParallax baseUrl={baseUrl} />}
       {kind === 'react-timeline' && <TimelineScrubber baseUrl={baseUrl} />}
       {kind === 'react-slop-meter' && <SlopMeter baseUrl={baseUrl} />}
-      {kind === 'react-reputation-lens' && <ReputationLens />}
+      {kind === 'react-reputation-lens' && <ReputationLens baseUrl={baseUrl} />}
       {kind === 'react-chef-toggle' && <ChefToggle baseUrl={baseUrl} />}
       {kind === 'react-8020-gate' && <HumanGate8020 baseUrl={baseUrl} />}
-      {kind === 'react-delegation-matrix' && <DelegationMatrix />}
+      {kind === 'react-delegation-matrix' && <DelegationMatrix baseUrl={baseUrl} />}
       {kind === 'react-slop-wipe' && <SlopWipe baseUrl={baseUrl} />}
       {kind === 'react-typo-glitch' && <TypoGlitch baseUrl={baseUrl} />}
       {kind === 'react-layer-peeler' && <LayerPeeler baseUrl={baseUrl} />}
-      {kind === 'react-prompt-builder' && <PromptBuilder />}
+      {kind === 'react-prompt-builder' && <PromptBuilder baseUrl={baseUrl} />}
       {kind === 'react-agent-shift' && <AgentShift baseUrl={baseUrl} />}
-      {kind === 'react-agent-pipeline' && <AgentPipeline />}
+      {kind === 'react-agent-pipeline' && <AgentPipeline baseUrl={baseUrl} />}
       {kind === 'react-qa-deck' && <QADeck baseUrl={baseUrl} />}
       {kind === 'react-cheatsheet-pack' && <CheatSheetPack baseUrl={baseUrl} />}
     </MotionConfig>
