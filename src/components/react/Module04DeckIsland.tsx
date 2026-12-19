@@ -30,6 +30,7 @@ import {
   Moon,
   Copy,
   Check,
+  Download,
   Award,
   Printer,
   RotateCcw,
@@ -740,7 +741,30 @@ const VS_MODES = [
 
 function CritVsBadLab({ baseUrl }: { baseUrl?: string }) {
   const [mode, setMode] = useState<'content' | 'image' | 'career'>('content');
+  const [copiedSide, setCopiedSide] = useState<'bad' | 'good' | null>(null);
   const current = VS_MODES.find((m) => m.id === mode) || VS_MODES[0];
+
+  const handleCopyPrompt = async (side: 'bad' | 'good') => {
+    const text =
+      side === 'bad'
+        ? current.bad
+        : current.crit
+            .map((line) =>
+              line
+                .replace(/^C:\s*/, 'Context: ')
+                .replace(/^R:\s*/, 'Role: ')
+                .replace(/^I:\s*/, 'Interview: ')
+                .replace(/^T:\s*/, 'Task: ')
+            )
+            .join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // Fallback ignored in non-HTTPS contexts
+    }
+    setCopiedSide(side);
+    setTimeout(() => setCopiedSide(null), 1800);
+  };
 
   return (
     <div className="m4-split-layout">
@@ -756,7 +780,10 @@ function CritVsBadLab({ baseUrl }: { baseUrl?: string }) {
                 role="tab"
                 aria-selected={isSel}
                 className={`m4-tab-btn ${isSel ? 'is-active' : ''}`}
-                onClick={() => setMode(m.id)}
+                onClick={() => {
+                  setMode(m.id);
+                  setCopiedSide(null);
+                }}
               >
                 <IconComp size={15} />
                 <span>{m.label}</span>
@@ -776,9 +803,20 @@ function CritVsBadLab({ baseUrl }: { baseUrl?: string }) {
           >
             {/* Bad Prompt */}
             <div className="m4-glass-card m4-vs-card m4-vs-card--bad">
-              <div className="m4-vs-head">
-                <XCircle size={16} />
-                <span>Bad 1-Line Prompt</span>
+              <div className="m4-vs-head m4-vs-head--split">
+                <span className="m4-vs-head-lbl">
+                  <XCircle size={16} />
+                  <span>Bad 1-Line Prompt</span>
+                </span>
+                <button
+                  type="button"
+                  className="m4-copy-btn m4-copy-btn--bad"
+                  onClick={() => handleCopyPrompt('bad')}
+                  aria-label={`Copy bad prompt for ${current.label}`}
+                >
+                  {copiedSide === 'bad' ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{copiedSide === 'bad' ? 'Copied!' : 'Copy Bad'}</span>
+                </button>
               </div>
               <div className="m4-prompt-box m4-prompt-box--bad">"{current.bad}"</div>
               <p className="m4-vs-note">Result: {current.badResult}</p>
@@ -789,9 +827,20 @@ function CritVsBadLab({ baseUrl }: { baseUrl?: string }) {
 
             {/* CRIT Prompt */}
             <div className="m4-glass-card m4-vs-card m4-vs-card--good">
-              <div className="m4-vs-head">
-                <CheckCircle2 size={16} />
-                <span>Full CRIT Prompt</span>
+              <div className="m4-vs-head m4-vs-head--split">
+                <span className="m4-vs-head-lbl">
+                  <CheckCircle2 size={16} />
+                  <span>Full CRIT Prompt</span>
+                </span>
+                <button
+                  type="button"
+                  className="m4-copy-btn m4-copy-btn--good"
+                  onClick={() => handleCopyPrompt('good')}
+                  aria-label={`Copy CRIT prompt for ${current.label}`}
+                >
+                  {copiedSide === 'good' ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{copiedSide === 'good' ? 'Copied!' : 'Copy CRIT'}</span>
+                </button>
               </div>
               <ul className="m4-crit-list">
                 {current.crit.map((line) => (
@@ -1131,9 +1180,26 @@ type StageKey = 'cold' | 'warm' | 'hot';
 function LiveDemoLab({ baseUrl }: { baseUrl?: string }) {
   const [scenario, setScenario] = useState<ScenarioKey>('cafe');
   const [stage, setStage] = useState<StageKey>('cold');
+  const [copiedDemo, setCopiedDemo] = useState<string | null>(null);
 
   const scen = DEMO_SCENARIOS[scenario];
   const out = scen.stages[stage];
+  const demoKey = `${scenario}-${stage}`;
+
+  const handleCopyDemoCrit = async () => {
+    const formatted = out.crit
+      .replace(/^C:\s*/, 'Context: ')
+      .replace(/\s+R:\s*/, '\nRole: ')
+      .replace(/\s+I:\s*/, '\nInterview: ')
+      .replace(/\s+T:\s*/, '\nTask: ');
+    try {
+      await navigator.clipboard.writeText(formatted);
+    } catch {
+      // Fallback ignored in non-HTTPS contexts
+    }
+    setCopiedDemo(demoKey);
+    setTimeout(() => setCopiedDemo(null), 1800);
+  };
 
   return (
     <div className="m4-split-layout">
@@ -1178,7 +1244,7 @@ function LiveDemoLab({ baseUrl }: { baseUrl?: string }) {
 
         <AnimatePresence mode="wait">
           <motion.div
-            key={`${scenario}-${stage}`}
+            key={demoKey}
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
@@ -1186,7 +1252,18 @@ function LiveDemoLab({ baseUrl }: { baseUrl?: string }) {
             className="m4-demo-cards"
           >
             <div className="m4-glass-card m4-demo-box">
-              <span className="m4-mini-lbl">1. CRIT Prompt</span>
+              <div className="m4-demo-box-head">
+                <span className="m4-mini-lbl">1. CRIT Prompt ({stage.toUpperCase()})</span>
+                <button
+                  type="button"
+                  className="m4-copy-btn"
+                  onClick={handleCopyDemoCrit}
+                  aria-label={`Copy CRIT prompt for ${scen.label} ${stage}`}
+                >
+                  {copiedDemo === demoKey ? <Check size={13} /> : <Copy size={13} />}
+                  <span>{copiedDemo === demoKey ? 'Copied!' : 'Copy CRIT Prompt'}</span>
+                </button>
+              </div>
               <p className="m4-card-desc">{out.crit}</p>
             </div>
             <div className="m4-glass-card m4-demo-box m4-demo-box--draft">
@@ -1311,6 +1388,7 @@ function CheatsheetFinaleLab({
 
   const examPortalUrl = labConfig?.examPortalUrl || '../module/module-04/';
   const printUrl = labConfig?.printUrl || '../module/module-04/print/';
+  const pdfDownloadUrl = joinBase(baseUrl, '/downloads/CBS-Complete-AI-Prompting-Pack.pdf');
 
   return (
     <div className="m4-finale-grid">
@@ -1319,7 +1397,7 @@ function CheatsheetFinaleLab({
           <span className="m4-pill-tag">12 — Take-Home Pack &amp; Next Step</span>
           <h1 className="m4-finale-title">Grab your free CRIT Cheat Sheet &amp; start tonight</h1>
           <p className="m4-finale-lead">
-            Copy both templates below — then test your skills in the quick quiz portal.
+            Download your 12-page Everyday AI Prompting Pack PDF (10 full tracks), or copy both quick templates below.
           </p>
         </div>
 
@@ -1360,17 +1438,25 @@ function CheatsheetFinaleLab({
         </div>
 
         <div className="row-wrap" style={{ paddingTop: '0.2rem' }}>
-          <a href={examPortalUrl} className="btn btn-primary">
+          <a
+            href={pdfDownloadUrl}
+            download="CBS-Complete-AI-Prompting-Pack.pdf"
+            className="btn btn-primary"
+          >
+            <Download size={16} />
+            <span>Download Full Prompting Pack (PDF)</span>
+          </a>
+          <a href={examPortalUrl} className="btn">
             <Award size={16} />
-            <span>Open Quiz &amp; Certificate Portal</span>
+            <span>Quiz &amp; Certificate</span>
           </a>
           <a href={printUrl} className="btn">
             <Printer size={16} />
-            <span>Printable Study Sheet</span>
+            <span>Study Sheet</span>
           </a>
           <button type="button" className="btn btn-ghost" data-jump-to="0">
             <RotateCcw size={16} />
-            <span>Restart Deck</span>
+            <span>Restart</span>
           </button>
         </div>
       </div>

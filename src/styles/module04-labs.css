@@ -1216,3 +1216,45 @@
     padding: 0.5rem 0.75rem;
   }
 }
+
+/* Upgraded 1-Click Copy Button Headers on Slide 07 & Slide 10 */
+.m4-vs-head--split {
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.m4-vs-head-lbl {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.m4-copy-btn--bad {
+  border-color: rgba(220, 38, 38, 0.28);
+  background: #FEF2F2;
+  color: #B91C1C;
+}
+
+.m4-copy-btn--bad:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+.m4-copy-btn--good {
+  border-color: rgba(22, 163, 74, 0.32);
+  background: #F0FDF4;
+  color: #15803D;
+}
+
+.m4-copy-btn--good:hover {
+  background: #16A34A;
+  color: #FFFFFF;
+}
+
+.m4-demo-box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}

@@ -21,7 +21,7 @@ slides:
     kind: m4-live-demo
     kicker: 10 — Live interactive demo
     headline: 1 goal → Cold, Warm, and Hot content with CRIT
-    lead: Pick a real scenario and click Cold, Warm, or Hot to see the prompt, draft, and human fix.
+    lead: Pick a scenario and stage, then hit Copy CRIT Prompt to run a live demo right off the slide.
   - id: s11-open-qa
     kind: m4-qa-deck
     kicker: 11 — Open Q&A

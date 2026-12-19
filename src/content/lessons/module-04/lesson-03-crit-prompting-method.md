@@ -16,7 +16,7 @@ slides:
     kind: m4-crit-vs-bad
     kicker: 07 — Live side-by-side
     headline: Bad 1-line prompt vs. a full CRIT prompt
-    lead: Switch between Content, Image Brief, and Career Task to see the instant upgrade.
+    lead: Copy both prompts in 1 click to run a live Bad vs. CRIT test in Gemini or ChatGPT.
 quiz:
   - question: What does CRIT stand for?
     options:

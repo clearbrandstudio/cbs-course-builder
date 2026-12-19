@@ -117,7 +117,7 @@ lessons:
         kind: m4-crit-vs-bad
         kicker: "07 — Live side-by-side"
         headline: "Bad 1-line prompt vs. a full CRIT prompt"
-        lead: "Switch between Content, Image Brief, and Career Task to see the instant upgrade."
+        lead: "Copy both prompts in 1 click to run a live Bad vs. CRIT test in Gemini or ChatGPT."
     quiz:
       - question: "What does CRIT stand for?"
         options:
@@ -167,7 +167,7 @@ lessons:
         kind: m4-live-demo
         kicker: "10 — Live interactive demo"
         headline: "1 goal → Cold, Warm, and Hot content with CRIT"
-        lead: "Pick a real scenario and click Cold, Warm, or Hot to see the prompt, draft, and human fix."
+        lead: "Pick a scenario and stage, then hit Copy CRIT Prompt to run a live demo right off the slide."
 
       - id: s11-open-qa
         kind: m4-qa-deck

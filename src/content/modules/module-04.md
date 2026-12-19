@@ -15,5 +15,5 @@ lessonCount: 4
 coverImage: /images/brand/jo-ed/joed-wave-coffee-alpha.png
 coverAlt: Jo-Ed waving with a warm coffee cup, ready to lead the live AI workshop
 sourceFile: source/module-04.md
-updatedAt: 2026-12-18
+updatedAt: 2026-12-19
 ---
